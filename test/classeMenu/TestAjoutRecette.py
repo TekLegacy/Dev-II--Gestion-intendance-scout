@@ -2,7 +2,7 @@ import pytest
 
 
 class TestAjoutRecette:
-    def test_ajout_retourne_message_de_confirmation(self, menu):
+    def test_ajout_retourne_bien_un_message_de_confirmation(self, menu):
         msg = menu.ajout_recette("Pâtes", 2)
         assert msg == "La recette a bien été ajouté au menu"
 
@@ -15,7 +15,7 @@ class TestAjoutRecette:
         menu.ajout_recette("Pâtes", 3)
         assert menu.all_recette[0].nbr_ingredients == 3
 
-    def test_doublon_leve_value_error(self, menu):
+    def test_doublon_value_error(self, menu):
         menu.ajout_recette("Pâtes", 2)
         with pytest.raises(ValueError):
             menu.ajout_recette("Pâtes", 3)

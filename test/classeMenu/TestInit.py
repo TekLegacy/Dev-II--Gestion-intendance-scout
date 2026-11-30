@@ -2,7 +2,7 @@
 
 
 class TestInit:
-    def test_menu_vide_a_la_creation(self, menu):
+    def test_menu_est_vide_a_la_creation(self, menu):
         assert menu.all_recette == []
 
     def test_str_menu_vide(self, menu):
