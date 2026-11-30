@@ -1,4 +1,3 @@
-# test_ajout_recette.py
 import pytest
 
 
