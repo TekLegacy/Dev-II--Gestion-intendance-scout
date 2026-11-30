@@ -1,10 +1,4 @@
-import pytest
-from classe import Menu
-
-
-@pytest.fixture
-def menu():
-    return Menu()
+# toujour mettre test en min pour que ça fonctionne
 
 
 class TestInit:
@@ -16,3 +10,4 @@ class TestInit:
 
     def test_all_recette_est_une_liste(self, menu):
         assert isinstance(menu.all_recette, list)
+
