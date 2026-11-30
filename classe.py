@@ -187,6 +187,14 @@ class Ingredient :
         Post:
             - Un object Ingredient est crée avec les quattre attributs valide correspond aux argument nom, prix, paquets et est_frais. 
         '''
+
+        if not nom:
+            raise ValueError("Le nom de l'ingrédient ne peut pas être vide.")
+        if prix <= 0:
+            raise ValueError("Le prix de l'ingrédient doit être supérieur à 0.")
+        if paquets < 1:
+            raise ValueError("Le nombre de paquets de l'ingrédient doit être supérieur ou égal à 1.")
+        
         self.__nom = nom
         self.__prix = prix
         self.__paquets = paquets
@@ -297,6 +305,10 @@ class Menu:
             - si une recette avec le même nom existe déjà dans le menu, retourne 'erreur'.  (EXCEPTION ValueError)
             - si aucune recette avec ce nom n'existe pas dans le menu, crée une nouvelle recette et la retourne
         """
+        if not nom_recette:
+            raise ValueError("Le nom de la recette ne peut pas être vide.")
+        if nbr_ingredient <= 0:
+            raise ValueError("Le nombre d'ingrédients doit être supérieur à 0.")
         for i in self.__all_recette : 
             if i.nom_recette == nom_recette:
                 raise ValueError("La recette existe déjà dans le menu.")
@@ -330,8 +342,10 @@ class Menu:
             return "La recette a bien ete supprime de la liste"
         raise ValueError("La recette n'existe pas dans le menu")
 
+
     def calcul_quantite(self, recette, nombre_personnes) -> dict: 
         '''
+        (Anonin)
         Calcul la quantite total d'ingredient pour une recette choisie. 
         
         PRE:
@@ -341,6 +355,8 @@ class Menu:
             -retourne un dictionnaire contenant chaque nom d'ingredient present dans la recette et la quantite a acheter pour la recette choisie en fonction du nombre de personnes presentes.
             -si nombre de personne est 0, retourne un message d'erreur disant que personne n'est present au camp.
         '''
+        if nombre_personnes <= 0:
+            raise ValueError("Aucune personne n'est présente au camp.")
         quantites= {}
         for ingredient in recette.ingredient: 
             quantite_totale = ingredient.paquets * nombre_personnes
