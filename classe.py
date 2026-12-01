@@ -102,6 +102,10 @@ class Recette:
             - Un object Recette est crée avec les 2 attributs valide correspondant aux arguments nom_recette et nbr_ingrédients 
             ainsi qu'une liste "ingrédient" initialisé à vide. 
         '''
+        if not nom_recette:
+            raise ValueError
+        if nbr_ingredients <= 0:
+            raise ValueError
         self.__nom_recette = nom_recette
         self.__nbr_ingredients = nbr_ingredients
 
@@ -162,12 +166,14 @@ class Recette:
             - supprime l'ingrédient de la liste
             - si l'ingrédient n'est pas dans la liste, ne fait rien
         """
+        if len(self.__ingredient) == 0:
+            raise ValueError
         found = False
         for i in self.__ingredient:
             if i.nom == ingre:
                 found = True
         if not found:
-            return f"L'ingrédient {ingre} n'est pas dans la recette"
+            raise ValueError
 
         temp_l = []
         for i in self.__ingredient:
