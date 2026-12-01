@@ -3,7 +3,7 @@ from classe import Recette, Ingredient, Camp, Menu
 import json
 import  tkinter as tk
 
-def nb_personnes() -> None:
+def nb_personnes(event = None) -> None:
     
     nbr_personnes = int(champ_personnes.get().strip())
 
@@ -59,7 +59,7 @@ def recommencer() -> None:
     zone_depart.pack(side="top", padx=20, pady=25)
 
 
-def recette_choisi() -> None:
+def recette_choisi(event = None) -> None:
 
     chiffre_choisi = int(choix_recette.get().strip()) - 1
     if chiffre_choisi < 0 or chiffre_choisi >= len(menu.all_recette):
@@ -94,6 +94,7 @@ if __name__ == "__main__":
 
     champ_personnes = tk.Entry(zone_depart, width=25)
     champ_personnes.pack(side="left", padx=25)
+    champ_personnes.bind("<Return>", nb_personnes)
 
     bouton_personne = tk.Button(zone_depart, text="Valider", command=nb_personnes)
     bouton_personne.pack(side="left", padx=10)
@@ -119,6 +120,7 @@ if __name__ == "__main__":
 
         choix_recette = tk.Entry(zone_milieux_haute, width=20)
         choix_recette.pack(side="left", padx=25)
+        choix_recette.bind("<Return>", recette_choisi)
 
         bouton_recette = tk.Button(zone_milieux_haute, text="Valider", command=recette_choisi)
         bouton_recette.pack(side="left", padx=25)
