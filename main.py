@@ -10,7 +10,8 @@ def nb_personnes(event = None) -> None:
     nbr_personnes = int(champ_personnes.get().strip())
 
     if nbr_personnes <= 0:
-        raise ValueError("Aucune personne n'est présente au camp.")
+        resultat.config(text="Aucune personne n'est présente au camp.")
+        raise ValueError
 
     global camp
     camp = Camp(nb_personnes_total = nbr_personnes)
@@ -65,7 +66,9 @@ def recette_choisi(event = None) -> None:
 
     chiffre_choisi = int(choix_recette.get().strip()) - 1
     if chiffre_choisi < 0 or chiffre_choisi >= len(menu.all_recette):
-        raise ValueError(f"La recette {chiffre_choisi + 1} n'existe pas")
+        resultat_quantite.config(text="")
+        resultat_cout.config(text=f"La recette {chiffre_choisi + 1} n'existe pas")
+        raise ValueError
     recette_choisi = menu.all_recette[chiffre_choisi]
 
     cout = menu.calcul_cout(recette_choisi)
