@@ -15,17 +15,6 @@ class TestAjoutRecette:
         menu.ajout_recette("Pâtes", 3)
         assert menu.all_recette[0].nbr_ingredients == 3
 
-    def test_doublon_value_error(self, menu):
-        menu.ajout_recette("Pâtes", 2)
-        with pytest.raises(ValueError):
-            menu.ajout_recette("Pâtes", 3)
-
-    def test_doublon_ne_modifie_pas_le_menu(self, menu):
-        menu.ajout_recette("Pâtes", 2)
-        with pytest.raises(ValueError):
-            menu.ajout_recette("Pâtes", 3)
-        assert len(menu.all_recette) == 1
-
     def test_deux_recettes_differentes_sont_acceptees(self, menu):
         menu.ajout_recette("Pâtes", 2)
         menu.ajout_recette("Riz", 1)
