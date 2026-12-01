@@ -3,6 +3,8 @@ from classe import Recette, Ingredient, Camp, Menu
 import json
 import  tkinter as tk
 
+#L'ajout de l'utilisation du bouton "Enter" a été fait avec l'aide de l'IA
+
 def nb_personnes(event = None) -> None:
     
     nbr_personnes = int(champ_personnes.get().strip())
