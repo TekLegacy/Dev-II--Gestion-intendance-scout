@@ -14,6 +14,10 @@ class Camp:
         POST:
             - Un objet Camp est créé avec les attributs nb_jours, nb_personnes_total, budget_jour_personne, nb_pers_tranche et budget
         ''' 
+
+        if nb_jours <= 0 or nb_personnes_total < 0 or budget_jour_personne <= 0 :
+            raise ValueError("Les valeurs de nb_jours, nb_personnes_total et budget_jour_personne doivent être positives.")
+
         self.__nb_jours = nb_jours
         self.__nb_personnes_total = nb_personnes_total
         self.__budget_jour_personne = budget_jour_personne
@@ -33,6 +37,12 @@ class Camp:
             - Retourne un float représentant la portion totale de nourriture nécessaire pour le camp.
 
         '''
+        if len(self.__nb_pers_tranche) != 3:
+            raise ValueError("La liste nb_pers_tranche doit contenir exactement trois éléments.")
+        if any(not isinstance(x, int) or x < 0 for x in self.__nb_pers_tranche):
+            raise ValueError("Tous les éléments de nb_pers_tranche doivent être des entiers non négatifs.")
+            
+
         portion = self.__nb_pers_tranche[0] * 0.8 + self.__nb_pers_tranche[1] * 1 + self.__nb_pers_tranche[2] * 1.1
         return portion
     
@@ -72,6 +82,7 @@ class Camp:
         '''
         if self.budget >= cout:
             self.budget -= cout
+            return self.budget
         else:
             raise ValueError("Budget insuffisant pour déduire ce coût.") 
 
@@ -91,6 +102,10 @@ class Recette:
             - Un object Recette est crée avec les 2 attributs valide correspondant aux arguments nom_recette et nbr_ingrédients 
             ainsi qu'une liste "ingrédient" initialisé à vide. 
         '''
+        if not nom_recette:
+            raise ValueError
+        if nbr_ingredients <= 0:
+            raise ValueError
         self.__nom_recette = nom_recette
         self.__nbr_ingredients = nbr_ingredients
 
@@ -151,12 +166,14 @@ class Recette:
             - supprime l'ingrédient de la liste
             - si l'ingrédient n'est pas dans la liste, ne fait rien
         """
+        if len(self.__ingredient) == 0:
+            raise ValueError
         found = False
         for i in self.__ingredient:
             if i.nom == ingre:
                 found = True
         if not found:
-            return f"L'ingrédient {ingre} n'est pas dans la recette"
+            raise ValueError
 
         temp_l = []
         for i in self.__ingredient:
