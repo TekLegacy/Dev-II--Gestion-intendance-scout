@@ -67,7 +67,6 @@ class Camp:
         return self.__nb_pers_tranche
     
 
-    @budget.setter
     def deduire_cout(self, cout) -> None:
         '''
         Déduit le coût d'une recette du budget total du camp.
@@ -80,11 +79,13 @@ class Camp:
             - Met à jour l'attribut self.__budget en soustrayant le coût de la recette.
             - Le budget ne peut pas devenir négatif. Si le coût est supérieur au budget, une exception est levée.
         '''
-        if self.budget >= cout:
-            self.budget -= cout
-            return self.budget
+        if cout < 0:
+            raise ValueError
+        if self.__budget >= cout:
+            self.__budget -= cout
+            return self.__budget
         else:
-            raise ValueError("Budget insuffisant pour déduire ce coût.") 
+            raise ValueError
 
 
 
