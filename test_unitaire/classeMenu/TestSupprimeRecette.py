@@ -28,3 +28,7 @@ class TestSupprimeRecette:
         with pytest.raises(ValueError):
             menu.supprime_recette("Riz")
         assert len(menu.all_recette) == 1
+    
+    def test_menu_vide(self, menu):
+        with pytest.raises(ValueError):
+            menu.supprime_recette("Pâtes")
