@@ -25,7 +25,6 @@ class TestUnitaireIngredient(unittest.TestCase):
     def test_prix_zero(self):
         self.assertRaises(ValueError, Ingredient, "Tomate", 0.0, 2, True)
 
-# faire les borne ? 
 
     def test_paquets_negatif(self):
         self.assertRaises(ValueError, Ingredient, "Tomate", 5.0, -2, True)
