@@ -48,7 +48,7 @@ class TestUnitaireCamp(unittest.TestCase):
     def test_deduire_cout(self):
 
         with self.assertRaises(ValueError):
-            self.camp.deduire_cout(-200)
+            self.camp.deduire_cout(200)
 
         self.assertEqual(self.camp.deduire_cout(10), 140)
 
