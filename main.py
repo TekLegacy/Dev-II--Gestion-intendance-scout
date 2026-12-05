@@ -15,7 +15,7 @@ def nb_personnes(event = None) -> None:
 
     global camp
     camp = Camp(nb_personnes_total = nbr_personnes)
-
+    resultat_budget.config(text=f"Le budget total du camp de cette année ci est de  {camp.budget:.2f} €")
     affichage_recette()
 
 
@@ -111,6 +111,9 @@ if __name__ == "__main__":
 
     resultat = tk.Label(zone_recette, text="")
     resultat.pack(padx=10, pady=10)
+
+    resultat_budget = tk.Label(zone_recette, text="")
+    resultat_budget.pack(padx=10, pady=10)
 
     def fin_affichage() -> None:
         global choix_recette, resultat_cout, resultat_quantite, zone_bas, zone_milieux_haute
