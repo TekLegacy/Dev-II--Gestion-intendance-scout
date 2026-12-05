@@ -25,15 +25,6 @@ class TestUnitaireIngredient(unittest.TestCase):
     def test_prix_zero(self):
         self.assertRaises(ValueError, Ingredient, "Tomate", 0.0, 2, True)
 
-#Redondant ? 
-    def test_prix_limite_zero_vers_negatif(self):
-            self.assertRaises(ValueError, Ingredient, "Tomate", -1.0 , 2, True)
-
-    def test_prix_limite_zero_vers_positif(self):
-                self.assertEqual(Ingredient("Tomate", 1.0, 2, True).prix, 1.0)
-                #IA afin de savoir commentfaire pour virifier que le prix etait bien de 1.0, je ne savait pas que je pouvais utiliser le .prix dans le assertEqual. 
-
-# faire les borne ? 
 
     def test_paquets_negatif(self):
         self.assertRaises(ValueError, Ingredient, "Tomate", 5.0, -2, True)

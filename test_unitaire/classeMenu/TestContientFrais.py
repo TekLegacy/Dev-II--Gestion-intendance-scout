@@ -16,3 +16,12 @@ class TestContientFrais:
     def test_recette_sans_ingredient_renvoie_false(self, menu):
         r = Recette("Vide", 1)
         assert menu.contient_frais(r) is False
+
+    def test_lecture(self, menu):
+        r = Recette("Pâtes", 1)
+        r.ajout_ingredient("pâtes", 2.0, 1, True)
+        menu.contient_frais(r)
+        assert len(r.ingredient) == 1
+        assert r.ingredient[0].nom == "pâtes"
+        assert r.ingredient[0].prix == 2.0
+        assert r.ingredient[0].est_frais is True
