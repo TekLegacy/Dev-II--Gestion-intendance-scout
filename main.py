@@ -64,6 +64,7 @@ def affichage_recette() -> None:
 
 
     compteur = 0
+
     for i in recettes : 
         menu.ajout_recette(i, recettes[i][0])
         for j in recettes[i][1:]:
@@ -72,6 +73,7 @@ def affichage_recette() -> None:
 
     string_recette = "Recettes disponible :\n \n"
     compteur_recette_numero = 1
+
     for i in menu.all_recette :
         string_recette += f"{compteur_recette_numero}. {i.nom_recette}\n"
         compteur_recette_numero += 1
@@ -118,14 +120,13 @@ def recette_choisi(event = None) -> None:
     cout = menu.calcul_cout(recette_choisi)
 
     cout_tot = cout * camp.nb_personnes_total
-    quantite = menu.calcul_quantite(recette_choisi, camp.nb_personnes_total)
+    quantite = menu.calcul_quantite(recette_choisi, camp.calcule_portion())
 
     affichage_quantite = "Quantité nécessaire :\n"
 
 
     for i in quantite:
         affichage_quantite += f"{i.nom} : {quantite[i]}, "
-        print(i.est_frais)
 
         if i.est_frais == "True":
              affichage_quantite += " Produit frais\n"

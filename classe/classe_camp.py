@@ -47,8 +47,6 @@ class Camp:
         '''
         if len(self.__nb_pers_tranche) != 3:
             raise ValueError("La liste nb_pers_tranche doit contenir exactement trois éléments.")
-        if any(not isinstance(x, int) or x < 0 for x in self.__nb_pers_tranche):
-            raise ValueError("Tous les éléments de nb_pers_tranche doivent être des entiers non négatifs.")
             
 
         portion = self.__nb_pers_tranche[0] * 0.8 + self.__nb_pers_tranche[1] * 1 + self.__nb_pers_tranche[2] * 1.1
