@@ -150,6 +150,11 @@ def recette_choisi(event = None) -> None:
         return
 
 
+def trouver_recette_par_nom(nom):
+    for recette in menu.all_recette:
+        if recette.nom_recette == nom:
+            return recette
+    return None
 
 
     
