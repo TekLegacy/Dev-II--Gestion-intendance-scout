@@ -168,3 +168,25 @@ class Menu:
             if recette.nom_recette == nom:
                 return recette
         raise ValueError("La recette n'existe pas dans le menu.")
+
+    def modifier_recette(self, ancien_nom, nouveau_nom) -> str:
+        """
+        Renomme une recette présente dans le menu.
+
+        PRE:
+            - ancien_nom et nouveau_nom sont des strings
+            - nouveau_nom n'est pas vide
+
+        POST:
+            - le nom de la recette est changé par le nouveau_nom
+            - il lève ValueError si la recette n'existe pas ou si nouveau_nom est vide ou si une autre recette porte déjà ce nom alors le menu n'est pas modifié
+        """
+        recette = self.__trouver_recette(ancien_nom)
+        if not nouveau_nom:
+            raise ValueError("Le nouveau nom de la recette ne peut pas être vide.")
+        for r in self.__all_recette:
+            if r is not recette and r.nom_recette == nouveau_nom:
+                raise ValueError("Une recette avec ce nom existe déjà dans le menu.")
+        recette.nom_recette = nouveau_nom
+        return f"La recette {ancien_nom} a bien été renommée en {nouveau_nom}"
+
