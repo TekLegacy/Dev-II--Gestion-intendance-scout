@@ -1,3 +1,5 @@
+import math
+
 from classe.classe_recette import Recette
 #aide de de l'IA pour creer le chemin avec le dossier classe
 
@@ -134,7 +136,7 @@ class Menu:
             raise ValueError("Aucune personne n'est présente au camp.")
         quantites= {}
         for ingredient in recette.ingredient: 
-            quantite_totale = ingredient.paquets * nombre_personnes
+            quantite_totale = math.ceil(ingredient.paquets * nombre_personnes)
             quantites[ingredient] = quantite_totale
         return quantites
 
