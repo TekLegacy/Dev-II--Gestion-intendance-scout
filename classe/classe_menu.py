@@ -210,5 +210,12 @@ class Menu:
         recette = self.__trouver_recette(nom_recette)
         return recette.ajout_ingredient(nom, prix, paquets, est_frais)
 
+    def supprimer_ingredient_recette(self, nom_recette, nom_ingredient) -> str:
+        """
+        il supprime un ingrédient d'une recette du menu.
+        """
+        recette = self.__trouver_recette(nom_recette)
+        return recette.supprimer_ingredient(nom_ingredient)
+
 
 
