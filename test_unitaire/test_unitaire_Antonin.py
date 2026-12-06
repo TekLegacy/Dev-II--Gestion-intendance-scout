@@ -1,10 +1,13 @@
 import sys
 import os
+import unittest
+
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 # Donner par IA car nous avions un problem de chemin.
 
-from classe import Ingredient, Menu
-import unittest
+from classe.classe_menu import Menu
+from classe.classe_ingredient import Ingredient 
+
 
 
 class TestUnitaireIngredient(unittest.TestCase):

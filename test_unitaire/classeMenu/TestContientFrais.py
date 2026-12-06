@@ -1,4 +1,4 @@
-from classe import Recette
+from classe.classe_recette import Recette
 
 
 class TestContientFrais:
