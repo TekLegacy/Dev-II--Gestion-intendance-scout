@@ -20,7 +20,6 @@ def nb_personnes(event = None) -> None:
 
         budget_jour_personne = float(champ_budget.get().strip())
         nb_jours = int(champ_jours.get().strip())
-    
     except ValueError:
         resultat.config(text="Veuillez entrer des valeurs les groupes, le budget et le nombre de jours.")
         return
