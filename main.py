@@ -156,6 +156,54 @@ def trouver_recette_par_nom(nom):
             return recette
     return None
 
+def formulaire_ingredient(parent, titre, ingredient, valider) -> None:
+    '''
+    Ouvre une fenêtre pour saisir un ingrédient.
+    ingredient : objet Ingredient à modifier, ou None pour un ajout.
+    valider : fonction appelée avec (nom, prix, paquets, est_frais).
+              Si elle lève ValueError, le message est affiché et la fenêtre reste ouverte.
+    '''
+    f = tk.Toplevel(parent)
+    f.title(titre)
+
+    valeurs = {"nom": "", "prix": "", "paquets": ""}
+    if ingredient is not None:
+        valeurs = {
+            "nom": ingredient.nom,
+            "prix": str(ingredient.prix),
+            "paquets": str(ingredient.paquets),
+        }
+
+    champs = {}
+    libelles = [("Nom :", "nom"), ("Prix (€) :", "prix"), ("Nombre de paquets :", "paquets")]
+    for ligne, (libelle, cle) in enumerate(libelles):
+        tk.Label(f, text=libelle, width=18, anchor="w").grid(row=ligne, column=0, padx=10, pady=4)
+        champ = tk.Entry(f, width=20)
+        champ.insert(0, valeurs[cle])
+        champ.grid(row=ligne, column=1, padx=10, pady=4)
+        champs[cle] = champ
+
+    var_frais = tk.BooleanVar(value=ingredient.est_frais if ingredient is not None else False)
+    tk.Checkbutton(f, text="Produit frais", variable=var_frais).grid(row=3, column=0, columnspan=2, pady=4)
+
+    def au_valider() -> None:
+        try:
+            nom = champs["nom"].get().strip()
+            prix = float(champs["prix"].get().strip().replace(",", "."))
+            paquets = int(champs["paquets"].get().strip())
+        except ValueError:
+            messagebox.showerror("Erreur", "Le prix doit être un nombre et le nombre de paquets un entier.", parent=f)
+            return
+        try:
+            valider(nom, prix, paquets, var_frais.get())
+        except ValueError as e:
+            messagebox.showerror("Erreur", str(e), parent=f)
+            return
+        f.destroy()
+
+    tk.Button(f, text="Valider", command=au_valider).grid(row=4, column=0, columnspan=2, pady=8)
+
+
 
     
 
