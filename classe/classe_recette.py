@@ -27,6 +27,12 @@ class Recette:
     def nom_recette(self) -> str:
         return self.__nom_recette
 
+    @nom_recette.setter
+    def nom_recette(self, nouveau_nom: str) -> None:
+        if not nouveau_nom:
+            raise ValueError("Le nom de la recette ne peut pas être vide.")
+        self.__nom_recette = nouveau_nom
+
     @property
     def nbr_ingredients(self) -> int:
         return self.__nbr_ingredients
