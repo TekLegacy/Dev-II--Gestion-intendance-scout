@@ -103,3 +103,22 @@ class Recette:
 
     def __str__(self) -> str:
         return f"La recette {self.__nom_recette} contient {self.__nbr_ingredients} ingrédients."
+
+
+    def __trouver_index_ingredient(self, nom) -> int:
+        '''
+        Retourne la position de l'ingrédient "nom" dans la liste ingredient.
+
+        PRE:
+            - nom est un string
+
+        POST:
+            - retourne l'index de l'ingrédient
+            - il lève ValueError si l'ingrédient n'est pas dans la recette
+        '''
+
+        for index, i in enumerate(self.__ingredient):
+            if i.nom == nom:
+                return index
+        raise ValueError(f"L'ingrédient {nom} n'est pas dans la recette")
+
