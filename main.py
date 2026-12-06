@@ -21,7 +21,7 @@ def nb_personnes(event = None) -> None:
         budget_jour_personne = float(champ_budget.get().strip())
         nb_jours = int(champ_jours.get().strip())
     except ValueError:
-        resultat.config(text="Veuillez entrer des valeurs les groupes, le budget et le nombre de jours.")
+        resultat.config(text="Veuillez entrer des valeurs correctes pour les groupes, le budget et le nombre de jours.")
         return
 
     nbr_personnes = groupe1 + groupe2 + groupe3
@@ -38,16 +38,16 @@ def nb_personnes(event = None) -> None:
     except ValueError as e:
         
         if str(e) == "nb_pers_tranche":
-            resultat.config(text="Erreur : Le nombre de personnes dans chaque tranche d'âge doit être un entier positif.")
+            resultat.config(text="Le nombre de personnes dans chaque tranche d'âge doit être un entier positif.")
         
         elif str(e) == "nb_personnes_total":
-            resultat.config(text="Erreur : Le nombre total de personnes doit être un entier positif.")
+            resultat.config(text="Le nombre total de personnes doit être un entier positif.")
         
         elif str(e) == "budget_jour_personne":
-            resultat.config(text="Erreur : Le budget par jour et par personne doit être un nombre positif.")
+            resultat.config(text="Le budget par jour et par personne doit être un nombre positif.")
         
         elif str(e) == "nb_jours":
-            resultat.config(text="Erreur : Le nombre de jours du camp doit être un entier positif.")
+            resultat.config(text="Le nombre de jours du camp doit être un entier positif.")
         
         return
 
@@ -139,11 +139,11 @@ def recette_choisi(event = None) -> None:
     
     except ValueError as e:
         if str(e) == "negatif":
-            resultat_cout.config(text="Erreur : Le coût total de la recette est négatif.")
+            resultat_cout.config(text="Le coût total de la recette est négatif.")
             resultat_quantite.config(text="")
         
         elif str(e) == "positif":
-            resultat_cout.config(text="Erreur : Le coût total de la recette dépasse le budget du camp.")
+            resultat_cout.config(text="Le coût total de la recette dépasse le budget du camp.")
             resultat_quantite.config(text="")
 
         return
