@@ -27,6 +27,12 @@ class Recette:
     def nom_recette(self) -> str:
         return self.__nom_recette
 
+    @nom_recette.setter
+    def nom_recette(self, nouveau_nom: str) -> None:
+        if not nouveau_nom:
+            raise ValueError("Le nom de la recette ne peut pas être vide.")
+        self.__nom_recette = nouveau_nom
+
     @property
     def nbr_ingredients(self) -> int:
         return self.__nbr_ingredients
@@ -54,7 +60,7 @@ class Recette:
         """
         for i in self.__ingredient:
             if i.nom == nom:
-                return f"L'ingrédient {nom} est déjà dans le recette"
+                raise ValueError(f"L'ingrédient {nom} est déjà dans la recette")
         ing = Ingredient(nom, prix, paquet, est_frais)
         if len(self.__ingredient) < self.__nbr_ingredients:
             self.__ingredient.append(ing)
@@ -97,3 +103,55 @@ class Recette:
 
     def __str__(self) -> str:
         return f"La recette {self.__nom_recette} contient {self.__nbr_ingredients} ingrédients."
+
+
+    def __trouver_index_ingredient(self, nom) -> int:
+        '''
+        Retourne la position de l'ingrédient "nom" dans la liste ingredient.
+
+        PRE:
+            - nom est un string
+
+        POST:
+            - retourne l'index de l'ingrédient
+            - il lève ValueError si l'ingrédient n'est pas dans la recette
+        '''
+        for index, i in enumerate(self.__ingredient):
+            if i.nom == nom:
+                return index
+        raise ValueError(f"L'ingrédient {nom} n'est pas dans la recette")
+
+    def modifier_ingredient(self, nom_actuel, nouveau_nom=None, nouveau_prix=None,
+                            nouveau_paquets=None, nouveau_est_frais=None) -> str:
+        '''
+        Modifie un ingrédient de la recette.
+        Si un paramètre est laissé à None alors il ne modifie pas la valeur precendentes.
+
+        PRE:
+            - nom_actuel est le nom d'un ingrédient présent dans la recette
+            - nouveau_nom, si fourni, est un string non vide et non déjà utilisé par un autre ingrédient de la recette
+            - nouveau_prix, si fourni, est un float plus grand que 0
+            - nouveau_paquets, si fourni, est un entier plus grand ou égal à 1
+            - nouveau_est_frais, si fourni, est un booléen
+
+        POST:
+            - l'ingrédient est remplacé par un nouvel objet Ingredient avec les valeurs mises à jour
+            - il retourne un message de confirmation
+            - il lève ValueError si une valeur est invalide ou si le nom est déjà utilisé alors la recette n'est pas modifiée
+        '''
+        index = self.__trouver_index_ingredient(nom_actuel)
+        ancien = self.__ingredient[index]
+
+        if nouveau_nom is not None and nouveau_nom != nom_actuel:
+            for i in self.__ingredient:
+                if i.nom == nouveau_nom:
+                    raise ValueError(f"L'ingrédient {nouveau_nom} est déjà dans la recette")
+
+        nouvel_ingredient = Ingredient(
+            nouveau_nom if nouveau_nom is not None else ancien.nom,
+            nouveau_prix if nouveau_prix is not None else ancien.prix,
+            nouveau_paquets if nouveau_paquets is not None else ancien.paquets,
+            nouveau_est_frais if nouveau_est_frais is not None else ancien.est_frais
+        )
+        self.__ingredient[index] = nouvel_ingredient
+        return f"L'ingrédient {nom_actuel} a bien été modifié"

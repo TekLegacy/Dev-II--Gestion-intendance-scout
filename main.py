@@ -7,6 +7,7 @@ from classe.classe_ingredient import Ingredient
 
 import json
 import  tkinter as tk
+from tkinter import messagebox, simpledialog
 
 #L'ajout de l'utilisation du bouton "Enter" a été fait avec l'aide de l'IA
 
@@ -69,19 +70,18 @@ def affichage_recette() -> None:
         menu.ajout_recette(i, recettes[i][0])
         for j in recettes[i][1:]:
             menu.all_recette[compteur].ajout_ingredient(j["nom"], j["prix"], j["paquets"], j["est_frais"])
-        compteur += 1    
+        compteur += 1
 
-    string_recette = "Recettes disponible :\n \n"
-    compteur_recette_numero = 1
-
-    for i in menu.all_recette :
-        string_recette += f"{compteur_recette_numero}. {i.nom_recette}\n"
-        compteur_recette_numero += 1
-
-    resultat.config(text=string_recette)
+    afficher_liste_recettes()
 
     zone_depart.pack_forget()
     fin_affichage()
+
+def afficher_liste_recettes() -> None:
+    texte = "Recettes disponible :\n \n"
+    for numero, recette in enumerate(menu.all_recette, start=1):
+        texte += f"{numero}. {recette.nom_recette}\n"
+    resultat.config(text=texte)
 
 
 def recommencer() -> None:
@@ -149,7 +149,178 @@ def recette_choisi(event = None) -> None:
 
         return
 
-    
+
+def trouver_recette_par_nom(nom):
+    for recette in menu.all_recette:
+        if recette.nom_recette == nom:
+            return recette
+    return None
+
+def formulaire_ingredient(parent, titre, ingredient, valider) -> None:
+
+    f = tk.Toplevel(parent)
+    f.title(titre)
+
+    valeurs = {"nom": "", "prix": "", "paquets": ""}
+    if ingredient is not None:
+        valeurs = {
+            "nom": ingredient.nom,
+            "prix": str(ingredient.prix),
+            "paquets": str(ingredient.paquets),
+        }
+
+    champs = {}
+    libelles = [("Nom :", "nom"), ("Prix (€) :", "prix"), ("Nombre de paquets :", "paquets")]
+    for ligne, (libelle, cle) in enumerate(libelles):
+        tk.Label(f, text=libelle, width=18, anchor="w").grid(row=ligne, column=0, padx=10, pady=4)
+        champ = tk.Entry(f, width=20)
+        champ.insert(0, valeurs[cle])
+        champ.grid(row=ligne, column=1, padx=10, pady=4)
+        champs[cle] = champ
+
+    var_frais = tk.BooleanVar(value=ingredient.est_frais if ingredient is not None else False)
+    tk.Checkbutton(f, text="Produit frais", variable=var_frais).grid(row=3, column=0, columnspan=2, pady=4)
+
+    def au_valider() -> None:
+        try:
+            nom = champs["nom"].get().strip()
+            prix = float(champs["prix"].get().strip().replace(",", "."))
+            paquets = int(champs["paquets"].get().strip())
+        except ValueError:
+            messagebox.showerror("Erreur", "Le prix doit être un nombre et le nombre de paquets un entier.", parent=f)
+            return
+        try:
+            valider(nom, prix, paquets, var_frais.get())
+        except ValueError as e:
+            messagebox.showerror("Erreur", str(e), parent=f)
+            return
+        f.destroy()
+
+    tk.Button(f, text="Valider", command=au_valider).grid(row=4, column=0, columnspan=2, pady=8)
+
+def ouvrir_gestion_recettes() -> None:
+    fenetre_gestion = tk.Toplevel(fenetre)
+    fenetre_gestion.title("Gérer les recettes")
+
+    cadre_gauche = tk.Frame(fenetre_gestion)
+    cadre_gauche.pack(side="left", padx=10, pady=10, fill="y")
+    cadre_droite = tk.Frame(fenetre_gestion)
+    cadre_droite.pack(side="left", padx=10, pady=10, fill="y")
+
+    tk.Label(cadre_gauche, text="Recettes").pack()
+    liste_recettes = tk.Listbox(cadre_gauche, width=30, height=12, exportselection=False)
+    liste_recettes.pack()
+    tk.Button(cadre_gauche, text="Renommer la recette", command=lambda: action_renommer()).pack(pady=5)
+
+    tk.Label(cadre_droite, text="Ingrédients de la recette sélectionnée").pack()
+    liste_ingredients = tk.Listbox(cadre_droite, width=60, height=12, exportselection=False)
+    liste_ingredients.pack()
+
+    cadre_boutons = tk.Frame(cadre_droite)
+    cadre_boutons.pack(pady=5)
+
+    def recette_selectionnee():
+        selection = liste_recettes.curselection()
+        if not selection:
+            messagebox.showwarning("Attention", "Sélectionnez une recette.", parent=fenetre_gestion)
+            return None
+        return liste_recettes.get(selection[0])
+
+    def ingredient_selectionne():
+        selection = liste_ingredients.curselection()
+        if not selection:
+            messagebox.showwarning("Attention", "Sélectionnez un ingrédient.", parent=fenetre_gestion)
+            return None
+        return selection[0]
+
+    def rafraichir_ingredients() -> None:
+        liste_ingredients.delete(0, tk.END)
+        selection = liste_recettes.curselection()
+        if not selection:
+            return
+        recette = trouver_recette_par_nom(liste_recettes.get(selection[0]))
+        if recette is None:
+            return
+        for ing in recette.ingredient:
+            statut = "frais" if ing.est_frais else "non frais"
+            liste_ingredients.insert(
+                tk.END, f"{ing.nom} | {ing.prix:.2f} € | {ing.paquets} paquet(s) | {statut}"
+            )
+
+    def rafraichir_recettes() -> None:
+        liste_recettes.delete(0, tk.END)
+        for recette in menu.all_recette:
+            liste_recettes.insert(tk.END, recette.nom_recette)
+        afficher_liste_recettes()
+        rafraichir_ingredients()
+
+    def action_renommer() -> None:
+        nom = recette_selectionnee()
+        if nom is None:
+            return
+        nouveau = simpledialog.askstring("Renommer la recette", "Nouveau nom :",
+                                         initialvalue=nom, parent=fenetre_gestion)
+        if nouveau is None:
+            return
+        try:
+            menu.modifier_recette(nom, nouveau.strip())
+        except ValueError as e:
+            messagebox.showerror("Erreur", str(e), parent=fenetre_gestion)
+            return
+        rafraichir_recettes()
+
+    def action_ajouter() -> None:
+        nom_rec = recette_selectionnee()
+        if nom_rec is None:
+            return
+
+        def valider(nom, prix, paquets, frais) -> None:
+            menu.ajouter_ingredient_recette(nom_rec, nom, prix, paquets, frais)
+            rafraichir_ingredients()
+
+        formulaire_ingredient(fenetre_gestion, "Ajouter un ingrédient", None, valider)
+
+    def action_modifier() -> None:
+        nom_rec = recette_selectionnee()
+        if nom_rec is None:
+            return
+        index = ingredient_selectionne()
+        if index is None:
+            return
+        ancien = trouver_recette_par_nom(nom_rec).ingredient[index]
+
+        def valider(nom, prix, paquets, frais) -> None:
+            menu.modifier_ingredient_recette(nom_rec, ancien.nom, nouveau_nom=nom,
+                                             nouveau_prix=prix, nouveau_paquets=paquets,
+                                             nouveau_est_frais=frais)
+            rafraichir_ingredients()
+
+        formulaire_ingredient(fenetre_gestion, "Modifier l'ingrédient", ancien, valider)
+
+    def action_supprimer() -> None:
+        nom_rec = recette_selectionnee()
+        if nom_rec is None:
+            return
+        index = ingredient_selectionne()
+        if index is None:
+            return
+        ingredient = trouver_recette_par_nom(nom_rec).ingredient[index]
+        if not messagebox.askyesno("Supprimer", f"Supprimer {ingredient.nom} de la recette ?",
+                                   parent=fenetre_gestion):
+            return
+        try:
+            menu.supprimer_ingredient_recette(nom_rec, ingredient.nom)
+        except ValueError as e:
+            messagebox.showerror("Erreur", str(e), parent=fenetre_gestion)
+            return
+        rafraichir_ingredients()
+
+    tk.Button(cadre_boutons, text="Ajouter", command=action_ajouter).pack(side="left", padx=5)
+    tk.Button(cadre_boutons, text="Modifier", command=action_modifier).pack(side="left", padx=5)
+    tk.Button(cadre_boutons, text="Supprimer", command=action_supprimer).pack(side="left", padx=5)
+
+    liste_recettes.bind("<<ListboxSelect>>", lambda e: rafraichir_ingredients())
+    rafraichir_recettes()
 
     
 
@@ -277,6 +448,9 @@ if __name__ == "__main__":
 
         resultat_quantite = tk.Label(zone_bas, text="")
         resultat_quantite.pack(padx=10, pady=10)
+
+        bouton_gestion = tk.Button(zone_bas, text="Gérer les recettes", command=ouvrir_gestion_recettes)
+        bouton_gestion.pack(side="top", pady=10)
 
         bouton_recommencer = tk.Button(zone_bas, text="Recommencer", command=recommencer)
         bouton_recommencer.pack(side="top", pady=10)
