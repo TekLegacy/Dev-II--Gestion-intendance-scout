@@ -1,10 +1,11 @@
 import sys
 import os
+import unittest
+
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 # Donner par IA car nous avions un problem de chemin.
 
-from classe import Camp
-import unittest
+from classe.classe_camp import Camp
 
 
 class TestUnitaireCamp(unittest.TestCase):

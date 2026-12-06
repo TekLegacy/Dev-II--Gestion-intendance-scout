@@ -1,4 +1,8 @@
-from classe import Camp, Recette, Menu, Ingredient
+from classe.classe_recette import Recette
+from classe.classe_camp import Camp
+from classe.classe_menu import Menu
+from classe.classe_ingredient import Ingredient
+##aide de de l'IA pour creer le chemin avec le dossier classe
 import json
 
 camp = Camp(nb_personnes_total = 10)
