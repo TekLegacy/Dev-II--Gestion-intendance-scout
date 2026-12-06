@@ -135,7 +135,7 @@ class Menu:
         quantites= {}
         for ingredient in recette.ingredient: 
             quantite_totale = ingredient.paquets * nombre_personnes
-            quantites[ingredient.nom] = quantite_totale
+            quantites[ingredient] = quantite_totale
         return quantites
 
     def __str__(self) -> str: # en cours

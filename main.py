@@ -20,7 +20,7 @@ def nb_personnes(event = None) -> None:
 
     global camp
     camp = Camp(nb_personnes_total = nbr_personnes)
-    resultat_budget.config(text=f"Le budget total du camp de cette année ci est de  {camp.budget:.2f} €")
+    resultat_budget.config(text=f"Le budget total du camp est de  {camp.budget:.2f} €")
     affichage_recette()
 
 
@@ -70,11 +70,15 @@ def recommencer() -> None:
 def recette_choisi(event = None) -> None:
 
     chiffre_choisi = int(choix_recette.get().strip()) - 1
+
     if chiffre_choisi < 0 or chiffre_choisi >= len(menu.all_recette):
         resultat_quantite.config(text="")
         resultat_cout.config(text=f"La recette {chiffre_choisi + 1} n'existe pas")
         raise ValueError
+
+
     recette_choisi = menu.all_recette[chiffre_choisi]
+    
 
     cout = menu.calcul_cout(recette_choisi)
 
@@ -83,8 +87,15 @@ def recette_choisi(event = None) -> None:
 
     affichage_quantite = "Quantité nécessaire :\n"
 
+
     for i in quantite:
-        affichage_quantite += f"{i} : {quantite[i]}\n"
+        affichage_quantite += f"{i.nom} : {quantite[i]}, "
+        print(i.est_frais)
+
+        if i.est_frais == "True":
+             affichage_quantite += " Produit frais\n"
+        else:
+            affichage_quantite += " Produit non frais\n"
     
     resultat_cout.config(text=f"Coût total : {cout_tot}")
     resultat_quantite.config(text=f"{affichage_quantite}")
