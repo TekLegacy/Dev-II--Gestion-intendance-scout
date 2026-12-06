@@ -7,6 +7,7 @@ from classe.classe_ingredient import Ingredient
 
 import json
 import  tkinter as tk
+from tkinter import messagebox, simpledialog
 
 #L'ajout de l'utilisation du bouton "Enter" a été fait avec l'aide de l'IA
 
@@ -69,19 +70,18 @@ def affichage_recette() -> None:
         menu.ajout_recette(i, recettes[i][0])
         for j in recettes[i][1:]:
             menu.all_recette[compteur].ajout_ingredient(j["nom"], j["prix"], j["paquets"], j["est_frais"])
-        compteur += 1    
+        compteur += 1
 
-    string_recette = "Recettes disponible :\n \n"
-    compteur_recette_numero = 1
-
-    for i in menu.all_recette :
-        string_recette += f"{compteur_recette_numero}. {i.nom_recette}\n"
-        compteur_recette_numero += 1
-
-    resultat.config(text=string_recette)
+    afficher_liste_recettes()
 
     zone_depart.pack_forget()
     fin_affichage()
+
+def afficher_liste_recettes() -> None:
+    texte = "Recettes disponible :\n \n"
+    for numero, recette in enumerate(menu.all_recette, start=1):
+        texte += f"{numero}. {recette.nom_recette}\n"
+    resultat.config(text=texte)
 
 
 def recommencer() -> None:
@@ -149,7 +149,8 @@ def recette_choisi(event = None) -> None:
 
         return
 
-    
+
+
 
     
 
@@ -277,6 +278,9 @@ if __name__ == "__main__":
 
         resultat_quantite = tk.Label(zone_bas, text="")
         resultat_quantite.pack(padx=10, pady=10)
+
+        bouton_gestion = tk.Button(zone_bas, text="Gérer les recettes", command=ouvrir_gestion_recettes)
+        bouton_gestion.pack(side="top", pady=10)
 
         bouton_recommencer = tk.Button(zone_bas, text="Recommencer", command=recommencer)
         bouton_recommencer.pack(side="top", pady=10)
