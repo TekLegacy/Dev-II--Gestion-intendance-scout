@@ -32,7 +32,7 @@ def nb_personnes(event = None) -> None:
         camp = Camp(nb_jours = nb_jours, budget_jour_personne = budget_jour_personne, nb_personnes_total = nbr_personnes, nb_pers_tranche = [groupe1, groupe2, groupe3])
         
         
-        resultat_budget.config(text=f"Le budget total du camp est de  {camp.budget:.2f} €")
+        resultat_budget.config(text=f"Le budget du camp est de  {camp.budget:.2f} €")
 
         affichage_recette()
     except ValueError as e:
@@ -121,20 +121,40 @@ def recette_choisi(event = None) -> None:
 
     cout_tot = cout * camp.nb_personnes_total
     quantite = menu.calcul_quantite(recette_choisi, camp.calcule_portion())
+    try:
+        camp.deduire_cout(cout_tot)
+        resultat_budget.config(text=f"Le budget du camp est de  {camp.budget:.2f} €")
 
-    affichage_quantite = "Quantité nécessaire :\n"
+        affichage_quantite = "Quantité nécessaire :\n"
 
+        for i in quantite:
+            affichage_quantite += f"{i.nom} : {quantite[i]}, "
 
-    for i in quantite:
-        affichage_quantite += f"{i.nom} : {quantite[i]}, "
-
-        if i.est_frais == "True":
-             affichage_quantite += " Produit frais\n"
-        else:
-            affichage_quantite += " Produit non frais\n"
+            if i.est_frais == "True":
+                affichage_quantite += " Produit frais\n"
+            else:
+                affichage_quantite += " Produit non frais\n"
+        
+        resultat_quantite.config(text=affichage_quantite)
+        resultat_cout.config(text=f"Le coût total de la recette est de {cout_tot:.2f} €")
     
-    resultat_cout.config(text=f"Coût total : {cout_tot}")
-    resultat_quantite.config(text=f"{affichage_quantite}")
+    except ValueError as e:
+        if str(e) == "negatif":
+            resultat_cout.config(text="Erreur : Le coût total de la recette est négatif.")
+            resultat_quantite.config(text="")
+        
+        elif str(e) == "positif":
+            resultat_cout.config(text="Erreur : Le coût total de la recette dépasse le budget du camp.")
+            resultat_quantite.config(text="")
+
+        return
+
+    
+
+    
+
+    
+
  
 
 

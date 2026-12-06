@@ -86,9 +86,9 @@ class Camp:
             - Le budget ne peut pas devenir négatif. Si le coût est supérieur au budget, une exception est levée.
         '''
         if cout < 0:
-            raise ValueError
+            raise ValueError("negatif")
         if self.__budget >= cout:
             self.__budget -= cout
             return self.__budget
         else:
-            raise ValueError
+            raise ValueError("positif")
