@@ -1,6 +1,7 @@
 # mettre le import recette sur le fichier cofig  ne sert a rien vu que c'est pas utilisé
 import pytest
-from classe import Recette
+
+from classe.classe_recette import Recette
 
 
 class TestCalculCout:
