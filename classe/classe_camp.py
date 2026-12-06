@@ -13,10 +13,19 @@ class Camp:
         POST:
             - Un objet Camp est créé avec les attributs nb_jours, nb_personnes_total, budget_jour_personne, nb_pers_tranche et budget
         ''' 
+        for i in nb_pers_tranche:
+            if not isinstance(i, int) or i < 0:
+                raise ValueError("nb_pers_tranche")
 
-        if nb_jours <= 0 or nb_personnes_total < 0 or budget_jour_personne <= 0 :
-            raise ValueError("Les valeurs de nb_jours, nb_personnes_total et budget_jour_personne doivent être positives.")
-
+        if nb_personnes_total < 0 :
+            raise ValueError("nb_personnes_total")
+        
+        if budget_jour_personne <= 0 :
+            raise ValueError("budget_jour_personne")
+        
+        if nb_jours <= 0 :
+            raise ValueError("nb_jours")
+        
         self.__nb_jours = nb_jours
         self.__nb_personnes_total = nb_personnes_total
         self.__budget_jour_personne = budget_jour_personne
