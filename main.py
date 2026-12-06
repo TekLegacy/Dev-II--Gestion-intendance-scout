@@ -7,21 +7,49 @@ from classe.classe_ingredient import Ingredient
 
 import json
 import  tkinter as tk
+from tkinter import messagebox, simpledialog
 
 #L'ajout de l'utilisation du bouton "Enter" a été fait avec l'aide de l'IA
 
 def nb_personnes(event = None) -> None:
-    
-    nbr_personnes = int(champ_personnes.get().strip())
 
-    if nbr_personnes <= 0:
-        resultat.config(text="Aucune personne n'est présente au camp.")
-        raise ValueError
+    try:
+        groupe1 = int(champ_groupe1.get().strip())
+        groupe2 = int(champ_groupe2.get().strip())
+        groupe3 = int(champ_groupe3.get().strip())
 
-    global camp
-    camp = Camp(nb_personnes_total = nbr_personnes)
-    resultat_budget.config(text=f"Le budget total du camp de cette année ci est de  {camp.budget:.2f} €")
-    affichage_recette()
+        budget_jour_personne = float(champ_budget.get().strip())
+        nb_jours = int(champ_jours.get().strip())
+    except ValueError:
+        resultat.config(text="Veuillez entrer des valeurs les groupes, le budget et le nombre de jours.")
+        return
+
+    nbr_personnes = groupe1 + groupe2 + groupe3
+
+
+    try: 
+        global camp
+        camp = Camp(nb_jours = nb_jours, budget_jour_personne = budget_jour_personne, nb_personnes_total = nbr_personnes, nb_pers_tranche = [groupe1, groupe2, groupe3])
+        
+        
+        resultat_budget.config(text=f"Le budget du camp est de  {camp.budget:.2f} €")
+
+        affichage_recette()
+    except ValueError as e:
+        
+        if str(e) == "nb_pers_tranche":
+            resultat.config(text="Erreur : Le nombre de personnes dans chaque tranche d'âge doit être un entier positif.")
+        
+        elif str(e) == "nb_personnes_total":
+            resultat.config(text="Erreur : Le nombre total de personnes doit être un entier positif.")
+        
+        elif str(e) == "budget_jour_personne":
+            resultat.config(text="Erreur : Le budget par jour et par personne doit être un nombre positif.")
+        
+        elif str(e) == "nb_jours":
+            resultat.config(text="Erreur : Le nombre de jours du camp doit être un entier positif.")
+        
+        return
 
 
 
@@ -36,28 +64,36 @@ def affichage_recette() -> None:
 
 
     compteur = 0
+
     for i in recettes : 
         menu.ajout_recette(i, recettes[i][0])
         for j in recettes[i][1:]:
             menu.all_recette[compteur].ajout_ingredient(j["nom"], j["prix"], j["paquets"], j["est_frais"])
-        compteur += 1    
+        compteur += 1
 
-    string_recette = "Recettes disponible :\n \n"
-    compteur_recette_numero = 1
-    for i in menu.all_recette :
-        string_recette += f"{compteur_recette_numero}. {i.nom_recette}\n"
-        compteur_recette_numero += 1
-
-    resultat.config(text=string_recette)
+    afficher_liste_recettes()
 
     zone_depart.pack_forget()
     fin_affichage()
+
+def afficher_liste_recettes() -> None:
+    texte = "Recettes disponible :\n \n"
+    for numero, recette in enumerate(menu.all_recette, start=1):
+        texte += f"{numero}. {recette.nom_recette}\n"
+    resultat.config(text=texte)
 
 
 def recommencer() -> None:
     zone_bas.forget()
     zone_milieux_haute.forget()
-    champ_personnes.delete(0, tk.END)
+
+    champ_groupe1.delete(0, tk.END)
+    champ_groupe2.delete(0, tk.END)
+    champ_groupe3.delete(0, tk.END)
+
+    champ_budget.delete(0, tk.END)
+    champ_jours.delete(0, tk.END)
+
     choix_recette.delete(0, tk.END)
     resultat.config(text="")
     resultat_cout.config(text="")
@@ -70,46 +106,311 @@ def recommencer() -> None:
 def recette_choisi(event = None) -> None:
 
     chiffre_choisi = int(choix_recette.get().strip()) - 1
+
     if chiffre_choisi < 0 or chiffre_choisi >= len(menu.all_recette):
         resultat_quantite.config(text="")
         resultat_cout.config(text=f"La recette {chiffre_choisi + 1} n'existe pas")
         raise ValueError
+
+
     recette_choisi = menu.all_recette[chiffre_choisi]
+    
 
     cout = menu.calcul_cout(recette_choisi)
 
     cout_tot = cout * camp.nb_personnes_total
-    quantite = menu.calcul_quantite(recette_choisi, camp.nb_personnes_total)
+    quantite = menu.calcul_quantite(recette_choisi, camp.calcule_portion())
+    try:
+        camp.deduire_cout(cout_tot)
+        resultat_budget.config(text=f"Le budget du camp est de  {camp.budget:.2f} €")
 
-    affichage_quantite = "Quantité nécessaire :\n"
+        affichage_quantite = "Quantité nécessaire :\n"
 
-    for i in quantite:
-        affichage_quantite += f"{i} : {quantite[i]}\n"
+        for i in quantite:
+            affichage_quantite += f"{i.nom} : {quantite[i]}, "
+
+            if i.est_frais == "True":
+                affichage_quantite += " Produit frais\n"
+            else:
+                affichage_quantite += " Produit non frais\n"
+        
+        resultat_quantite.config(text=affichage_quantite)
+        resultat_cout.config(text=f"Le coût total de la recette est de {cout_tot:.2f} €")
     
-    resultat_cout.config(text=f"Coût total : {cout_tot}")
-    resultat_quantite.config(text=f"{affichage_quantite}")
+    except ValueError as e:
+        if str(e) == "negatif":
+            resultat_cout.config(text="Erreur : Le coût total de la recette est négatif.")
+            resultat_quantite.config(text="")
+        
+        elif str(e) == "positif":
+            resultat_cout.config(text="Erreur : Le coût total de la recette dépasse le budget du camp.")
+            resultat_quantite.config(text="")
+
+        return
+
+
+def trouver_recette_par_nom(nom):
+    for recette in menu.all_recette:
+        if recette.nom_recette == nom:
+            return recette
+    return None
+
+def formulaire_ingredient(parent, titre, ingredient, valider) -> None:
+
+    f = tk.Toplevel(parent)
+    f.title(titre)
+
+    valeurs = {"nom": "", "prix": "", "paquets": ""}
+    if ingredient is not None:
+        valeurs = {
+            "nom": ingredient.nom,
+            "prix": str(ingredient.prix),
+            "paquets": str(ingredient.paquets),
+        }
+
+    champs = {}
+    libelles = [("Nom :", "nom"), ("Prix (€) :", "prix"), ("Nombre de paquets :", "paquets")]
+    for ligne, (libelle, cle) in enumerate(libelles):
+        tk.Label(f, text=libelle, width=18, anchor="w").grid(row=ligne, column=0, padx=10, pady=4)
+        champ = tk.Entry(f, width=20)
+        champ.insert(0, valeurs[cle])
+        champ.grid(row=ligne, column=1, padx=10, pady=4)
+        champs[cle] = champ
+
+    var_frais = tk.BooleanVar(value=ingredient.est_frais if ingredient is not None else False)
+    tk.Checkbutton(f, text="Produit frais", variable=var_frais).grid(row=3, column=0, columnspan=2, pady=4)
+
+    def au_valider() -> None:
+        try:
+            nom = champs["nom"].get().strip()
+            prix = float(champs["prix"].get().strip().replace(",", "."))
+            paquets = int(champs["paquets"].get().strip())
+        except ValueError:
+            messagebox.showerror("Erreur", "Le prix doit être un nombre et le nombre de paquets un entier.", parent=f)
+            return
+        try:
+            valider(nom, prix, paquets, var_frais.get())
+        except ValueError as e:
+            messagebox.showerror("Erreur", str(e), parent=f)
+            return
+        f.destroy()
+
+    tk.Button(f, text="Valider", command=au_valider).grid(row=4, column=0, columnspan=2, pady=8)
+
+def ouvrir_gestion_recettes() -> None:
+    fenetre_gestion = tk.Toplevel(fenetre)
+    fenetre_gestion.title("Gérer les recettes")
+
+    cadre_gauche = tk.Frame(fenetre_gestion)
+    cadre_gauche.pack(side="left", padx=10, pady=10, fill="y")
+    cadre_droite = tk.Frame(fenetre_gestion)
+    cadre_droite.pack(side="left", padx=10, pady=10, fill="y")
+
+    tk.Label(cadre_gauche, text="Recettes").pack()
+    liste_recettes = tk.Listbox(cadre_gauche, width=30, height=12, exportselection=False)
+    liste_recettes.pack()
+    tk.Button(cadre_gauche, text="Renommer la recette", command=lambda: action_renommer()).pack(pady=5)
+
+    tk.Label(cadre_droite, text="Ingrédients de la recette sélectionnée").pack()
+    liste_ingredients = tk.Listbox(cadre_droite, width=60, height=12, exportselection=False)
+    liste_ingredients.pack()
+
+    cadre_boutons = tk.Frame(cadre_droite)
+    cadre_boutons.pack(pady=5)
+
+    def recette_selectionnee():
+        selection = liste_recettes.curselection()
+        if not selection:
+            messagebox.showwarning("Attention", "Sélectionnez une recette.", parent=fenetre_gestion)
+            return None
+        return liste_recettes.get(selection[0])
+
+    def ingredient_selectionne():
+        selection = liste_ingredients.curselection()
+        if not selection:
+            messagebox.showwarning("Attention", "Sélectionnez un ingrédient.", parent=fenetre_gestion)
+            return None
+        return selection[0]
+
+    def rafraichir_ingredients() -> None:
+        liste_ingredients.delete(0, tk.END)
+        selection = liste_recettes.curselection()
+        if not selection:
+            return
+        recette = trouver_recette_par_nom(liste_recettes.get(selection[0]))
+        if recette is None:
+            return
+        for ing in recette.ingredient:
+            statut = "frais" if ing.est_frais else "non frais"
+            liste_ingredients.insert(
+                tk.END, f"{ing.nom} | {ing.prix:.2f} € | {ing.paquets} paquet(s) | {statut}"
+            )
+
+    def rafraichir_recettes() -> None:
+        liste_recettes.delete(0, tk.END)
+        for recette in menu.all_recette:
+            liste_recettes.insert(tk.END, recette.nom_recette)
+        afficher_liste_recettes()
+        rafraichir_ingredients()
+
+    def action_renommer() -> None:
+        nom = recette_selectionnee()
+        if nom is None:
+            return
+        nouveau = simpledialog.askstring("Renommer la recette", "Nouveau nom :",
+                                         initialvalue=nom, parent=fenetre_gestion)
+        if nouveau is None:
+            return
+        try:
+            menu.modifier_recette(nom, nouveau.strip())
+        except ValueError as e:
+            messagebox.showerror("Erreur", str(e), parent=fenetre_gestion)
+            return
+        rafraichir_recettes()
+
+    def action_ajouter() -> None:
+        nom_rec = recette_selectionnee()
+        if nom_rec is None:
+            return
+
+        def valider(nom, prix, paquets, frais) -> None:
+            menu.ajouter_ingredient_recette(nom_rec, nom, prix, paquets, frais)
+            rafraichir_ingredients()
+
+        formulaire_ingredient(fenetre_gestion, "Ajouter un ingrédient", None, valider)
+
+    def action_modifier() -> None:
+        nom_rec = recette_selectionnee()
+        if nom_rec is None:
+            return
+        index = ingredient_selectionne()
+        if index is None:
+            return
+        ancien = trouver_recette_par_nom(nom_rec).ingredient[index]
+
+        def valider(nom, prix, paquets, frais) -> None:
+            menu.modifier_ingredient_recette(nom_rec, ancien.nom, nouveau_nom=nom,
+                                             nouveau_prix=prix, nouveau_paquets=paquets,
+                                             nouveau_est_frais=frais)
+            rafraichir_ingredients()
+
+        formulaire_ingredient(fenetre_gestion, "Modifier l'ingrédient", ancien, valider)
+
+    def action_supprimer() -> None:
+        nom_rec = recette_selectionnee()
+        if nom_rec is None:
+            return
+        index = ingredient_selectionne()
+        if index is None:
+            return
+        ingredient = trouver_recette_par_nom(nom_rec).ingredient[index]
+        if not messagebox.askyesno("Supprimer", f"Supprimer {ingredient.nom} de la recette ?",
+                                   parent=fenetre_gestion):
+            return
+        try:
+            menu.supprimer_ingredient_recette(nom_rec, ingredient.nom)
+        except ValueError as e:
+            messagebox.showerror("Erreur", str(e), parent=fenetre_gestion)
+            return
+        rafraichir_ingredients()
+
+    tk.Button(cadre_boutons, text="Ajouter", command=action_ajouter).pack(side="left", padx=5)
+    tk.Button(cadre_boutons, text="Modifier", command=action_modifier).pack(side="left", padx=5)
+    tk.Button(cadre_boutons, text="Supprimer", command=action_supprimer).pack(side="left", padx=5)
+
+    liste_recettes.bind("<<ListboxSelect>>", lambda e: rafraichir_ingredients())
+    rafraichir_recettes()
+
+    
+
+    
+
  
 
 
 if __name__ == "__main__":
+    # Création de la fenêtre principale
     fenetre = tk.Tk()
     fenetre.title("Intedance Scout")
-
 
     zone_depart = tk.Frame(fenetre)
     zone_depart.pack(padx=20, pady=25)
 
-    phrase_personnes = tk.Label(zone_depart, text="Combien de personnes sont présentes au camp ? \n")
+    zone_depart_haut = tk.Frame(zone_depart)
+    zone_depart_haut.pack(side="top", padx=20, pady=8)
+
+    zone_groupes = tk.Frame(zone_depart)
+    zone_groupes.pack(side="top", padx=20, pady=10)
+
+    zone_autre_donnees = tk.Frame(zone_depart)
+    zone_autre_donnees.pack(side="top", padx=20, pady=10)
+
+    zone_depart_bas = tk.Frame(zone_depart)
+    zone_depart_bas.pack(side="top", padx=20, pady=25)
+
+    
+    phrase_personnes = tk.Label(zone_depart_haut, text="Combien de personnes sont présentes au camp ? \n")
     phrase_personnes.pack(side="top", padx=20)
 
-    champ_personnes = tk.Entry(zone_depart, width=25)
-    champ_personnes.pack(side="left", padx=25)
-    champ_personnes.bind("<Return>", nb_personnes)
 
-    bouton_personne = tk.Button(zone_depart, text="Valider", command=nb_personnes)
-    bouton_personne.pack(side="left", padx=10)
+    # --- Groupe 1 ---
+    ligne_groupe1 = tk.Frame(zone_groupes)
+    ligne_groupe1.pack(side="top", pady=3)
+
+    label_groupe1 = tk.Label(ligne_groupe1, text="Groupe 1 (12-14 ans) :", width=22, anchor="w")
+    label_groupe1.pack(side="left")
+
+    champ_groupe1 = tk.Entry(ligne_groupe1, width=10)
+    champ_groupe1.pack(side="left")
+
+    # --- Groupe 2 ---
+    ligne_groupe2 = tk.Frame(zone_groupes)
+    ligne_groupe2.pack(side="top", pady=3)
+
+    label_groupe2 = tk.Label(ligne_groupe2, text="Groupe 2 (15-17 ans) :", width=22, anchor="w")
+    label_groupe2.pack(side="left")
+
+    champ_groupe2 = tk.Entry(ligne_groupe2, width=10)
+    champ_groupe2.pack(side="left")
+
+    # --- Groupe 3 ---
+    ligne_groupe3 = tk.Frame(zone_groupes)
+    ligne_groupe3.pack(side="top", pady=3)
+
+    label_groupe3 = tk.Label(ligne_groupe3, text="Groupe 3 (18 ans et plus) :", width=22, anchor="w")
+    label_groupe3.pack(side="left")
+
+    champ_groupe3 = tk.Entry(ligne_groupe3, width=10)
+    champ_groupe3.pack(side="left")
+
+    # --- Zone autres données ---
+
+    # --- Nombre de jours du camp ---
+    ligne_jours = tk.Frame(zone_autre_donnees)
+    ligne_jours.pack(side="top", pady=3)
+
+    label_jours = tk.Label(ligne_jours, text="Nombre de jours du camp :", width=22, anchor="w")
+    label_jours.pack(side="left")
+
+    champ_jours = tk.Entry(ligne_jours, width=10)
+    champ_jours.pack(side="left")
+
+    # --- Budget par jour ---
+    ligne_budget = tk.Frame(zone_autre_donnees)
+    ligne_budget.pack(side="top", pady=3)
+
+    label_budget = tk.Label(ligne_budget, text="Budget par jour :", width=22, anchor="w")
+    label_budget.pack(side="left")
+
+    champ_budget = tk.Entry(ligne_budget, width=10)
+    champ_budget.pack(side="left")
+
+    # --- Bouton valider (tout en bas) ---
+    bouton_personne = tk.Button(zone_depart_bas, text="Valider", command=nb_personnes)
+    bouton_personne.pack(side="top")
 
 
+    # --- Zone pour afficher les recettes disponibles ---
 
     zone_recette = tk.Frame(fenetre)
     zone_recette.pack(padx=20, pady=25)
@@ -147,7 +448,10 @@ if __name__ == "__main__":
         resultat_quantite = tk.Label(zone_bas, text="")
         resultat_quantite.pack(padx=10, pady=10)
 
-        bouton_recommencer = tk.Button(zone_bas, text="Changez le nombre de personnes", command=recommencer)
+        bouton_gestion = tk.Button(zone_bas, text="Gérer les recettes", command=ouvrir_gestion_recettes)
+        bouton_gestion.pack(side="top", pady=10)
+
+        bouton_recommencer = tk.Button(zone_bas, text="Recommencer", command=recommencer)
         bouton_recommencer.pack(side="top", pady=10)
         
         bouton_quitter = tk.Button(zone_bas, text="Quitter", command=fenetre.destroy)

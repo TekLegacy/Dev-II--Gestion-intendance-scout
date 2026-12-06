@@ -13,10 +13,19 @@ class Camp:
         POST:
             - Un objet Camp est créé avec les attributs nb_jours, nb_personnes_total, budget_jour_personne, nb_pers_tranche et budget
         ''' 
+        for i in nb_pers_tranche:
+            if not isinstance(i, int) or i < 0:
+                raise ValueError("nb_pers_tranche")
 
-        if nb_jours <= 0 or nb_personnes_total < 0 or budget_jour_personne <= 0 :
-            raise ValueError("Les valeurs de nb_jours, nb_personnes_total et budget_jour_personne doivent être positives.")
-
+        if nb_personnes_total < 0 :
+            raise ValueError("nb_personnes_total")
+        
+        if budget_jour_personne <= 0 :
+            raise ValueError("budget_jour_personne")
+        
+        if nb_jours <= 0 :
+            raise ValueError("nb_jours")
+        
         self.__nb_jours = nb_jours
         self.__nb_personnes_total = nb_personnes_total
         self.__budget_jour_personne = budget_jour_personne
@@ -38,8 +47,6 @@ class Camp:
         '''
         if len(self.__nb_pers_tranche) != 3:
             raise ValueError("La liste nb_pers_tranche doit contenir exactement trois éléments.")
-        if any(not isinstance(x, int) or x < 0 for x in self.__nb_pers_tranche):
-            raise ValueError("Tous les éléments de nb_pers_tranche doivent être des entiers non négatifs.")
             
 
         portion = self.__nb_pers_tranche[0] * 0.8 + self.__nb_pers_tranche[1] * 1 + self.__nb_pers_tranche[2] * 1.1
@@ -79,9 +86,9 @@ class Camp:
             - Le budget ne peut pas devenir négatif. Si le coût est supérieur au budget, une exception est levée.
         '''
         if cout < 0:
-            raise ValueError
+            raise ValueError("negatif")
         if self.__budget >= cout:
             self.__budget -= cout
             return self.__budget
         else:
-            raise ValueError
+            raise ValueError("positif")
