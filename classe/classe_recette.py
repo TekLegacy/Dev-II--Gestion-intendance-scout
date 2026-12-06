@@ -60,7 +60,7 @@ class Recette:
         """
         for i in self.__ingredient:
             if i.nom == nom:
-                return f"L'ingrédient {nom} est déjà dans le recette"
+                raise ValueError(f"L'ingrédient {nom} est déjà dans la recette")
         ing = Ingredient(nom, prix, paquet, est_frais)
         if len(self.__ingredient) < self.__nbr_ingredients:
             self.__ingredient.append(ing)
