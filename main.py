@@ -157,12 +157,7 @@ def trouver_recette_par_nom(nom):
     return None
 
 def formulaire_ingredient(parent, titre, ingredient, valider) -> None:
-    '''
-    Ouvre une fenêtre pour saisir un ingrédient.
-    ingredient : objet Ingredient à modifier, ou None pour un ajout.
-    valider : fonction appelée avec (nom, prix, paquets, est_frais).
-              Si elle lève ValueError, le message est affiché et la fenêtre reste ouverte.
-    '''
+
     f = tk.Toplevel(parent)
     f.title(titre)
 
