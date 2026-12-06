@@ -203,4 +203,12 @@ class Menu:
         recette = self.__trouver_recette(nom_recette)
         return recette.modifier_ingredient(nom_ingredient, nouveau_nom, nouveau_prix, nouveau_paquets, nouveau_est_frais)
 
+    def ajouter_ingredient_recette(self, nom_recette, nom, prix, paquets, est_frais) -> str:
+        """
+        il ajoute un ingrédient à une recette du menu.
+        """
+        recette = self.__trouver_recette(nom_recette)
+        return recette.ajout_ingredient(nom, prix, paquets, est_frais)
+
+
 
