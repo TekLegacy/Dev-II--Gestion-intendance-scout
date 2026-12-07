@@ -240,10 +240,10 @@ def ouvrir_gestion_recettes() -> None:
         recette = trouver_recette_par_nom(liste_recettes.get(selection[0]))
         if recette is None:
             return
-        for ing in recette.ingredient:
-            statut = "frais" if ing.est_frais else "non frais"
+        for i in recette.ingredient:
+            statut = "frais" if i.est_frais else "non frais"
             liste_ingredients.insert(
-                tk.END, f"{ing.nom} | {ing.prix:.2f} € | {ing.paquets} paquet(s) | {statut}"
+                tk.END, f"{i.nom} | {i.prix:.2f} € | {i.paquets} paquet(s) | {statut}"
             )
 
     def rafraichir_recettes() -> None:
