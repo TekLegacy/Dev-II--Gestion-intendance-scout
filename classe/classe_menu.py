@@ -149,17 +149,7 @@ class Menu:
         return quantites
 
 
-
-
-
-
-
-
-
-
-
-
-    def __trouver_recette(self, nom) -> Recette:
+    def trouver_recette(self, nom) -> Recette:
         '''
         Retourne l'objet Recette portant le nom "nom".
         il lève ValueError si la recette n'existe pas dans le menu.
@@ -181,41 +171,16 @@ class Menu:
             - le nom de la recette est changé par le nouveau_nom
             - il lève ValueError si la recette n'existe pas ou si nouveau_nom est vide ou si une autre recette porte déjà ce nom alors le menu n'est pas modifié
         """
-        recette = self.__trouver_recette(ancien_nom)
+        recette = self.trouver_recette(ancien_nom)
         if not nouveau_nom:
             raise ValueError("Le nouveau nom de la recette ne peut pas être vide.")
         for r in self.__all_recette:
-            if r is not recette and r.nom_recette == nouveau_nom:
+            if r.nom_recette == nouveau_nom:
                 raise ValueError("Une recette avec ce nom existe déjà dans le menu.")
         recette.nom_recette = nouveau_nom
+        # A implementer pour afficher le message de confirmation dans la fenetre de gestion des recettes. 
         return f"La recette {ancien_nom} a bien été renommée en {nouveau_nom}"
 
-
-    def modifier_ingredient_recette(self, nom_recette, nom_ingredient, nouveau_nom=None,nouveau_prix=None, nouveau_paquets=None, nouveau_est_frais=None) -> str:
-        """
-        il modifie un ingrédient d'une recette du menu.
-        Les paramètres laissés à None ne sont pas modifiés.
-
-        POST:
-            - il retourne un message de confirmation
-            - il lève ValueError si la recette ou l'ingrédient n'existe pas ou si une valeur est invalide alors rien n'est modifié
-        """
-        recette = self.__trouver_recette(nom_recette)
-        return recette.modifier_ingredient(nom_ingredient, nouveau_nom, nouveau_prix, nouveau_paquets, nouveau_est_frais)
-
-    def ajouter_ingredient_recette(self, nom_recette, nom, prix, paquets, est_frais) -> str:
-        """
-        il ajoute un ingrédient à une recette du menu.
-        """
-        recette = self.__trouver_recette(nom_recette)
-        return recette.ajout_ingredient(nom, prix, paquets, est_frais)
-
-    def supprimer_ingredient_recette(self, nom_recette, nom_ingredient) -> str:
-        """
-        il supprime un ingrédient d'une recette du menu.
-        """
-        recette = self.__trouver_recette(nom_recette)
-        return recette.supprimer_ingredient(nom_ingredient)
 
 
 
