@@ -141,8 +141,9 @@ def recette_choisi(event = None) -> None:
 
         for i in quantite:
             affichage_quantite += f"{i.nom} : {quantite[i]}, "
+            print(i.est_frais)
 
-            if i.est_frais == "True":
+            if i.est_frais == True:
                 affichage_quantite += " Produit frais\n"
             else:
                 affichage_quantite += " Produit non frais\n"
