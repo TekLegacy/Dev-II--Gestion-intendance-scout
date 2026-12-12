@@ -15,6 +15,9 @@ from fonction_utile.fonction import *
 
 
 #--- Fonction du calcul des personnes, nombre de jours et budget ---
+
+    
+
 def nb_personnes(event = None) -> None:
 
     zone_erreur.config(text="")
@@ -321,8 +324,9 @@ def ouvrir_gestion_recettes() -> None:
 
     
 
-if __name__ == "__main__":
+def lancement() -> None:
     # Création de la fenêtre principale
+    global resultat, fenetre, zone_depart, zone_recette, choix_recette, resultat_cout, resultat_quantite, zone_bas, zone_milieux_haute, resultat_budget, zone_erreur, champ_groupe1, champ_groupe2, champ_groupe3, champ_budget, champ_jours
     fenetre = tk.Tk()
     fenetre.title("Intedance Scout")
 
@@ -418,40 +422,45 @@ if __name__ == "__main__":
     resultat_budget = tk.Label(zone_recette, text="")
     resultat_budget.pack(padx=10, pady=10)
 
-    def fin_affichage() -> None:
-        global choix_recette, resultat_cout, resultat_quantite, zone_bas, zone_milieux_haute
-
-        zone_recette.pack(padx=20, pady=25)
-
-        zone_milieux_haute = tk.Frame(fenetre)
-        zone_milieux_haute.pack(padx=20, pady=25)
-
-        phrase_recette = tk.Label(zone_milieux_haute, text="Numéro de la recette souhaitée : \n")
-        phrase_recette.pack(side="top", padx=20)
-
-        choix_recette = tk.Entry(zone_milieux_haute, width=20)
-        choix_recette.pack(side="left", padx=25)
-        choix_recette.bind("<Return>", recette_choisi)
-
-        bouton_recette = tk.Button(zone_milieux_haute, text="Valider", command=recette_choisi)
-        bouton_recette.pack(side="left", padx=25)
-
-        zone_bas = tk.Frame(fenetre)
-        zone_bas.pack(padx=20, pady=25)
-
-        resultat_cout = tk.Label(zone_bas, text="")
-        resultat_cout.pack(padx=10, pady=10)
-
-        resultat_quantite = tk.Label(zone_bas, text="")
-        resultat_quantite.pack(padx=10, pady=10)
-
-        bouton_gestion = tk.Button(zone_bas, text="Gérer les recettes", command=ouvrir_gestion_recettes)
-        bouton_gestion.pack(side="top", pady=10)
-
-        bouton_recommencer = tk.Button(zone_bas, text="Recommencer", command=recommencer)
-        bouton_recommencer.pack(side="top", pady=10)
-        
-        bouton_quitter = tk.Button(zone_bas, text="Quitter", command=fenetre.destroy)
-        bouton_quitter.pack(side="top", pady=10)
-  
     fenetre.mainloop()
+
+def fin_affichage() -> None:
+    global choix_recette, resultat_cout, resultat_quantite, zone_bas, zone_milieux_haute
+
+    zone_recette.pack(padx=20, pady=25)
+
+    zone_milieux_haute = tk.Frame(fenetre)
+    zone_milieux_haute.pack(padx=20, pady=25)
+
+    phrase_recette = tk.Label(zone_milieux_haute, text="Numéro de la recette souhaitée : \n")
+    phrase_recette.pack(side="top", padx=20)
+
+    choix_recette = tk.Entry(zone_milieux_haute, width=20)
+    choix_recette.pack(side="left", padx=25)
+    choix_recette.bind("<Return>", recette_choisi)
+
+    bouton_recette = tk.Button(zone_milieux_haute, text="Valider", command=recette_choisi)
+    bouton_recette.pack(side="left", padx=25)
+
+    zone_bas = tk.Frame(fenetre)
+    zone_bas.pack(padx=20, pady=25)
+
+    resultat_cout = tk.Label(zone_bas, text="")
+    resultat_cout.pack(padx=10, pady=10)
+
+    resultat_quantite = tk.Label(zone_bas, text="")
+    resultat_quantite.pack(padx=10, pady=10)
+
+    bouton_gestion = tk.Button(zone_bas, text="Gérer les recettes", command=ouvrir_gestion_recettes)
+    bouton_gestion.pack(side="top", pady=10)
+
+    bouton_recommencer = tk.Button(zone_bas, text="Recommencer", command=recommencer)
+    bouton_recommencer.pack(side="top", pady=10)
+    
+    bouton_quitter = tk.Button(zone_bas, text="Quitter", command=fenetre.destroy)
+    bouton_quitter.pack(side="top", pady=10)
+  
+    
+
+if __name__ == "__main__":
+    lancement()

@@ -51,8 +51,6 @@ def afficher_recette(chiffre_choisi: int) -> None:
 
     cout_tot = cout * camp.calcule_portion()
     quantite = menu.calcul_quantite(recette_choisi, camp.calcule_portion())
-    
-    camp.deduire_cout(cout_tot)
 
     affichage_quantite = "Quantité nécessaire :\n"
 
