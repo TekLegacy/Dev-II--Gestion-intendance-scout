@@ -98,7 +98,7 @@ def choix_recette() -> None:
 
 
     try:
-        chiffre_choisi = int(chiffre_choisi)
+        chiffre_choisi = int(chiffre_choisi) - 1
     except ValueError:
         os.system('cls')
         print("\n Veuillez entrer un entier. \n")
