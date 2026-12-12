@@ -21,6 +21,7 @@ def debut() -> None:
     """
     Affiche les informations du camp dans la fenêtre principale.
     """
+    global recette_choisi
     recette_choisi = []
     print("Informations du camp :")
     
