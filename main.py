@@ -13,6 +13,8 @@ from tkinter import messagebox, simpledialog
 
 def nb_personnes(event = None) -> None:
 
+    zone_erreur.config(text="")
+
     try:
         groupe1 = int(champ_groupe1.get().strip())
         groupe2 = int(champ_groupe2.get().strip())
@@ -21,7 +23,7 @@ def nb_personnes(event = None) -> None:
         budget_jour_personne = float(champ_budget.get().strip())
         nb_jours = int(champ_jours.get().strip())
     except ValueError:
-        resultat.config(text="Veuillez entrer des valeurs les groupes, le budget et le nombre de jours.")
+        zone_erreur.config(text="Veuillez entrer des valeurs correctes pour les groupes, le budget et le nombre de jours.")
         return
 
     nbr_personnes = groupe1 + groupe2 + groupe3
@@ -38,16 +40,16 @@ def nb_personnes(event = None) -> None:
     except ValueError as e:
         
         if str(e) == "nb_pers_tranche":
-            resultat.config(text="Erreur : Le nombre de personnes dans chaque tranche d'âge doit être un entier positif.")
+            zone_erreur.config(text="Le nombre de personnes dans chaque tranche d'âge doit être un entier positif.")
         
         elif str(e) == "nb_personnes_total":
-            resultat.config(text="Erreur : Le nombre total de personnes doit être un entier positif.")
+            zone_erreur.config(text="Le nombre total de personnes doit être un entier supérieur à 0.")
         
         elif str(e) == "budget_jour_personne":
-            resultat.config(text="Erreur : Le budget par jour et par personne doit être un nombre positif.")
+            zone_erreur.config(text="Le budget par jour et par personne doit être un nombre supérieur à 0.")
         
         elif str(e) == "nb_jours":
-            resultat.config(text="Erreur : Le nombre de jours du camp doit être un entier positif.")
+            zone_erreur.config(text="Le nombre de jours du camp doit être un entier supérieur à 0.")
         
         return
 
@@ -98,7 +100,7 @@ def recommencer() -> None:
     resultat.config(text="")
     resultat_cout.config(text="")
     resultat_quantite.config(text="")
-    zone_recette.pack_forget()
+    zone_recette.forget()
 
     zone_depart.pack(side="top", padx=20, pady=25)
 
@@ -141,8 +143,9 @@ def recette_choisi(event = None) -> None:
 
         for i in quantite:
             affichage_quantite += f"{i.nom} : {quantite[i]}, "
+            print(i.est_frais)
 
-            if i.est_frais == "True":
+            if i.est_frais == True:
                 affichage_quantite += " Produit frais\n"
             else:
                 affichage_quantite += " Produit non frais\n"
@@ -152,11 +155,11 @@ def recette_choisi(event = None) -> None:
     
     except ValueError as e:
         if str(e) == "negatif":
-            resultat_cout.config(text="Erreur : Le coût total de la recette est négatif.")
+            resultat_cout.config(text="Le coût total de la recette est négatif.")
             resultat_quantite.config(text="")
         
         elif str(e) == "positif":
-            resultat_cout.config(text="Erreur : Le coût total de la recette dépasse le budget du camp.")
+            resultat_cout.config(text="Le coût total de la recette dépasse le budget du camp.")
             resultat_quantite.config(text="")
 
         return
@@ -290,10 +293,10 @@ def ouvrir_gestion_recettes() -> None:
         recette = trouver_recette_par_nom(liste_recettes.get(selection[0]))
         if recette is None:
             return
-        for ing in recette.ingredient:
-            statut = "frais" if ing.est_frais else "non frais"
+        for i in recette.ingredient:
+            statut = "frais" if i.est_frais else "non frais"
             liste_ingredients.insert(
-                tk.END, f"{ing.nom} | {ing.prix:.2f} € | {ing.paquets} paquet(s) | {statut}"
+                tk.END, f"{i.nom} | {i.prix:.2f} € | {i.paquets} paquet(s) | {statut}"
             )
 
 
@@ -437,6 +440,10 @@ if __name__ == "__main__":
     bouton_personne = tk.Button(zone_depart_bas, text="Valider", command=nb_personnes)
     bouton_personne.pack(side="top")
 
+    # zone erreur pour afficher les erreurs de saisie
+    zone_erreur = tk.Label(zone_depart_bas, text="", fg="red")
+    zone_erreur.pack(side="top", pady=5)
+
 
     # --- Zone pour afficher les recettes disponibles ---
 
@@ -486,6 +493,4 @@ if __name__ == "__main__":
         bouton_quitter.pack(side="top", pady=10)
   
     fenetre.mainloop()
-
-
-
+    
