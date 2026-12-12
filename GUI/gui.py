@@ -1,22 +1,20 @@
-import sys
-import os
+import sys, os, json 
+import tkinter as tk
+from tkinter import messagebox, simpledialog
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+import fonction_utile.fonction as fonction
 
 #fichier contenant le script
 from classe.classe_recette import Recette
 from classe.classe_camp import Camp
 from classe.classe_menu import Menu
 from classe.classe_ingredient import Ingredient
-from separation.fonction import *
+from fonction_utile.fonction import *
 #aide de de l'IA pour creer le chemin avec le dossier classe
 
-import json
-import  tkinter as tk
-from tkinter import messagebox, simpledialog
 
-#L'ajout de l'utilisation du bouton "Enter" a été fait avec l'aide de l'IA
-
+#--- Fonction du calcul des personnes, nombre de jours et budget ---
 def nb_personnes(event = None) -> None:
 
     zone_erreur.config(text="")
@@ -37,6 +35,7 @@ def nb_personnes(event = None) -> None:
     try:
         global camp
         camp = creation_camp(groupe, nb_jours, budget_jour_personne)
+        resultat_budget.config(text=f"Le budget du camp est de  {camp.budget:.2f} €")
         affichage_recette()
 
     except ValueError as e:
@@ -55,9 +54,8 @@ def nb_personnes(event = None) -> None:
         
         return
 
-
-
-
+    
+#--- Creation du menu et des recettes ---
 def affichage_recette() -> None:
     global menu
     menu = creation_menu()
@@ -67,16 +65,11 @@ def affichage_recette() -> None:
     zone_depart.pack_forget()
     fin_affichage()
 
-
+#--- Affichage de la liste des recettes disponibles ---
 def afficher_liste_recettes() -> None:
-    texte = "Recettes disponible :\n \n"
+    resultat.config(text=liste_recettes())
 
-    for numero, recette in enumerate(menu.all_recette, start=1):
-        texte += f"{numero}. {recette.nom_recette}\n"
-
-    resultat.config(text=texte)
-
-
+#--- Fonction pour recommencer le programme ---
 def recommencer() -> None:
     zone_bas.forget()
     zone_milieux_haute.forget()
@@ -96,46 +89,45 @@ def recommencer() -> None:
 
     zone_depart.pack(side="top", padx=20, pady=25)
 
-
+#--- Fonction pour afficher la recette choisie et calculer le coût total et la quantité nécessaire ---
 def recette_choisi(event = None) -> None:
-
+    chiffre_choisi = choix_recette.get().strip()
     if chiffre_choisi == "" :
         resultat_quantite.config(text="")
-        resultat_cout.config(text="Veuillez entrer un numéro de recette.")
+        resultat_cout.config(text="Veuillez entrer un numéro de recette.", fg="red")
         raise ValueError
   
     try:
         chiffre_choisi = int(choix_recette.get().strip()) - 1
     except ValueError:
         resultat_quantite.config(text="")
-        resultat_cout.config(text="Veuillez entrer l'entier representant le numéro de la recette.")
+        resultat_cout.config(text="Veuillez entrer l'entier representant le numéro de la recette.", fg="red")
         raise ValueError
     
     if chiffre_choisi < 0 or chiffre_choisi >= len(menu.all_recette):
         resultat_quantite.config(text="")
-        resultat_cout.config(text=f"La recette {chiffre_choisi + 1} n'existe pas")
+        resultat_cout.config(text=f"La recette {chiffre_choisi + 1} n'existe pas", fg="red")
         return
 
-
-
     try:
-         affichage_quantite = afficher_recette(chiffre_choisi)
+         affichage_quantite, cout_tot = afficher_recette(chiffre_choisi)
          resultat_budget.config(text=f"Le budget du camp est de  {camp.budget:.2f} €")
-
+         resultat_quantite.config(text=affichage_quantite)
+         resultat_cout.config(text=f"Le coût total de la recette est de {cout_tot:.2f} €")
+        
     except ValueError as e:
         if str(e) == "negatif":
-            resultat_cout.config(text="Le coût total de la recette est négatif.")
+            resultat_cout.config(text="Le coût total de la recette est négatif.", fg="red")
             resultat_quantite.config(text="")
         
         elif str(e) == "positif":
-            resultat_cout.config(text="Le coût total de la recette dépasse le budget du camp.")
+            resultat_cout.config(text="Le coût total de la recette dépasse le budget du camp.", fg="red")
             resultat_quantite.config(text="")
 
         return
 
-
+#--- Pop up gestion des ingredient ---
 def formulaire_ingredient(parent, titre, ingredient, valider) -> None:
-
     f = tk.Toplevel(parent)
     f.title(titre)
 
@@ -166,17 +158,18 @@ def formulaire_ingredient(parent, titre, ingredient, valider) -> None:
             prix = float(champs["prix"].get().strip().replace(",", "."))
             paquets = int(champs["paquets"].get().strip())
         except ValueError:
-            messagebox.showerror("Erreur", "Le prix doit être un nombre et le nombre de paquets un entier.", parent=f)
+            messagebox.showerror("Erreur", "Le prix doit être un nombre et le nombre de paquets un entier.", parent=f, fg="red")
             return
         try:
             valider(nom, prix, paquets, var_frais.get())
         except ValueError as e:
-            messagebox.showerror("Erreur", str(e), parent=f)
+            messagebox.showerror("Erreur", str(e), parent=f, fg="red")
             return
         f.destroy()
 
     tk.Button(f, text="Valider", command=au_valider).grid(row=4, column=0, columnspan=2, pady=8)
 
+#--- Fonction de pop up pour la gestion des recettes ---
 def ouvrir_gestion_recettes() -> None:
     fenetre_gestion = tk.Toplevel(fenetre)
     fenetre_gestion.title("Gérer les recettes")
@@ -194,7 +187,6 @@ def ouvrir_gestion_recettes() -> None:
     # aide de l'IA pout fg=red pour metttre le texte en rouge. 
 
 # --ListBox() permet de lister et de selectionner une recette. Par defaut ne selectionne qu'une recette.-- 
-
     tk.Label(cadre_gauche, text="Recettes").pack()
     liste_recettes = tk.Listbox(cadre_gauche, width=30, height=12, exportselection=False)
     liste_recettes.pack()
@@ -204,20 +196,20 @@ def ouvrir_gestion_recettes() -> None:
     liste_ingredients = tk.Listbox(cadre_droite, width=60, height=12, exportselection=False)
     liste_ingredients.pack()
 
-#-- Ajout de la zone pour les trois bouton. -- 
+#--- Ajout de la zone pour les trois bouton. ---
     cadre_boutons = tk.Frame(cadre_droite)
     cadre_boutons.pack(pady=5)
 
-# --Fonction pour selectionner la recette et l'ingrédient selectionné. --
+# --- Fonction pour selectionner la recette et l'ingrédient selectionné. ---
     def recette_selectionnee():
         selection = liste_recettes.curselection()
         if not selection:
-            zone_erreur.config(text="Aucune recette sélectionnée")
+            zone_erreur.config(text="Aucune recette sélectionnée", fg="red")
             raise ValueError("Aucune recette sélectionnée")
 
         return liste_recettes.get(selection[0])
     
-# -- Fonction du bouton "Renommer la recette" --
+# --- Fonction du bouton "Renommer la recette" ---
     def action_renommer() -> None:
         nom = recette_selectionnee()
         zone_erreur.config(text="")
@@ -235,27 +227,28 @@ def ouvrir_gestion_recettes() -> None:
 
         except ValueError:
 
-            zone_erreur.config(text="Aucune recette ecrites ou le nom existe déjà")
+            zone_erreur.config(text="Aucune recette ecrites ou le nom existe déjà", fg="red")
             raise ValueError("Aucune recette ecrites ou le nom existe déjà")   
 
         rafraichir_recettes()
 
-    # -- Rafraichit les recettes --
+    # --- Rafraichit les recettes ---
     def rafraichir_recettes() -> None:
         liste_recettes.delete(0, tk.END)
         for recette in menu.all_recette:
             liste_recettes.insert(tk.END, recette.nom_recette)
         afficher_liste_recettes()
         
-
+    #--- Fonction pour selctionner un ingrédient ---
     def ingredient_selectionne():
         zone_erreur.config(text="")
         selection = liste_ingredients.curselection()
         if not selection:
-            zone_erreur.config(text="Aucun ingrédient sélectionné")
+            zone_erreur.config(text="Aucun ingrédient sélectionné", fg="red")
             raise ValueError("Aucun ingrédient sélectionné")
         return selection[0]
-
+    
+    #--- Rafraichit les ingrédients de la recette sélectionnée ---
     def rafraichir_ingredients() -> None:
         liste_ingredients.delete(0, tk.END)
         selection = liste_recettes.curselection()
@@ -270,7 +263,7 @@ def ouvrir_gestion_recettes() -> None:
                 tk.END, f"{i.nom} | {i.prix:.2f} € | {i.paquets} paquet(s) | {statut}"
             )
 
-
+    #--- Fonction pour ajouter un ingrédient à la recette sélectionnée ---
     def action_ajouter() -> None:
         nom_rec = recette_selectionnee()
         recette = trouver_recette_par_nom(nom_rec)
@@ -283,6 +276,7 @@ def ouvrir_gestion_recettes() -> None:
 
         formulaire_ingredient(fenetre_gestion, "Ajouter un ingrédient", None, valider)
 
+    #--- Fonction pour modifier un ingrédient de la recette sélectionnée ---
     def action_modifier() -> None:
         nom_rec = recette_selectionnee()
         recette = trouver_recette_par_nom(nom_rec)
@@ -298,7 +292,8 @@ def ouvrir_gestion_recettes() -> None:
             rafraichir_ingredients()
 
         formulaire_ingredient(fenetre_gestion, "Modifier l'ingrédient", ancien, valider)
-
+        
+    #--- Fonction pour supprimer un ingrédient de la recette sélectionnée ---
     def action_supprimer() -> None:
         zone_erreur.config(text="")
         nom_rec = recette_selectionnee()
