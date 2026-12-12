@@ -493,6 +493,4 @@ if __name__ == "__main__":
         bouton_quitter.pack(side="top", pady=10)
   
     fenetre.mainloop()
-
-
-
+    
