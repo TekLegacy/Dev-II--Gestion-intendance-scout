@@ -43,6 +43,7 @@ def debut() -> None:
     try:
         global camp
         camp = creation_camp(groupe, nb_jours, budget_jour_personne)
+        os.system('cls')
         affichage_recette()
 
     except ValueError as e:
@@ -64,7 +65,6 @@ def debut() -> None:
 
     
 def affichage_recette() -> None:
-    os.system('cls')
     print(menu)
     print(liste_recettes())
     print(f"\nBudget total du camp : {camp.budget} €")
