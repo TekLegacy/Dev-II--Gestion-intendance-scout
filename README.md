@@ -15,7 +15,7 @@ La réalisation de ce produit est créée afin de remplacer le cahier à spiral 
 
 2. **Créez un environnement virtuel** :
    ```bash
-   python3 -m venv .venv
+   python -m venv .venv
    ```
 
 3. **Activez l'environnement virtuel** :
@@ -35,7 +35,7 @@ La réalisation de ce produit est créée afin de remplacer le cahier à spiral 
 
 5. **Lancement du projet** :
    ```bash
-   python3 main.py
+   python .\main.py
    ```
 
 
