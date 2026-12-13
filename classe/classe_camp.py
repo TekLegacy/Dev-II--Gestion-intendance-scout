@@ -73,7 +73,7 @@ class Camp:
         return self.__nb_pers_tranche
     
 
-    def deduire_cout(self, cout) -> None:
+    def deduire_cout(self, cout: float) -> float:
         '''
         Déduit le coût d'une recette du budget total du camp.
 
