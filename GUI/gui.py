@@ -12,7 +12,7 @@ from classe.classe_menu import Menu
 from classe.classe_ingredient import Ingredient
 from fonction_utile.fonction import *
 #aide de de l'IA pour creer le chemin avec le dossier classe
-
+#aide de l'IA pour la gestion de fenetre multiple 
 
 #--- Fonction du calcul des personnes, nombre de jours et budget ---
 
@@ -246,6 +246,7 @@ def ouvrir_gestion_recettes() -> None:
     
 # --- Fonction du bouton "Renommer la recette" ---
     def action_renommer() -> None:
+        global menu_recette_choisie
         nom = recette_selectionnee()
         zone_erreur.config(text="")
 
@@ -266,6 +267,15 @@ def ouvrir_gestion_recettes() -> None:
             raise ValueError("Aucune recette ecrites ou le nom existe déjà")   
 
         rafraichir_recettes()
+        #--- Gestion de la modif du nom de la recette pour la liste des recette choisie ---
+        nouvelle_liste = []
+        for r in menu_recette_choisie:
+            if r == nom:
+                nouvelle_liste.append(nouveau)
+            else:
+                nouvelle_liste.append(r)
+            menu_recette_choisie = nouvelle_liste
+        rafraichir_recettes_choisies()
 
     # --- Rafraichit les recettes ---
     def rafraichir_recettes() -> None:
@@ -273,6 +283,7 @@ def ouvrir_gestion_recettes() -> None:
         for recette in menu.all_recette:
             liste_recettes.insert(tk.END, recette.nom_recette)
         afficher_liste_recettes()
+
         
     #--- Fonction pour selctionner un ingrédient ---
     def ingredient_selectionne():
@@ -403,7 +414,7 @@ def ajouter_recette_au_menu(event=None) -> None:
 
 #--Affichage des recettes choisies dans une nouvelle fenêtre---
 def afficher_recettes_choisies() -> None:
-    global fenetre_liste_choisies
+    global fenetre_liste_choisies, zone_liste_recette
 
     if len(menu_recette_choisie) == 0:
         zone_erreur_deduire_cout.config(text="Aucune recettes n'a été placer dans le menu", fg="red")
@@ -438,8 +449,25 @@ def afficher_recettes_choisies() -> None:
         liste_recette_selectionner += f"{compteur}. {recette} \n"
         compteur += 1
 
+    if fenetre_liste_choisies is not None and fenetre_liste_choisies.winfo_exists():
+        rafraichir_recettes_choisies()
+        fenetre_liste_choisies.lift()
+        fenetre_liste_choisies.focus()
+        return
+
     zone_liste_recette.config(text=liste_recette_selectionner)
-    
+
+# -- Fonction pour rafraichir la liste des recette en cas de changement de nom --
+def rafraichir_recettes_choisies() -> None :
+    if fenetre_liste_choisies is not None and fenetre_liste_choisies.winfo_exists():
+        liste_recette_selectionner = ""
+        compteur = 1
+
+        for recette in menu_recette_choisie:
+            liste_recette_selectionner += f"{compteur}. {recette} \n"
+            compteur += 1
+        zone_liste_recette.config(text=liste_recette_selectionner)
+
 
 def lancement() -> None:
     # Création de la fenêtre principale
