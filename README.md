@@ -15,7 +15,7 @@ La réalisation de ce produit est créée afin de remplacer le cahier à spiral 
 
 2. **Créez un environnement virtuel** :
    ```bash
-   python3 -m venv .venv
+   python -m venv .venv
    ```
 
 3. **Activez l'environnement virtuel** :
@@ -35,12 +35,12 @@ La réalisation de ce produit est créée afin de remplacer le cahier à spiral 
 
 5. **Lancement du projet** :
    ```bash
-   python3 main.py
+   python .\main.py
    ```
 
 
 ## Exécution des tests unitaires
 
-Ce projet utilise **unitest** et une partie des tests en **pytest** pour les tests unitaires.
+Ce projet s'appuie principalement sur **unittest** pour les tests unitaires, tandis qu'une partie des tests est codée avec **pytest**.
 
 
