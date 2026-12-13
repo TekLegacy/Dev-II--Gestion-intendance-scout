@@ -1,8 +1,7 @@
-import sys, os, json 
+import json 
 import tkinter as tk
 from tkinter import messagebox, simpledialog
 
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 import fonction_utile.fonction as fonction
 
 #fichier contenant le script
