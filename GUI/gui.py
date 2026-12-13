@@ -131,8 +131,23 @@ def recette_choisi(event = None) -> None:
 
 #--- Pop up gestion des ingredient ---
 def formulaire_ingredient(parent, titre, ingredient, valider) -> None:
+    global fenetre_ingredient
+
+    if fenetre_ingredient is not None and fenetre_ingredient.winfo_exists():
+        fenetre_ingredient.lift()
+        fenetre_ingredient.focus()
+        return
+
     f = tk.Toplevel(parent)
+    fenetre_ingredient = f
     f.title(titre)
+
+    def fermer_formulaire() -> None:                                           # <--- MODIF : fonction propre de fermeture
+        global fenetre_ingredient                                              # <--- MODIF
+        f.destroy()                                                            # <--- MODIF : détruit la pop-up
+        fenetre_ingredient = None                                              # <--- MODIF : libère la référence
+
+    f.protocol("WM_DELETE_WINDOW", fermer_formulaire)
 
     valeurs = {"nom": "", "prix": "", "paquets": ""}
     if ingredient is not None:
@@ -168,13 +183,30 @@ def formulaire_ingredient(parent, titre, ingredient, valider) -> None:
         except ValueError as e:
             messagebox.showerror("Erreur", str(e), parent=f, fg="red")
             return
-        f.destroy()
+        fermer_formulaire()
 
     tk.Button(f, text="Valider", command=au_valider).grid(row=4, column=0, columnspan=2, pady=8)
 
 #--- Fonction de pop up pour la gestion des recettes ---
 def ouvrir_gestion_recettes() -> None:
+    global fenetre_gestion_recettes
+
+    if fenetre_gestion_recettes is not None and fenetre_gestion_recettes.winfo_exists():
+        fenetre_gestion_recettes.lift()
+        fenetre_gestion_recettes.focus()
+        return
+
     fenetre_gestion = tk.Toplevel(fenetre)
+    fenetre_gestion_recettes = fenetre_gestion
+    fenetre_gestion.title("Gérer les recettes")
+
+    def fermer_gestion() -> None:
+        global fenetre_gestion_recettes
+        fenetre_gestion.destroy()
+        fenetre_gestion_recettes = None
+
+    fenetre_gestion.protocol("WM_DELETE_WINDOW", fermer_gestion)
+
     fenetre_gestion.title("Gérer les recettes")
 
     cadre_haut = tk.Frame(fenetre_gestion)
@@ -187,7 +219,7 @@ def ouvrir_gestion_recettes() -> None:
 
     zone_erreur = tk.Label(fenetre_gestion, text="", fg="red")
     zone_erreur.pack(pady=5)
-    # aide de l'IA pout fg=red pour metttre le texte en rouge. 
+    # aide de l'IA pour fg=red pour metttre le texte en rouge. 
 
 # --ListBox() permet de lister et de selectionner une recette. Par defaut ne selectionne qu'une recette.-- 
     tk.Label(cadre_gauche, text="Recettes").pack()
@@ -323,6 +355,10 @@ def ouvrir_gestion_recettes() -> None:
     rafraichir_recettes()
 
 menu_recette_choisie = []
+fenetre_ingredient = None
+fenetre_gestion_recettes = None
+fenetre_liste_choisies = None
+
 #--- Fonction pour ajouter une recette au menu et deduction de cout au budget ---
 def ajouter_recette_au_menu(event=None) -> None:
     global menu_recette_choisie
@@ -367,13 +403,27 @@ def ajouter_recette_au_menu(event=None) -> None:
 
 #--Affichage des recettes choisies dans une nouvelle fenêtre---
 def afficher_recettes_choisies() -> None:
+    global fenetre_liste_choisies
 
     if len(menu_recette_choisie) == 0:
-            zone_erreur_deduire_cout.config(text="Aucune recettes n'a été placer dans le menu", fg="red")
-            return
-    
+        zone_erreur_deduire_cout.config(text="Aucune recettes n'a été placer dans le menu", fg="red")
+        return
+
+    if fenetre_liste_choisies is not None and fenetre_liste_choisies.winfo_exists():
+        fenetre_liste_choisies.lift()
+        fenetre_liste_choisies.focus()
+        return
+
     fenetre_recettes_choisies = tk.Toplevel(fenetre)
+    fenetre_liste_choisies = fenetre_recettes_choisies
     fenetre_recettes_choisies.title("Recettes choisies")
+
+    def fermer_liste_choisies() -> None:
+        global fenetre_liste_choisies
+        fenetre_recettes_choisies.destroy()
+        fenetre_liste_choisies = None
+
+    fenetre_recettes_choisies.protocol("WM_DELETE_WINDOW", fermer_liste_choisies)
 
     zone_recettes_choisies = tk.Frame(fenetre_recettes_choisies)
     zone_recettes_choisies.pack(padx=50, pady=70)
@@ -384,12 +434,11 @@ def afficher_recettes_choisies() -> None:
     liste_recette_selectionner = ""
 
     compteur = 1
-    for recette in menu_recette_choisie :
+    for recette in menu_recette_choisie:
         liste_recette_selectionner += f"{compteur}. {recette} \n"
         compteur += 1
 
     zone_liste_recette.config(text=liste_recette_selectionner)
-
     
 
 def lancement() -> None:
