@@ -116,7 +116,7 @@ def recette_choisi(event = None) -> None:
          affichage_quantite, cout_tot = afficher_recette(chiffre_choisi)
          resultat_budget.config(text=f"Le budget du camp est de  {camp.budget:.2f} €")
          resultat_quantite.config(text=affichage_quantite)
-         resultat_cout.config(text=f"Le coût total de la recette est de {cout_tot:.2f} €")
+         resultat_cout.config(text=f"Le coût total de la recette est de {cout_tot:.2f} €", fg="green")
         
     except ValueError as e:
         if str(e) == "negatif":
@@ -322,6 +322,74 @@ def ouvrir_gestion_recettes() -> None:
     liste_recettes.bind("<<ListboxSelect>>", lambda e: rafraichir_ingredients())
     rafraichir_recettes()
 
+menu_recette_choisie = []
+#--- Fonction pour ajouter une recette au menu et deduction de cout au budget ---
+def ajouter_recette_au_menu(event=None) -> None:
+    global menu_recette_choisie
+    zone_erreur_deduire_cout.config(text="")
+
+    chiffre_choisi = choix_recette.get().strip()
+
+    if chiffre_choisi == "":
+        zone_erreur_deduire_cout.config(text="Veuillez entrer un numéro de recette.", fg="red")
+        raise ValueError("Veuillez entrer un numéro de recette.")
+        
+    try :     
+        index_recette = int(chiffre_choisi) - 1
+    except ValueError:
+        zone_erreur_deduire_cout.config(text="Veuillez entrer un entier.", fg="red")
+        return
+
+    if index_recette < 0 or index_recette >= len(menu.all_recette):
+        zone_erreur_deduire_cout.config(text="Ce numéro de recette n'existe pas.", fg='red')
+        raise ValueError("Ce numéro de recette n'existe pas.")
+
+    recette_choisie = menu.all_recette[index_recette]
+    menu_recette_choisie.append(recette_choisie.nom_recette)
+    zone_erreur_deduire_cout.config(text=f"Recette {recette_choisie.nom_recette} ajoutée au menu.", fg="green")
+    
+    try:
+        resultat_recette = afficher_recette(index_recette)
+        cout_tot = resultat_recette[1]
+        camp.deduire_cout(cout_tot)
+        resultat_budget.config(text=f"Le budget du camp est de  {camp.budget:.2f} €")
+    except ValueError as e :
+        if str(e) == "positif":
+            zone_erreur_deduire_cout.config(text="Le budget du camp est insuffisant pour cette recette.", fg="red")
+            raise ValueError("Le budget du camp est insuffisant pour cette recette.")
+        if str(e) == "negatif":
+            zone_erreur_deduire_cout.config(text="Le coût de la recette est négatif.", fg="red")
+            raise ValueError("Le coût de la recette est négatif.")
+        
+    recette_choisie = menu.all_recette[index_recette]
+    resultat_budget.config(text=f"Le budget du camp est de  {camp.budget:.2f} €")
+    zone_erreur_deduire_cout.config(text=f"Recette {recette_choisie.nom_recette} ajoutée au menu.", fg="green")   
+
+#--Affichage des recettes choisies dans une nouvelle fenêtre---
+def afficher_recettes_choisies() -> None:
+
+    if len(menu_recette_choisie) == 0:
+            zone_erreur_deduire_cout.config(text="Aucune recettes n'a été placer dans le menu", fg="red")
+            return
+    
+    fenetre_recettes_choisies = tk.Toplevel(fenetre)
+    fenetre_recettes_choisies.title("Recettes choisies")
+
+    zone_recettes_choisies = tk.Frame(fenetre_recettes_choisies)
+    zone_recettes_choisies.pack(padx=50, pady=70)
+
+    zone_liste_recette = tk.Label(zone_recettes_choisies)
+    zone_liste_recette.pack(side="left")
+
+    liste_recette_selectionner = ""
+
+    compteur = 1
+    for recette in menu_recette_choisie :
+        liste_recette_selectionner += f"{compteur}. {recette} \n"
+        compteur += 1
+
+    zone_liste_recette.config(text=liste_recette_selectionner)
+
     
 
 def lancement() -> None:
@@ -425,7 +493,7 @@ def lancement() -> None:
     fenetre.mainloop()
 
 def fin_affichage() -> None:
-    global choix_recette, resultat_cout, resultat_quantite, zone_bas, zone_milieux_haute
+    global choix_recette, resultat_cout, resultat_quantite, zone_bas, zone_milieux_haute, zone_erreur_deduire_cout
 
     zone_recette.pack(padx=20, pady=25)
 
@@ -439,8 +507,11 @@ def fin_affichage() -> None:
     choix_recette.pack(side="left", padx=25)
     choix_recette.bind("<Return>", recette_choisi)
 
-    bouton_recette = tk.Button(zone_milieux_haute, text="Valider", command=recette_choisi)
+    bouton_recette = tk.Button(zone_milieux_haute, text="Informations recette", command=recette_choisi)
     bouton_recette.pack(side="left", padx=25)
+
+    bouton_valider_recette = tk.Button(zone_milieux_haute, text="Ajouter au menu", command=ajouter_recette_au_menu)
+    bouton_valider_recette.pack(side="left", padx=25)
 
     zone_bas = tk.Frame(fenetre)
     zone_bas.pack(padx=20, pady=25)
@@ -451,16 +522,24 @@ def fin_affichage() -> None:
     resultat_quantite = tk.Label(zone_bas, text="")
     resultat_quantite.pack(padx=10, pady=10)
 
-    bouton_gestion = tk.Button(zone_bas, text="Gérer les recettes", command=ouvrir_gestion_recettes)
-    bouton_gestion.pack(side="top", pady=10)
+    zone_erreur_deduire_cout = tk.Label(zone_bas, text="")
+    zone_erreur_deduire_cout.pack(pady=5)
 
-    bouton_recommencer = tk.Button(zone_bas, text="Recommencer", command=recommencer)
-    bouton_recommencer.pack(side="top", pady=10)
-    
-    bouton_quitter = tk.Button(zone_bas, text="Quitter", command=fenetre.destroy)
-    bouton_quitter.pack(side="top", pady=10)
-  
-    
+    zone_boutons_fin_page = tk.Frame(zone_bas)
+    zone_boutons_fin_page.pack(side="top", pady=10)
+
+    bouton_gestion = tk.Button(zone_boutons_fin_page, text="Gérer les recettes", command=ouvrir_gestion_recettes)
+    bouton_gestion.grid(row=0, column=0, padx=6, pady=6)
+
+    bouton_afficher_recettes_choisies = tk.Button(zone_boutons_fin_page, text="Afficher les recettes choisies", command=afficher_recettes_choisies)
+    bouton_afficher_recettes_choisies.grid(row=0, column=1, padx=6, pady=6)
+
+    bouton_recommencer = tk.Button(zone_boutons_fin_page, text="Recommencer", command=recommencer)
+    bouton_recommencer.grid(row=0, column=2, padx=6, pady=6)
+
+    bouton_quitter = tk.Button(zone_boutons_fin_page, text="Quitter", command=fenetre.destroy)
+    bouton_quitter.grid(row=0, column=3, padx=6, pady=6)
+
 
 if __name__ == "__main__":
     lancement()
