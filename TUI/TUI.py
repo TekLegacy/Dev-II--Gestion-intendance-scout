@@ -34,6 +34,11 @@ def debut() -> None:
     global recette_choisi
     recette_choisi = []
     print("Informations du camp :")
+    choix = input("Tapez 'pre' pour pré-remplir les champs automatiquement, ou appuyée sur la touche Entrée pour le saisir manuellement : ").strip().upper()
+
+    if choix == "PRE":
+        pre_remplir()
+        return
 
 
     try:
