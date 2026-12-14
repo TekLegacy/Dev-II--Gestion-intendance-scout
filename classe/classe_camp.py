@@ -17,7 +17,7 @@ class Camp:
             if not isinstance(i, int) or i < 0:
                 raise ValueError("nb_pers_tranche")
 
-        if nb_personnes_total < 0 :
+        if nb_personnes_total <= 0 :
             raise ValueError("nb_personnes_total")
         
         if budget_jour_personne <= 0 :
@@ -73,7 +73,7 @@ class Camp:
         return self.__nb_pers_tranche
     
 
-    def deduire_cout(self, cout) -> None:
+    def deduire_cout(self, cout: float) -> float:
         '''
         Déduit le coût d'une recette du budget total du camp.
 
