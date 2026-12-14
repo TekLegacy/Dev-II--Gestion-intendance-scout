@@ -6,7 +6,7 @@ def effacer_ecran() -> None:
     os.sys("cls" if os.name == "nt" else "clear")
     # Aide de l'IA afin de savoir comment gere le faite d'utiliser clear pout MACOS et cls pour windows
 
-def choix_interface() -> None:s
+def choix_interface() -> None:
     while True : 
         print("Bienvenue dans le programme de gestion d'intendance pour les camps scouts !")
         print("Souhaitez-vous utiliser l'interface graphique (GUI) ou l'interface en ligne de commande (TUI) ?")
