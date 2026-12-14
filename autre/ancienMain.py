@@ -1,9 +1,13 @@
 #fichier contenant le script
+import os, sys
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
 from classe.classe_recette import Recette
 from classe.classe_camp import Camp
 from classe.classe_menu import Menu
 from classe.classe_ingredient import Ingredient
 #aide de de l'IA pour creer le chemin avec le dossier classe
+
 
 import json
 import  tkinter as tk
