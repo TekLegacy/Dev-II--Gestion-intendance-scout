@@ -15,6 +15,18 @@ def lancement() -> None:
     debut()
     
 
+
+def pre_remplir() -> None:
+    """
+    Pré-remplissage automatique des champs nbr personnes / nbr jour / budget journalié
+    """
+    global camp
+    groupe = [10, 10, 10]
+    camp = creation_camp(groupe, 12, 6.5)
+    os.system('cls')
+    affichage_recette()
+
+
 def debut() -> None:
     """
     Affiche les informations du camp dans la fenêtre principale.
@@ -22,7 +34,8 @@ def debut() -> None:
     global recette_choisi
     recette_choisi = []
     print("Informations du camp :")
-    
+
+
     try:
         groupe1 = int(input("Nombre de personnes dans le groupe 1 (12-14 ans) : "))
         groupe2 = int(input("Nombre de personnes dans le groupe 2 (15-17 ans) : "))
