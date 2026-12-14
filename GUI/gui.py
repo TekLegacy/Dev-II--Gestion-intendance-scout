@@ -56,7 +56,27 @@ def nb_personnes(event = None) -> None:
         
         return
 
-    
+
+#--- Pré-remplissage automatique des champs nbr personnes / nbr jour / budget journalié ---
+def pre_remplir_champs(event=None) -> None:
+    zone_erreur.config(text="")
+
+    champ_groupe1.delete(0, tk.END) # au cas où, si l'user a mit un chiffre avant d'appuyer sur le bouton
+    champ_groupe1.insert(0, "10")
+
+    champ_groupe2.delete(0, tk.END)
+    champ_groupe2.insert(0, "10")
+
+    champ_groupe3.delete(0, tk.END)
+    champ_groupe3.insert(0, "10")
+
+    champ_jours.delete(0, tk.END)
+    champ_jours.insert(0, "12")
+
+    champ_budget.delete(0, tk.END)
+    champ_budget.insert(0, "6.5")
+
+
 #--- Creation du menu et des recettes ---
 def affichage_recette() -> None:
     global menu
