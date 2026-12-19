@@ -30,8 +30,8 @@ def nb_personnes(event = None) -> None:
     try:
         global camp
         camp = creation_camp(groupe, nb_jours, budget_jour_personne)
-        resultat_budget.config(text=f"Le budget du camp est de  {camp.budget:.2f} €")
         affichage_recette()
+        resultat_budget.config(text=f"BUDGET CAMP : {camp.budget:.2f} €")
 
     except ValueError as e:
         
@@ -74,22 +74,31 @@ def pre_rempli_champ() -> None:
 def affichage_recette() -> None:
     global menu
     menu = creation_menu()
-    
-    afficher_liste_recettes()
 
     zone_camp.pack_forget()
     fin_affichage()
+    afficher_liste_recettes()
 
 #--- Affichage de la liste des recettes disponibles ---
 def afficher_liste_recettes() -> None:
-    resultat.config(text="Recettes disponibles :") 
+    liste_menu.delete(0, tk.END)
     for numero, recette in enumerate(menu.all_recette, start=1):
         liste_menu.insert(tk.END, f"{numero}. {recette.nom_recette}")
+
+#--- Fonction qui prend le numeo de la recette et qui l'ajoute dans, le champ de la recette souhaitée ---
+def Selction_listeBox(event) -> None:
+    selection = liste_menu.curselection()
+    if selection:
+        index = selection[0]
+        numero_recette = index + 1
+
+        choix_recette.delete(0, tk.END)
+        choix_recette.insert(0, str(numero_recette))
 
 #--- Fonction pour recommencer le programme ---
 def recommencer() -> None:
     zone_bas.forget()
-    zone_milieux_haute.forget()
+    zone_choix_recette.forget()
 
     champ_groupe1.delete(0, tk.END)
     champ_groupe2.delete(0, tk.END)
@@ -103,10 +112,14 @@ def recommencer() -> None:
     resultat_cout.config(text="")
     resultat_quantite.config(text="")
     zone_recette.forget()
+
     if cadre_titre_menu is not None and cadre_titre_menu.winfo_exists():
         cadre_titre_menu.destroy()
-
-    zone_camp.pack(side="top", padx=20, pady=25)
+    if zone_colonnes_menu is not None and zone_colonnes_menu.winfo_exists():
+        zone_colonnes_menu.destroy()
+    if zone_boutons_fin_page is not None and zone_boutons_fin_page.winfo_exists():
+        zone_boutons_fin_page.destroy()
+    zone_camp.pack(side="top", padx=20, pady=25, fill='x', expand=True)
 
 #--- Fonction pour afficher la recette choisie et calculer le coût total et la quantité nécessaire ---
 def recette_choisi(event = None) -> None:
@@ -130,7 +143,7 @@ def recette_choisi(event = None) -> None:
 
     try:
          affichage_quantite, cout_tot = afficher_recette(chiffre_choisi)
-         resultat_budget.config(text=f"Le budget du camp est de  {camp.budget:.2f} €")
+         resultat_budget.config(text=f"BUDGET CAMP : {camp.budget:.2f} €")
          resultat_quantite.config(text=affichage_quantite)
          resultat_cout.config(text=f"Le coût total de la recette est de {cout_tot:.2f} €", fg="green")
         
@@ -386,6 +399,11 @@ fenetre_ingredient = None
 fenetre_gestion_recettes = None
 fenetre_liste_choisies = None
 cadre_titre_menu = None
+resultat_budget = None
+liste_menu = None
+zone_contenu_menu = None
+zone_colonnes_menu = None
+zone_boutons_fin_page = None
 
 #--- Fonction pour ajouter une recette au menu et deduction de cout au budget ---
 def ajouter_recette_au_menu(event=None) -> None:
@@ -416,7 +434,7 @@ def ajouter_recette_au_menu(event=None) -> None:
         resultat_recette = afficher_recette(index_recette)
         cout_tot = resultat_recette[1]
         camp.deduire_cout(cout_tot)
-        resultat_budget.config(text=f"Le budget du camp est de  {camp.budget:.2f} €")
+        resultat_budget.config(text=f"BUDGET CAMP : {camp.budget:.2f} €")
     except ValueError as e :
         if str(e) == "positif":
             zone_erreur_deduire_cout.config(text="Le budget du camp est insuffisant pour cette recette.", fg="red")
@@ -426,7 +444,7 @@ def ajouter_recette_au_menu(event=None) -> None:
             raise ValueError("Le coût de la recette est négatif.")
         
     recette_choisie = menu.all_recette[index_recette]
-    resultat_budget.config(text=f"Le budget du camp est de  {camp.budget:.2f} €")
+    resultat_budget.config(text=f"BUDGET CAMP : {camp.budget:.2f} €")
     zone_erreur_deduire_cout.config(text=f"Recette {recette_choisie.nom_recette} ajoutée au menu.", fg="green")   
 
 #--Affichage des recettes choisies dans une nouvelle fenêtre---
@@ -488,7 +506,7 @@ def rafraichir_recettes_choisies() -> None :
 
 def lancement() -> None:
     # Création de la fenêtre principale
-    global liste_menu, resultat, fenetre, zone_camp, zone_recette, choix_recette, resultat_cout, resultat_quantite, zone_bas, zone_milieux_haute, resultat_budget, zone_erreur, champ_groupe1, champ_groupe2, champ_groupe3, champ_budget, champ_jours
+    global liste_menu, resultat, fenetre, zone_camp, zone_recette, choix_recette, resultat_cout, resultat_quantite, zone_bas, zone_choix_recette, resultat_budget, zone_erreur, champ_groupe1, champ_groupe2, champ_groupe3, champ_budget, champ_jours, zone_titre_menu, style_entry_vert, police_titre_interieur
 
     couleur_vert = "#1E4D2B"
     couleur_jaune = "#EAB308"
@@ -504,7 +522,7 @@ def lancement() -> None:
     fenetre.title("Intedance Scout")
     #fenetre.configure(bg="#07140B")
 
-    police_titre = font.Font(family="Segoe UI", size=11, weight="bold")
+    police_titre = font.Font(family="Segoe UI", size=12, weight="bold")
     police_titre_interieur = font.Font(family="Segoe UI", size=10, weight="bold")
 
 # ==============================================================================
@@ -632,23 +650,18 @@ def lancement() -> None:
     zone_erreur.pack(side="top", pady=5)
 
 # ==============================================================================
-# PAGE 2 : GEstion des recettes 
+# PAGE 2 : Gestion des recettes 
 # ==============================================================================
     # --- Zone pour afficher les recettes disponibles ---
     zone_recette = tk.Frame(fenetre)
-    zone_recette.pack(padx=20, pady=25, fill="x", expand=True)
 
     resultat = tk.Label(zone_recette, text="")
-    
-    liste_menu = tk.Listbox(zone_recette, width=35, height=10)
-
-    resultat_budget = tk.Label(zone_recette, text="")
-    
-
     fenetre.mainloop()
 
 def fin_affichage() -> None:
-    global choix_recette, resultat_cout, resultat_quantite, zone_bas, zone_milieux_haute, zone_erreur_deduire_cout, cadre_titre_menu
+    global choix_recette, resultat_cout, resultat_quantite, zone_bas, zone_choix_recette, zone_erreur_deduire_cout, cadre_titre_menu, zone_titre_menu, resultat_budget, style_entry_vert, liste_menu, zone_colonnes_menu, zone_boutons_fin_page
+
+    zone_recette.pack(padx=20, pady=25, fill="x", expand=True)
 
     couleur_vert = "#1E4D2B"
     couleur_jaune = "#EAB308"
@@ -657,42 +670,78 @@ def fin_affichage() -> None:
     zone_recette.pack(padx=20, pady=25, fill="x", expand=True)
 
     resultat.pack_forget()
-    liste_menu.pack_forget() 
-    resultat_budget.pack_forget()
-    
+
+#---Zone titre Page---  
     cadre_titre_menu = tk.Frame(zone_recette, bg=couleur_jaune, padx=2, pady=2)
     cadre_titre_menu.pack(side="top", fill="x", pady=(0, 12))
     #fill="X" etire a l'hozizontal et pady=() donne un marge exterieur
 
-    zone_titre_menu = tk.Frame(cadre_titre_menu, bg=couleur_vert)
-    
+    zone_titre_menu = tk.Frame(cadre_titre_menu, bg=couleur_jaune)
 
     titre_config_menu = tk.Label(zone_titre_menu, text="Menu du camp", bg=couleur_jaune, fg=couleur_vert, font=police_titre, pady=8)
-    titre_config_menu.pack(side="top", fill="x")
+    titre_config_menu.pack(side="left", fill="x")
+
+    resultat_budget = tk.Label(zone_titre_menu, text="", bg=couleur_vert, fg=couleur_jaune, font=police_titre, pady=8, padx=10)
+    resultat_budget.pack(side="right")
 
     resultat.pack(padx=10, pady=10)
-    liste_menu.pack(padx=10, pady=10)  
     zone_titre_menu.pack(side="top", fill="x", padx=20, pady=10)
     resultat_budget.pack(padx=10, pady=10)
+
+#--- Zone De Gestion de la selection et choix --- 
+    zone_colonnes_menu = tk.Frame(zone_recette)
+    zone_colonnes_menu.pack(side="top", fill="x")
+
+    bordure_gauche_menu = tk.Frame(zone_colonnes_menu, bg=couleur_vert)
+    bordure_gauche_menu.pack(side="left", padx=30, pady=30, fill="both", expand=True)
+
+     #--- Zone gauche pour le nombre de participant ---
+    zone_recette_gauche = tk.Frame(bordure_gauche_menu)
+    zone_recette_gauche.pack(padx=2, pady=2, fill="both", expand=True)
     
+    cadre_titre_recette_dispo = tk.Frame(zone_recette_gauche, bg=couleur_jaune, padx=2, pady=2)
+    cadre_titre_recette_dispo.pack(side="top", fill="x", pady=(0,12))
+    
+    titre_recette_dispo = tk.Label(cadre_titre_recette_dispo, text="Recettes Disponibles", bg=couleur_jaune,fg=couleur_vert, font=police_titre_interieur)
+    titre_recette_dispo.pack(side='top', fill="x")
 
-    zone_milieux_haute = tk.Frame(fenetre)
-    zone_milieux_haute.pack(padx=20, pady=25)
+    liste_menu = tk.Listbox(zone_recette_gauche, width=35, height=10)
+    liste_menu.bind("<<ListboxSelect>>", Selction_listeBox)
+    liste_menu.pack(padx=10, pady=10, fill="both", expand=True)
 
-    phrase_recette = tk.Label(zone_milieux_haute, text="Numéro de la recette souhaitée : \n")
-    phrase_recette.pack(side="top", padx=20)
+    #--- Zone droite choix recette ---
+    bordure_droite_menu = tk.Frame(zone_colonnes_menu, bg=couleur_vert)
+    bordure_droite_menu.pack(side="right", padx=30, pady=30, fill="both", expand=True)
 
-    choix_recette = tk.Entry(zone_milieux_haute, width=20)
+    zone_recette_droite = tk.Frame(bordure_droite_menu)
+    zone_recette_droite.pack(padx=2, pady=2, fill="both", expand=True)
+
+    cadre_titre_choix_recette = tk.Frame(zone_recette_droite, bg=couleur_jaune, padx=2, pady=2)
+    cadre_titre_choix_recette.pack(side="top", fill="x", pady=(0,12))
+
+    titre_choix_recette = tk.Label(cadre_titre_choix_recette, text="Selection & Caractéristique d'une recette", bg=couleur_jaune,fg=couleur_vert, font=police_titre_interieur)
+    titre_choix_recette.pack(side='top', fill="x")
+    
+    zone_choix_recette = tk.Frame(zone_recette_droite)
+    zone_choix_recette.pack(padx=20, pady=25)
+
+    instruction = tk.Label(zone_choix_recette,text="Numéro de la recette (ou sélectionne dans la liste à gauche) :")
+    instruction.pack(side="top", pady=(5, 2))
+
+    ligne_actions = tk.Frame(zone_choix_recette)
+    ligne_actions.pack(side='top', pady=(10,5))
+
+    choix_recette = tk.Entry(ligne_actions, width=20, **style_entry_vert)
     choix_recette.pack(side="left", padx=25)
     choix_recette.bind("<Return>", recette_choisi)
 
-    bouton_recette = tk.Button(zone_milieux_haute, text="Voir la recette", command=recette_choisi)
+    bouton_recette = tk.Button(ligne_actions, text="Voir la recette", command=recette_choisi)
     bouton_recette.pack(side="left", padx=25)
 
-    bouton_valider_recette = tk.Button(zone_milieux_haute, text="Ajouter cette recette", command=ajouter_recette_au_menu)
+    bouton_valider_recette = tk.Button(ligne_actions, text="Ajouter cette recette", command=ajouter_recette_au_menu)
     bouton_valider_recette.pack(side="left", padx=25)
 
-    zone_bas = tk.Frame(fenetre)
+    zone_bas = tk.Frame(zone_choix_recette)
     zone_bas.pack(padx=20, pady=25)
 
     resultat_cout = tk.Label(zone_bas, text="")
@@ -704,8 +753,8 @@ def fin_affichage() -> None:
     zone_erreur_deduire_cout = tk.Label(zone_bas, text="")
     zone_erreur_deduire_cout.pack(pady=5)
 
-    zone_boutons_fin_page = tk.Frame(zone_bas)
-    zone_boutons_fin_page.pack(side="top", pady=10)
+    zone_boutons_fin_page = tk.Frame(fenetre)
+    zone_boutons_fin_page.pack(side="top", pady=5)
 
     bouton_gestion = tk.Button(zone_boutons_fin_page, text="Modifier les recettes", command=ouvrir_gestion_recettes)
     bouton_gestion.grid(row=0, column=0, padx=6, pady=6)
@@ -715,6 +764,7 @@ def fin_affichage() -> None:
 
     bouton_recommencer = tk.Button(zone_boutons_fin_page, text="Nouveau Camp", command=recommencer)
     bouton_recommencer.grid(row=0, column=2, padx=6, pady=6)
+
 
 if __name__ == "__main__":
     lancement()
