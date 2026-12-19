@@ -37,24 +37,24 @@ def debut() -> None:
 
     choix = input("Tapez 'pre' pour pré-remplir les champs automatiquement, ou appuyée sur la touche Entrée pour le saisir manuellement : ").strip().upper()
     if choix == "PRE":
-        pre_remplir()
-        return
+        groupe = [10, 10, 10]
+        nb_jours = 12
+        budget_jour_personne = 6.5
+    else:
+        try:
+            groupe1 = int(input("Nombre de personnes dans le groupe 1 (12-14 ans) : "))
+            groupe2 = int(input("Nombre de personnes dans le groupe 2 (15-17 ans) : "))
+            groupe3 = int(input("Nombre de personnes dans le groupe 3 (18 ans et plus) : "))
 
+            nb_jours = int(input("Nombre de jours du camp : "))
+            budget_jour_personne = float(input("Budget par jour et par personne : "))
+        except ValueError:
+            os.system('cls')
+            print("Veuillez entrer des entiers positifs.")
+            lancement()
+            return
 
-    try:
-        groupe1 = int(input("Nombre de personnes dans le groupe 1 (12-14 ans) : "))
-        groupe2 = int(input("Nombre de personnes dans le groupe 2 (15-17 ans) : "))
-        groupe3 = int(input("Nombre de personnes dans le groupe 3 (18 ans et plus) : "))
-
-        nb_jours = int(input("Nombre de jours du camp : "))
-        budget_jour_personne = float(input("Budget par jour et par personne : "))
-    except ValueError:
-        os.system('cls')
-        print("Veuillez entrer des entiers positifs.")
-        lancement()
-        return
-
-    groupe = [groupe1, groupe2, groupe3]
+        groupe = [groupe1, groupe2, groupe3]
 
     try:
         global camp
