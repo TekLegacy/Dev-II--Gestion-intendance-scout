@@ -82,7 +82,9 @@ def affichage_recette() -> None:
 
 #--- Affichage de la liste des recettes disponibles ---
 def afficher_liste_recettes() -> None:
-    resultat.config(text=liste_recettes())
+    resultat.config(text="Recettes disponibles :") 
+    for numero, recette in enumerate(menu.all_recette, start=1):
+        liste_menu.insert(tk.END, f"{numero}. {recette.nom_recette}")
 
 #--- Fonction pour recommencer le programme ---
 def recommencer() -> None:
@@ -486,7 +488,7 @@ def rafraichir_recettes_choisies() -> None :
 
 def lancement() -> None:
     # Création de la fenêtre principale
-    global resultat, fenetre, zone_camp, zone_recette, choix_recette, resultat_cout, resultat_quantite, zone_bas, zone_milieux_haute, resultat_budget, zone_erreur, champ_groupe1, champ_groupe2, champ_groupe3, champ_budget, champ_jours
+    global liste_menu, resultat, fenetre, zone_camp, zone_recette, choix_recette, resultat_cout, resultat_quantite, zone_bas, zone_milieux_haute, resultat_budget, zone_erreur, champ_groupe1, champ_groupe2, champ_groupe3, champ_budget, champ_jours
 
     couleur_vert = "#1E4D2B"
     couleur_jaune = "#EAB308"
@@ -637,10 +639,11 @@ def lancement() -> None:
     zone_recette.pack(padx=20, pady=25, fill="x", expand=True)
 
     resultat = tk.Label(zone_recette, text="")
-    resultat.pack(padx=10, pady=10)
+    
+    liste_menu = tk.Listbox(zone_recette, width=35, height=10)
 
     resultat_budget = tk.Label(zone_recette, text="")
-    resultat_budget.pack(padx=10, pady=10)
+    
 
     fenetre.mainloop()
 
@@ -654,6 +657,7 @@ def fin_affichage() -> None:
     zone_recette.pack(padx=20, pady=25, fill="x", expand=True)
 
     resultat.pack_forget()
+    liste_menu.pack_forget() 
     resultat_budget.pack_forget()
     
     cadre_titre_menu = tk.Frame(zone_recette, bg=couleur_jaune, padx=2, pady=2)
@@ -661,13 +665,16 @@ def fin_affichage() -> None:
     #fill="X" etire a l'hozizontal et pady=() donne un marge exterieur
 
     zone_titre_menu = tk.Frame(cadre_titre_menu, bg=couleur_vert)
-    zone_titre_menu.pack(side="top", fill="x", padx=20, pady=8)
+    
 
     titre_config_menu = tk.Label(zone_titre_menu, text="Menu du camp", bg=couleur_jaune, fg=couleur_vert, font=police_titre, pady=8)
     titre_config_menu.pack(side="top", fill="x")
 
     resultat.pack(padx=10, pady=10)
+    liste_menu.pack(padx=10, pady=10)  
+    zone_titre_menu.pack(side="top", fill="x", padx=20, pady=10)
     resultat_budget.pack(padx=10, pady=10)
+    
 
     zone_milieux_haute = tk.Frame(fenetre)
     zone_milieux_haute.pack(padx=20, pady=25)
