@@ -11,13 +11,14 @@ class TestContientFrais:
     def test_recette_sans_ingredient_frais(self, menu):
         r = Recette("Riz", 1)
         r.ajout_ingredient("riz", 2.0, 1, False)
+        r.ajout_ingredient("sel", 1.0, 1, False)
         assert menu.contient_frais(r) is False
 
     def test_recette_sans_ingredient_renvoie_false(self, menu):
         r = Recette("Vide", 1)
         assert menu.contient_frais(r) is False
 
-    def test_lecture(self, menu):
+    def test_ne_modifie_pas_la_recette(self, menu):
         r = Recette("Pâtes", 1)
         r.ajout_ingredient("pâtes", 2.0, 1, True)
         menu.contient_frais(r)
