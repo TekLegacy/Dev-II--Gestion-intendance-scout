@@ -278,7 +278,7 @@ def ouvrir_gestion_recettes() -> None:
         global menu_recette_choisie
         nom = recette_selectionnee()
         zone_erreur.config(text="")
-
+        
         if nom is None:
             return
 
@@ -289,6 +289,7 @@ def ouvrir_gestion_recettes() -> None:
 
         try:
             menu.modifier_recette(nom, nouveau.strip())
+            modif_json("modifier_nom_recette", nom_recette=nom, new_nom_recette=nouveau)
 
         except ValueError:
 
@@ -347,6 +348,7 @@ def ouvrir_gestion_recettes() -> None:
 
         def valider(nom, prix, paquets, est_frais) -> None:
             recette.ajout_ingredient(nom, prix, paquets, est_frais)
+            modif_json("ajouter_ing", nom_ing=nom, prix=prix, quantite=paquets, frais=est_frais, nom_recette=nom_rec)
             rafraichir_ingredients()
 
         formulaire_ingredient(fenetre_gestion, "Ajouter un ingrédient", None, valider)
@@ -364,16 +366,21 @@ def ouvrir_gestion_recettes() -> None:
 
         def valider(nom, prix, paquets, frais) -> None:
             recette.modifier_ingredient(nom_actuel = ancien.nom, nouveau_nom = nom, nouveau_prix = prix, nouveau_paquets = paquets, nouveau_est_frais = frais)
+            modif_json("modifier_ing", new_nom_ing=nom, nom_ing=ancien.nom, prix=prix, quantite=paquets, frais=frais, nom_recette=nom_rec)
             rafraichir_ingredients()
 
         formulaire_ingredient(fenetre_gestion, "Modifier l'ingrédient", ancien, valider)
         
     #--- Fonction pour supprimer un ingrédient de la recette sélectionnée ---
     def action_supprimer() -> None:
+        global menu
         zone_erreur.config(text="")
         nom_rec = recette_selectionnee()
         recette = trouver_recette_par_nom(nom_rec)
         index = ingredient_selectionne()
+        for i in menu.all_recette:
+            if i.nom_recette == nom_rec:
+                ing = i.ingredient[index].nom
         
         if nom_rec is None or index is None:
             return
@@ -384,6 +391,7 @@ def ouvrir_gestion_recettes() -> None:
             return
 
         recette.supprimer_ingredient(ingredient.nom)
+        modif_json("supprimer_ing", nom_ing=ing, nom_recette=nom_rec)
 
         rafraichir_ingredients()
 
