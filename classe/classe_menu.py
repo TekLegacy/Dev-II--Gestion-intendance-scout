@@ -20,6 +20,7 @@ class Menu:
     def all_recette(self) -> list:
         return self.__all_recette
 
+
     def calcul_cout(self,recette) -> float:
         """
         Calcule le coût total des ingrédients d'une recette
@@ -37,7 +38,6 @@ class Menu:
             - La méthode retourne 0.0 si la recette n'a pas d'ingrédient
             - la liste recette.ingredient n'est pas modifiée
 
-
         """
         cout = 0.0
         if len(recette.ingredient) == 0:
@@ -46,6 +46,7 @@ class Menu:
             for i in recette.ingredient:
                 cout += i.prix * i.paquets
             return cout
+
 
     def contient_frais(self, recette) -> bool:
         """
@@ -66,7 +67,7 @@ class Menu:
 
         """
         for i in recette.ingredient:
-            if i.est_frais == True:
+            if i.est_frais :
                 return True
             
         return False
