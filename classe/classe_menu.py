@@ -20,6 +20,7 @@ class Menu:
     def all_recette(self) -> list:
         return self.__all_recette
 
+
     def calcul_cout(self,recette) -> float:
         """
         Calcule le coût total des ingrédients d'une recette
@@ -30,20 +31,22 @@ class Menu:
         PRE:
             - recette.ingredient est une liste d'Ingrédient
             - le prix de chaque ingrédient est un nombre positif
+            - Le nombre de paquets de chaque ingrédient est un entier au moins égal à 1.
 
         POST:
-            - retourne la somme des prix de tous les ingrédients
-            - retourne 0 si la recette n'a pas d'ingrédient
-            - la liste ingredient n'est pas modifiée
+            - La méthode retourne la somme des prix de tous les ingrédients
+            - La méthode retourne 0.0 si la recette n'a pas d'ingrédient
+            - la liste recette.ingredient n'est pas modifiée
 
         """
-        cout = 0
+        cout = 0.0
         if len(recette.ingredient) == 0:
             return cout
         else : 
             for i in recette.ingredient:
                 cout += i.prix * i.paquets
             return cout
+
 
     def contient_frais(self, recette) -> bool:
         """
@@ -64,7 +67,7 @@ class Menu:
 
         """
         for i in recette.ingredient:
-            if i.est_frais == True:
+            if i.est_frais :
                 return True
             
         return False
@@ -80,10 +83,11 @@ class Menu:
 
         PRE:
             - self.all_recette est une liste de recettes
+            - old_recette est une string qui contient le nom de la recette à supprimer.
 
         POST:
-            - retourne un message de confirmation "old recette a bien été supprimé de la liste" si la suppression a réussi
-
+            - retourne un message de confirmation "old recette a bien été supprimé de la liste"
+              si la recette portant le nom old_recette figurée dans self.all_recette
             - si old_recette ne se trouve pas dans self.all_recette alors la méthode retourne ValuError "La recette n'existe pas dans le menu"
 
         """
