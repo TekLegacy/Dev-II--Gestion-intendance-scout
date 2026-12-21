@@ -83,10 +83,11 @@ class Menu:
 
         PRE:
             - self.all_recette est une liste de recettes
+            - old_recette est une string qui contient le nom de la recette à supprimer.
 
         POST:
-            - retourne un message de confirmation "old recette a bien été supprimé de la liste" si la suppression a réussi
-
+            - retourne un message de confirmation "old recette a bien été supprimé de la liste"
+              si la recette portant le nom old_recette figurée dans self.all_recette
             - si old_recette ne se trouve pas dans self.all_recette alors la méthode retourne ValuError "La recette n'existe pas dans le menu"
 
         """
