@@ -30,14 +30,16 @@ class Menu:
         PRE:
             - recette.ingredient est une liste d'Ingrédient
             - le prix de chaque ingrédient est un nombre positif
+            - Le nombre de paquets de chaque ingrédient est un entier au moins égal à 1.
 
         POST:
-            - retourne la somme des prix de tous les ingrédients
-            - retourne 0 si la recette n'a pas d'ingrédient
-            - la liste ingredient n'est pas modifiée
+            - La méthode retourne la somme des prix de tous les ingrédients
+            - La méthode retourne 0.0 si la recette n'a pas d'ingrédient
+            - la liste recette.ingredient n'est pas modifiée
+
 
         """
-        cout = 0
+        cout = 0.0
         if len(recette.ingredient) == 0:
             return cout
         else : 
