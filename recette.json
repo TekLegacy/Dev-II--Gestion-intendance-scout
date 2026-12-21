@@ -1,67 +1,1384 @@
 {
-    "recette":{
-
-        "Salade de Poulet": [
-            2,{"nom": "Poulet", "prix": 5.0, "paquets": 1, "est_frais": true},
-            {"nom": "Salade", "prix": 2.0, "paquets": 2, "est_frais": true}
-        ], 
-        
+    "recette": {
         "Pates a la Carbonara": [
-            3,{"nom": "Pates", "prix": 2.0, "paquets": 2, "est_frais": false},
-            {"nom": "Lardons", "prix": 6.0, "paquets": 1, "est_frais": true}, 
-            {"nom": "Creme", "prix": 1.5, "paquets": 1, "est_frais": true}   
-
-        ], 
-
+            3,
+            {
+                "nom": "Pates",
+                "prix": 2.0,
+                "paquets": 2,
+                "est_frais": false
+            },
+            {
+                "nom": "Lardons",
+                "prix": 6.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Creme",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
         "Pates a la Bolognaise": [
-            2,{"nom": "Pates", "prix": 2.0, "paquets": 2, "est_frais": false},
-            {"nom": "Sauce Bolognaise", "prix": 10.0, "paquets": 2, "est_frais": true} 
+            2,
+            {
+                "nom": "Pates",
+                "prix": 2.0,
+                "paquets": 2,
+                "est_frais": false
+            },
+            {
+                "nom": "Sauce Bolognaise",
+                "prix": 10.0,
+                "paquets": 2,
+                "est_frais": true
+            }
         ],
-
         "Boulette sauce tomate": [
-            2,{"nom": "Boulettes", "prix": 4.5, "paquets": 2, "est_frais": true},
-            {"nom": "Sauce Tomate", "prix": 5.5, "paquets": 1, "est_frais": true} 
+            2,
+            {
+                "nom": "Boulettes",
+                "prix": 4.5,
+                "paquets": 2,
+                "est_frais": true
+            },
+            {
+                "nom": "Sauce Tomate",
+                "prix": 5.5,
+                "paquets": 1,
+                "est_frais": true
+            }
         ],
-
         "Burger": [
-            6,{"nom": "Steak Hache", "prix": 3.5, "paquets": 1, "est_frais": true},
-            {"nom": "Pain", "prix": 1, "paquets": 1, "est_frais": false},
-            {"nom": "Salade", "prix": 2.0, "paquets": 2, "est_frais": true},
-            {"nom": "Tomate", "prix": 1.5, "paquets": 1, "est_frais": true},
-            {"nom": "Fromage", "prix": 2.0, "paquets": 1, "est_frais": true},
-            {"nom": "Cornichons", "prix": 1.5, "paquets": 1, "est_frais": true}
+            6,
+            {
+                "nom": "Steak Hache",
+                "prix": 3.5,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Pain",
+                "prix": 1,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Salade",
+                "prix": 2.0,
+                "paquets": 2,
+                "est_frais": true
+            },
+            {
+                "nom": "Tomate",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Fromage",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Cornichons",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": true
+            }
         ],
-        
         "Pizza Margarita": [
-            4,{"nom": "Pate à Pizza", "prix": 2.0, "paquets": 1, "est_frais": false},
-            {"nom": "Sauce Tomate", "prix": 5.5, "paquets": 1, "est_frais": true},
-            {"nom": "Fromage", "prix": 2.0, "paquets": 1, "est_frais": true},
-            {"nom": "Jambon", "prix": 3.0, "paquets": 1, "est_frais": true}
-
+            4,
+            {
+                "nom": "Pate à Pizza",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Sauce Tomate",
+                "prix": 5.5,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Fromage",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Jambon",
+                "prix": 3.0,
+                "paquets": 1,
+                "est_frais": true
+            }
         ],
-
-        "Pain saucisse" : [
-            2,{"nom": "Pain", "prix": 1, "paquets": 1, "est_frais": false},
-            {"nom": "Saucisse", "prix": 2.5, "paquets": 1, "est_frais": true}
+        "Pain saucisse": [
+            2,
+            {
+                "nom": "Pain",
+                "prix": 1,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Saucisse",
+                "prix": 2.5,
+                "paquets": 1,
+                "est_frais": true
+            }
         ],
-
-        "Saucisse puree compote" : [
-            3,{"nom": "Saucisse", "prix": 2.5, "paquets": 1, "est_frais": true},
-            {"nom": "Puree", "prix": 1.5, "paquets": 1, "est_frais": false},
-            {"nom": "Compote", "prix": 2.0, "paquets": 1, "est_frais": true}
+        "Saucisse puree compote": [
+            3,
+            {
+                "nom": "Saucisse",
+                "prix": 2.5,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Puree",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Compote",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": true
+            }
         ],
-
-        "Hachis Parmentier" : [
-            3,{"nom": "Pommes de Terre", "prix": 1.0, "paquets": 1, "est_frais": true},
-            {"nom": "Viande Hachee", "prix": 5.0, "paquets": 1, "est_frais": true},
-            {"nom": "Epinard", "prix": 2.0, "paquets": 1, "est_frais": true}
-
+        "Hachis Parmentier": [
+            3,
+            {
+                "nom": "Pommes de Terre",
+                "prix": 1.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Viande Hachee",
+                "prix": 5.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Epinard",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": true
+            }
         ],
-
-        "Tarte aux pommes" : [
-            3,{"nom": "Pate à tarte", "prix": 2.0, "paquets": 1, "est_frais": false},
-            {"nom": "Pommes", "prix": 1.5, "paquets": 1, "est_frais": true},
-            {"nom": "Sucre", "prix": 1.0, "paquets": 1, "est_frais": false}
+        "Tarte aux pommes": [
+            3,
+            {
+                "nom": "Pate à tarte",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Pommes",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Sucre",
+                "prix": 1.0,
+                "paquets": 1,
+                "est_frais": false
+            }
+        ],
+        "Omelette au fromage": [
+            2,
+            {
+                "nom": "Oeufs",
+                "prix": 2.5,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Fromage",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Croque-monsieur": [
+            4,
+            {
+                "nom": "Pain de Mie",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Jambon",
+                "prix": 3.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Fromage",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Bechamel",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Riz au poulet": [
+            3,
+            {
+                "nom": "Riz",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Poulet",
+                "prix": 5.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Poivron",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Gratin de pates": [
+            4,
+            {
+                "nom": "Pates",
+                "prix": 2.0,
+                "paquets": 2,
+                "est_frais": false
+            },
+            {
+                "nom": "Creme",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Fromage",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Jambon",
+                "prix": 3.0,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Lasagnes": [
+            4,
+            {
+                "nom": "Pates a Lasagnes",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Sauce Bolognaise",
+                "prix": 10.0,
+                "paquets": 2,
+                "est_frais": true
+            },
+            {
+                "nom": "Bechamel",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Fromage",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Quiche lorraine": [
+            4,
+            {
+                "nom": "Pate Brisee",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Lardons",
+                "prix": 6.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Creme",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Oeufs",
+                "prix": 2.5,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Soupe de legumes": [
+            4,
+            {
+                "nom": "Legumes pour Soupe",
+                "prix": 3.0,
+                "paquets": 2,
+                "est_frais": true
+            },
+            {
+                "nom": "Pommes de Terre",
+                "prix": 1.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Creme",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Poulet roti pommes de terre": [
+            4,
+            {
+                "nom": "Poulet Entier",
+                "prix": 7.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Pommes de Terre",
+                "prix": 1.0,
+                "paquets": 2,
+                "est_frais": true
+            }
+        ],
+        "Steak frites": [
+            2,
+            {
+                "nom": "Steak",
+                "prix": 3.5,
+                "paquets": 2,
+                "est_frais": true
+            },
+            {
+                "nom": "Frites",
+                "prix": 2.5,
+                "paquets": 1,
+                "est_frais": false
+            }
+        ],
+        "Tacos": [
+            4,
+            {
+                "nom": "Galettes de Tacos",
+                "prix": 2.5,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Viande Hachee",
+                "prix": 5.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Fromage",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Tomate",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Salade",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Wraps au poulet": [
+            3,
+            {
+                "nom": "Wraps",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Poulet",
+                "prix": 5.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Salade",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Sauce Yaourt",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Risotto aux champignons": [
+            3,
+            {
+                "nom": "Riz a Risotto",
+                "prix": 2.5,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Champignons",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Parmesan",
+                "prix": 3.0,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Poisson pane haricots verts": [
+            2,
+            {
+                "nom": "Poisson Pane",
+                "prix": 4.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Haricots Verts",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Saumon et riz": [
+            2,
+            {
+                "nom": "Saumon",
+                "prix": 6.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Riz",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Citron",
+                "prix": 1.0,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Chili con carne": [
+            4,
+            {
+                "nom": "Viande Hachee",
+                "prix": 5.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Haricots Rouges",
+                "prix": 1.5,
+                "paquets": 2,
+                "est_frais": false
+            },
+            {
+                "nom": "Tomates Concassees",
+                "prix": 1.5,
+                "paquets": 2,
+                "est_frais": false
+            },
+            {
+                "nom": "Riz",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": false
+            }
+        ],
+        "Couscous": [
+            4,
+            {
+                "nom": "Semoule",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Merguez",
+                "prix": 4.5,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Legumes Couscous",
+                "prix": 3.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Pois Chiches",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": false
+            }
+        ],
+        "Ratatouille": [
+            4,
+            {
+                "nom": "Courgettes",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Aubergine",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Poivron",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Tomate",
+                "prix": 1.5,
+                "paquets": 2,
+                "est_frais": true
+            }
+        ],
+        "Gratin dauphinois": [
+            4,
+            {
+                "nom": "Pommes de Terre",
+                "prix": 1.0,
+                "paquets": 2,
+                "est_frais": true
+            },
+            {
+                "nom": "Creme",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Fromage",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Crepes": [
+            4,
+            {
+                "nom": "Farine",
+                "prix": 1.0,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Oeufs",
+                "prix": 2.5,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Lait",
+                "prix": 1.2,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Sucre",
+                "prix": 1.0,
+                "paquets": 1,
+                "est_frais": false
+            }
+        ],
+        "Mousse au chocolat": [
+            4,
+            {
+                "nom": "Chocolat",
+                "prix": 2.5,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Oeufs",
+                "prix": 2.5,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Creme",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Pates au pesto": [
+            3,
+            {
+                "nom": "Pates",
+                "prix": 2.0,
+                "paquets": 2,
+                "est_frais": false
+            },
+            {
+                "nom": "Pesto",
+                "prix": 2.5,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Parmesan",
+                "prix": 3.0,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Pates au thon": [
+            3,
+            {
+                "nom": "Pates",
+                "prix": 2.0,
+                "paquets": 2,
+                "est_frais": false
+            },
+            {
+                "nom": "Thon",
+                "prix": 2.0,
+                "paquets": 2,
+                "est_frais": false
+            },
+            {
+                "nom": "Creme",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Gateau au yaourt": [
+            6,
+            {
+                "nom": "Yaourts",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Farine",
+                "prix": 1.0,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Sucre",
+                "prix": 1.0,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Oeufs",
+                "prix": 2.5,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Pates au saumon": [
+            2,
+            {
+                "nom": "Pates",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Saumon",
+                "prix": 6.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Creme",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Spaghetti aux boulettes": [
+            4,
+            {
+                "nom": "Spaghetti",
+                "prix": 2.0,
+                "paquets": 2,
+                "est_frais": false
+            },
+            {
+                "nom": "Boulettes",
+                "prix": 4.5,
+                "paquets": 2,
+                "est_frais": true
+            },
+            {
+                "nom": "Sauce Tomate",
+                "prix": 5.5,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Tartiflette": [
+            4,
+            {
+                "nom": "Pommes de Terre",
+                "prix": 1.0,
+                "paquets": 2,
+                "est_frais": true
+            },
+            {
+                "nom": "Reblochon",
+                "prix": 4.5,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Lardons",
+                "prix": 6.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Oignons",
+                "prix": 1.0,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Raclette": [
+            4,
+            {
+                "nom": "Fromage a Raclette",
+                "prix": 6.0,
+                "paquets": 2,
+                "est_frais": true
+            },
+            {
+                "nom": "Pommes de Terre",
+                "prix": 1.0,
+                "paquets": 2,
+                "est_frais": true
+            },
+            {
+                "nom": "Charcuterie",
+                "prix": 4.0,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Croque-madame": [
+            2,
+            {
+                "nom": "Pain de Mie",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Jambon",
+                "prix": 3.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Fromage",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Oeufs",
+                "prix": 2.5,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Riz au lait": [
+            4,
+            {
+                "nom": "Riz",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Lait",
+                "prix": 1.2,
+                "paquets": 2,
+                "est_frais": true
+            },
+            {
+                "nom": "Sucre",
+                "prix": 1.0,
+                "paquets": 1,
+                "est_frais": false
+            }
+        ],
+        "Salade de pates": [
+            4,
+            {
+                "nom": "Pates",
+                "prix": 2.0,
+                "paquets": 2,
+                "est_frais": false
+            },
+            {
+                "nom": "Tomate",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Thon",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Mais",
+                "prix": 1.2,
+                "paquets": 1,
+                "est_frais": false
+            }
+        ],
+        "Salade tomates mozzarella": [
+            2,
+            {
+                "nom": "Tomate",
+                "prix": 1.5,
+                "paquets": 2,
+                "est_frais": true
+            },
+            {
+                "nom": "Mozzarella",
+                "prix": 1.5,
+                "paquets": 2,
+                "est_frais": true
+            },
+            {
+                "nom": "Basilic",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Salade cesar": [
+            2,
+            {
+                "nom": "Salade",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Poulet",
+                "prix": 5.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Parmesan",
+                "prix": 3.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Croutons",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": false
+            }
+        ],
+        "Salade de riz": [
+            4,
+            {
+                "nom": "Riz",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Thon",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Mais",
+                "prix": 1.2,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Tomate",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Sandwich jambon fromage": [
+            2,
+            {
+                "nom": "Pain",
+                "prix": 1.0,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Jambon",
+                "prix": 3.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Fromage",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Hot-dog": [
+            4,
+            {
+                "nom": "Pain a Hot-dog",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Saucisses de Strasbourg",
+                "prix": 2.5,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Moutarde",
+                "prix": 1.2,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Ketchup",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": false
+            }
+        ],
+        "Nuggets frites": [
+            3,
+            {
+                "nom": "Nuggets",
+                "prix": 4.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Frites",
+                "prix": 2.5,
+                "paquets": 1,
+                "est_frais": false
+            }
+        ],
+        "Cordon bleu puree": [
+            2,
+            {
+                "nom": "Cordon Bleu",
+                "prix": 3.5,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Puree",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": false
+            }
+        ],
+        "Escalope de poulet a la creme": [
+            2,
+            {
+                "nom": "Escalopes de Poulet",
+                "prix": 5.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Creme",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Riz",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": false
+            }
+        ],
+        "Poulet curry riz": [
+            3,
+            {
+                "nom": "Poulet",
+                "prix": 5.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Sauce Curry",
+                "prix": 2.5,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Riz",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": false
+            }
+        ],
+        "Blanquette de veau": [
+            4,
+            {
+                "nom": "Veau",
+                "prix": 9.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Carottes",
+                "prix": 1.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Riz",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Creme",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Boeuf bourguignon": [
+            4,
+            {
+                "nom": "Boeuf",
+                "prix": 8.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Carottes",
+                "prix": 1.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Pommes de Terre",
+                "prix": 1.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Oignons",
+                "prix": 1.0,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Pot-au-feu": [
+            4,
+            {
+                "nom": "Boeuf",
+                "prix": 8.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Carottes",
+                "prix": 1.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Poireaux",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Pommes de Terre",
+                "prix": 1.0,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Saucisses lentilles": [
+            3,
+            {
+                "nom": "Saucisse",
+                "prix": 2.5,
+                "paquets": 2,
+                "est_frais": true
+            },
+            {
+                "nom": "Lentilles",
+                "prix": 1.8,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Carottes",
+                "prix": 1.0,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Salade de fruits": [
+            4,
+            {
+                "nom": "Fruits",
+                "prix": 4.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Sucre",
+                "prix": 1.0,
+                "paquets": 1,
+                "est_frais": false
+            }
+        ],
+        "Gratin de chou-fleur": [
+            4,
+            {
+                "nom": "Chou-fleur",
+                "prix": 2.5,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Bechamel",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Fromage",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Poelee de legumes et saucisses": [
+            3,
+            {
+                "nom": "Saucisse",
+                "prix": 2.5,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Legumes Surgeles",
+                "prix": 3.0,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Pommes de Terre",
+                "prix": 1.0,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Pizza 4 fromages": [
+            4,
+            {
+                "nom": "Pate à Pizza",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Sauce Tomate",
+                "prix": 5.5,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Fromage",
+                "prix": 2.0,
+                "paquets": 2,
+                "est_frais": true
+            },
+            {
+                "nom": "Chevre",
+                "prix": 2.5,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Pizza reine": [
+            4,
+            {
+                "nom": "Pate à Pizza",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Sauce Tomate",
+                "prix": 5.5,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Fromage",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Jambon",
+                "prix": 3.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Champignons",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Tarte au thon": [
+            4,
+            {
+                "nom": "Pate Brisee",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Thon",
+                "prix": 2.0,
+                "paquets": 2,
+                "est_frais": false
+            },
+            {
+                "nom": "Creme",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Tomate",
+                "prix": 1.5,
+                "paquets": 1,
+                "est_frais": true
+            }
+        ],
+        "Pancakes": [
+            4,
+            {
+                "nom": "Farine",
+                "prix": 1.0,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Oeufs",
+                "prix": 2.5,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Lait",
+                "prix": 1.2,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Sucre",
+                "prix": 1.0,
+                "paquets": 1,
+                "est_frais": false
+            }
+        ],
+        "Salade de Poulet": [
+            2,
+            {
+                "nom": "Poulet",
+                "prix": 5.0,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Salade",
+                "prix": 2.0,
+                "paquets": 2,
+                "est_frais": true
+            },
+            {
+                "nom": "test",
+                "prix": 1.0,
+                "paquets": 1,
+                "est_frais": false
+            }
         ]
     }
 }
