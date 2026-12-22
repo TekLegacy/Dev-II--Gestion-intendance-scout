@@ -8,7 +8,7 @@ class Recette:
 
         PRE:
             - nom_recette est un string non vide représentant le nom d'une recette
-            - nbr_ingrédients est un integer plus grand que 0 représentant le nombre d'ingrédient différent dans la recette
+            - nbr_ingrédients est un integer plus grand ou egal à 0 représentant le nombre d'ingrédient différent dans la recette
 
         Post:
             - Un object Recette est crée avec les 2 attributs valide correspondant aux arguments nom_recette et nbr_ingrédients 
@@ -16,7 +16,7 @@ class Recette:
         '''
         if not nom_recette:
             raise ValueError
-        if nbr_ingredients <= 0:
+        if nbr_ingredients < 0:
             raise ValueError
         self.__nom_recette = nom_recette
         self.__nbr_ingredients = nbr_ingredients
