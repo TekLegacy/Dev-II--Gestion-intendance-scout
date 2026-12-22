@@ -254,8 +254,10 @@ def ouvrir_gestion_recettes() -> None:
     tk.Label(cadre_gauche, text="Recettes").pack()
     liste_recettes = tk.Listbox(cadre_gauche, width=30, height=12, exportselection=False)
     liste_recettes.pack()
+    
     tk.Button(cadre_gauche, text="Renommer la recette", command=lambda: action_renommer()).pack(pady=5)
-    tk.Button(cadre_gauche, text="Supprimer la recette", command=lambda: action_supprimer_recette()).pack(pady=5)
+    tk.Button(cadre_gauche, text="Ajouter une recette", command=lambda: ajouter_recette()).pack(pady=5) 
+    tk.Button(cadre_gauche, text="Supprimer la recette", command=lambda: action_supprimer_recette()).pack(pady=5) 
 
     tk.Label(cadre_droite, text="Ingrédients de la recette sélectionnée").pack()
     liste_ingredients = tk.Listbox(cadre_droite, width=60, height=12, exportselection=False)
@@ -279,10 +281,10 @@ def ouvrir_gestion_recettes() -> None:
         global menu_recette_choisie
         nom = recette_selectionnee()
         zone_erreur.config(text="")
-        
+
         if nom is None:
             return
-
+        
         nouveau = simpledialog.askstring("Renommer la recette", "Nouveau nom :",initialvalue=nom, parent=fenetre_gestion)
 
         if nouveau is None:
@@ -291,9 +293,7 @@ def ouvrir_gestion_recettes() -> None:
         try:
             menu.modifier_recette(nom, nouveau.strip())
             modif_json("modifier_nom_recette", nom_recette=nom, new_nom_recette=nouveau)
-
         except ValueError:
-
             zone_erreur.config(text="Aucune recette ecrites ou le nom existe déjà", fg="red")
             raise ValueError("Aucune recette ecrites ou le nom existe déjà")   
 
@@ -315,7 +315,23 @@ def ouvrir_gestion_recettes() -> None:
             liste_recettes.insert(tk.END, recette.nom_recette)
         afficher_liste_recettes()
 
-        
+    def ajouter_recette() -> None : 
+        zone_erreur.config(text="")
+        nom = simpledialog.askstring("Ajouter une recette", "Nom de la recette : ", parent=fenetre_gestion)
+
+        if nom is None:
+            zone_erreur.config(text="Le nom de la recette ne peut pas être vide.")
+            
+            return 
+        nom = nom.strip()
+
+        try :
+            menu.ajout_recette(nom)
+        except ValueError as e :
+            if str(e) == "recette" :
+                zone_erreur.config(text="La recette existe déjà dans le menu.")
+        rafraichir_recettes()
+
     #--- Fonction pour selctionner un ingrédient ---
     def ingredient_selectionne():
         zone_erreur.config(text="")
@@ -788,7 +804,7 @@ def fin_affichage() -> None:
     zone_boutons_fin_page = tk.Frame(fenetre)
     zone_boutons_fin_page.pack(side="top", pady=5)
 
-    bouton_gestion = tk.Button(zone_boutons_fin_page, text="Modifier les recettes", command=ouvrir_gestion_recettes)
+    bouton_gestion = tk.Button(zone_boutons_fin_page, text="Gestion des recettes", command=ouvrir_gestion_recettes)
     bouton_gestion.grid(row=0, column=0, padx=6, pady=6)
 
     bouton_afficher_recettes_choisies = tk.Button(zone_boutons_fin_page, text="Voir mon menu", command=afficher_recettes_choisies)
