@@ -74,7 +74,7 @@ class Menu:
 
 
  
-    def supprime_recette(self, old_recette) -> str:
+    def supprime_recette(self, old_recette) -> None:
         """
         Suppression d'une recette du menu
 
@@ -86,9 +86,8 @@ class Menu:
             - old_recette est une string qui contient le nom de la recette à supprimer.
 
         POST:
-            - retourne un message de confirmation "old recette a bien été supprimé de la liste"
-              si la recette portant le nom old_recette figurée dans self.all_recette
-            - si old_recette ne se trouve pas dans self.all_recette alors la méthode retourne ValuError "La recette n'existe pas dans le menu"
+            - la liste "self.all_recette" ne contient plus la recette portant le nom "old_recette"
+            - si old_recette ne se trouve pas dans self.all_recette alors la méthode retourne ValueError et le menu n'est pas modifié
 
         """
 
@@ -98,11 +97,9 @@ class Menu:
                 temporaire.append(i)
         if len(temporaire) < len(self.__all_recette):
             self.__all_recette = temporaire
-            return "La recette a bien ete supprime de la liste"
-        raise ValueError("La recette n'existe pas dans le menu")
+        else:
+            raise ValueError("La recette n'existe pas dans le menu")
 
-    def __str__(self) -> str: # en cours
-        return f"Le menu contient {len(self.__all_recette)} recettes"
 
 
 
