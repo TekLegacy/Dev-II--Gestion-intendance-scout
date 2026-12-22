@@ -79,3 +79,50 @@ def liste_recettes() -> str:
     for numero, recette in enumerate(menu.all_recette, start=1):
         texte += f"{numero}. {recette.nom_recette}\n"
     return texte
+
+def ouvrir():
+    with open("recette.json", "r", encoding="utf-8") as fichier:
+        return json.load(fichier)
+
+def sauvegarder(donnees):
+    with open("recette.json", "w", encoding="utf-8") as fichier:
+        json.dump(donnees, fichier, indent=4, ensure_ascii=False)
+
+def modif_json(modif, nom_ing=None, prix=None, quantite=None, frais=None, nom_recette=None, nbr_ingredient=None, new_nom_ing=None, new_nom_recette=None):
+    donnees = ouvrir()
+    recettes = donnees["recette"]
+
+    if modif == "ajouter_ing":
+        rec = recettes[nom_recette]
+        rec.append({'nom': nom_ing, 'prix': prix, 'paquets': quantite, 'est_frais': frais})
+        rec[0] += 1 
+
+    elif modif == "modifier_ing":
+        rec = recettes[nom_recette]
+        for i in rec[1:]:
+            if i["nom"] == nom_ing:
+                i["nom"] = new_nom_ing
+                i["prix"] = prix
+                i["paquets"] = quantite
+                i["est_frais"] = frais
+
+    elif modif == "supprimer_ing":
+        rec = recettes[nom_recette]
+        for i in rec[1:]:
+            if i["nom"] == nom_ing:
+                rec.remove(i)
+                rec[0] -= 1
+                break
+
+    elif modif == "modifier_nom_recette":
+        recettes[new_nom_recette] = recettes.pop(nom_recette)
+
+    elif modif == "supprimer_recette":
+        recettes.pop(nom_recette)
+    elif modif == "ajouter_recette" :
+        if nom_recette not in recettes : 
+            recettes[nom_recette] = [nbr_ingredient]
+
+
+    sauvegarder(donnees)
+

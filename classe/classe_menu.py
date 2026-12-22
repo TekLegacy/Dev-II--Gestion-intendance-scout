@@ -1,7 +1,8 @@
 import math
 
 from classe.classe_recette import Recette
-#aide de de l'IA pour creer le chemin avec le dossier classe
+import fonction_utile.fonction as fonction
+
 
 class Menu:
     def __init__(self) -> None:
@@ -20,6 +21,7 @@ class Menu:
     def all_recette(self) -> list:
         return self.__all_recette
 
+
     def calcul_cout(self,recette) -> float:
         """
         Calcule le coût total des ingrédients d'une recette
@@ -30,20 +32,22 @@ class Menu:
         PRE:
             - recette.ingredient est une liste d'Ingrédient
             - le prix de chaque ingrédient est un nombre positif
+            - Le nombre de paquets de chaque ingrédient est un entier au moins égal à 1.
 
         POST:
-            - retourne la somme des prix de tous les ingrédients
-            - retourne 0 si la recette n'a pas d'ingrédient
-            - la liste ingredient n'est pas modifiée
+            - La méthode retourne la somme des prix de tous les ingrédients
+            - La méthode retourne 0.0 si la recette n'a pas d'ingrédient
+            - la liste recette.ingredient n'est pas modifiée
 
         """
-        cout = 0
+        cout = 0.0
         if len(recette.ingredient) == 0:
             return cout
         else : 
             for i in recette.ingredient:
                 cout += i.prix * i.paquets
             return cout
+
 
     def contient_frais(self, recette) -> bool:
         """
@@ -64,14 +68,14 @@ class Menu:
 
         """
         for i in recette.ingredient:
-            if i.est_frais == True:
+            if i.est_frais :
                 return True
             
         return False
 
 
  
-    def supprime_recette(self, old_recette) -> str:
+    def supprime_recette(self, old_recette) -> None:
         """
         Suppression d'une recette du menu
 
@@ -80,11 +84,11 @@ class Menu:
 
         PRE:
             - self.all_recette est une liste de recettes
+            - old_recette est une string qui contient le nom de la recette à supprimer.
 
         POST:
-            - retourne un message de confirmation "old recette a bien été supprimé de la liste" si la suppression a réussi
-
-            - si old_recette ne se trouve pas dans self.all_recette alors la méthode retourne ValuError "La recette n'existe pas dans le menu"
+            - la liste "self.all_recette" ne contient plus la recette portant le nom "old_recette"
+            - si old_recette ne se trouve pas dans self.all_recette alors la méthode retourne ValueError et le menu n'est pas modifié
 
         """
 
@@ -94,38 +98,39 @@ class Menu:
                 temporaire.append(i)
         if len(temporaire) < len(self.__all_recette):
             self.__all_recette = temporaire
-            return "La recette a bien ete supprime de la liste"
-        raise ValueError("La recette n'existe pas dans le menu")
-
-    def __str__(self) -> str: # en cours
-        return f"Le menu contient {len(self.__all_recette)} recettes"
+        else:
+            raise ValueError("La recette n'existe pas dans le menu")
 
 
 
-    def ajout_recette(self, nom_recette, nbr_ingredient) -> str:
+
+    def ajout_recette(self, nom_recette, nbr_ingredient=0) -> str:
         """
         (Antonin)
         Ajout d'une recette au menu.
 
-        PRE:
-            - nom_recette est une chaîne de caractères
-            - nbr_ingredient est un entier positif
+        PRE: 
+            - Aucune 
 
         POST:
+            - nom_recette est une chaîne de caractères
+            - nbr_ingredient est un entier positif
             - si une recette avec le même nom existe déjà dans le menu, retourne 'erreur'.  (EXCEPTION ValueError)
             - si aucune recette avec ce nom n'existe pas dans le menu, crée une nouvelle recette et la retourne
         """
         if not nom_recette:
-            raise ValueError("Le nom de la recette ne peut pas être vide.")
-        if nbr_ingredient <= 0:
-            raise ValueError("Le nombre d'ingrédients doit être supérieur à 0.")
+            return
+        if nbr_ingredient < 0:
+            raise ValueError("Le nombre d'ingrédients doit être supérieur ou egal à 0.")
         for i in self.__all_recette :
             if i.nom_recette == nom_recette:
-                raise ValueError("La recette existe déjà dans le menu.")
+                raise ValueError("recette")
+            
         new_recette = Recette(nom_recette, nbr_ingredient)
         self.__all_recette.append(new_recette)
+        fonction.modif_json("ajouter_recette", nom_recette=nom_recette, nbr_ingredient=nbr_ingredient)
+        
         return 'La recette a bien été ajouté au menu'
-
 
 
     def calcul_quantite(self, recette, nombre_personnes) -> dict: 

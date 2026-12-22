@@ -254,7 +254,10 @@ def ouvrir_gestion_recettes() -> None:
     tk.Label(cadre_gauche, text="Recettes").pack()
     liste_recettes = tk.Listbox(cadre_gauche, width=30, height=12, exportselection=False)
     liste_recettes.pack()
-    tk.Button(cadre_gauche, text="Renommer la recette", command=lambda: action_renommer()).pack(pady=5) 
+    
+    tk.Button(cadre_gauche, text="Renommer la recette", command=lambda: action_renommer()).pack(pady=5)
+    tk.Button(cadre_gauche, text="Ajouter une recette", command=lambda: ajouter_recette()).pack(pady=5) 
+    tk.Button(cadre_gauche, text="Supprimer la recette", command=lambda: action_supprimer_recette()).pack(pady=5) 
 
     tk.Label(cadre_droite, text="Ingrédients de la recette sélectionnée").pack()
     liste_ingredients = tk.Listbox(cadre_droite, width=60, height=12, exportselection=False)
@@ -281,7 +284,7 @@ def ouvrir_gestion_recettes() -> None:
 
         if nom is None:
             return
-
+        
         nouveau = simpledialog.askstring("Renommer la recette", "Nouveau nom :",initialvalue=nom, parent=fenetre_gestion)
 
         if nouveau is None:
@@ -289,9 +292,8 @@ def ouvrir_gestion_recettes() -> None:
 
         try:
             menu.modifier_recette(nom, nouveau.strip())
-
+            modif_json("modifier_nom_recette", nom_recette=nom, new_nom_recette=nouveau)
         except ValueError:
-
             zone_erreur.config(text="Aucune recette ecrites ou le nom existe déjà", fg="red")
             raise ValueError("Aucune recette ecrites ou le nom existe déjà")   
 
@@ -313,7 +315,23 @@ def ouvrir_gestion_recettes() -> None:
             liste_recettes.insert(tk.END, recette.nom_recette)
         afficher_liste_recettes()
 
-        
+    def ajouter_recette() -> None : 
+        zone_erreur.config(text="")
+        nom = simpledialog.askstring("Ajouter une recette", "Nom de la recette : ", parent=fenetre_gestion)
+
+        if nom is None:
+            zone_erreur.config(text="Le nom de la recette ne peut pas être vide.")
+            
+            return 
+        nom = nom.strip()
+
+        try :
+            menu.ajout_recette(nom)
+        except ValueError as e :
+            if str(e) == "recette" :
+                zone_erreur.config(text="La recette existe déjà dans le menu.")
+        rafraichir_recettes()
+
     #--- Fonction pour selctionner un ingrédient ---
     def ingredient_selectionne():
         zone_erreur.config(text="")
@@ -347,6 +365,7 @@ def ouvrir_gestion_recettes() -> None:
 
         def valider(nom, prix, paquets, est_frais) -> None:
             recette.ajout_ingredient(nom, prix, paquets, est_frais)
+            modif_json("ajouter_ing", nom_ing=nom, prix=prix, quantite=paquets, frais=est_frais, nom_recette=nom_rec)
             rafraichir_ingredients()
 
         formulaire_ingredient(fenetre_gestion, "Ajouter un ingrédient", None, valider)
@@ -364,16 +383,21 @@ def ouvrir_gestion_recettes() -> None:
 
         def valider(nom, prix, paquets, frais) -> None:
             recette.modifier_ingredient(nom_actuel = ancien.nom, nouveau_nom = nom, nouveau_prix = prix, nouveau_paquets = paquets, nouveau_est_frais = frais)
+            modif_json("modifier_ing", new_nom_ing=nom, nom_ing=ancien.nom, prix=prix, quantite=paquets, frais=frais, nom_recette=nom_rec)
             rafraichir_ingredients()
 
         formulaire_ingredient(fenetre_gestion, "Modifier l'ingrédient", ancien, valider)
         
     #--- Fonction pour supprimer un ingrédient de la recette sélectionnée ---
     def action_supprimer() -> None:
+        global menu
         zone_erreur.config(text="")
         nom_rec = recette_selectionnee()
         recette = trouver_recette_par_nom(nom_rec)
         index = ingredient_selectionne()
+        for i in menu.all_recette:
+            if i.nom_recette == nom_rec:
+                ing = i.ingredient[index].nom
         
         if nom_rec is None or index is None:
             return
@@ -384,6 +408,7 @@ def ouvrir_gestion_recettes() -> None:
             return
 
         recette.supprimer_ingredient(ingredient.nom)
+        modif_json("supprimer_ing", nom_ing=ing, nom_recette=nom_rec)
 
         rafraichir_ingredients()
 
@@ -393,6 +418,29 @@ def ouvrir_gestion_recettes() -> None:
 
     liste_recettes.bind("<<ListboxSelect>>", lambda e: rafraichir_ingredients())
     rafraichir_recettes()
+
+    #--- Fonction pour supprimer une recette sélectionnée ---
+    def action_supprimer_recette() -> None:
+
+        zone_erreur.config(text="")
+        try:
+            nom_rec_menu = recette_selectionnee()
+        except ValueError:
+            return
+
+        if not messagebox.askyesno("Confirmation de suppression", f"Voulez-vous vraiment supprimer la recette {nom_rec_menu} ? ", parent=fenetre_gestion):
+            return
+
+        try:
+            menu.supprime_recette(nom_rec_menu)
+        except ValueError:
+            zone_erreur.config(text="Impossible de supprimer cette recette.", fg="red")
+            return
+
+        modif_json("supprimer_recette", nom_recette=nom_rec_menu)
+        rafraichir_recettes()
+        rafraichir_ingredients()
+
 
 menu_recette_choisie = []
 fenetre_ingredient = None
@@ -756,7 +804,7 @@ def fin_affichage() -> None:
     zone_boutons_fin_page = tk.Frame(fenetre)
     zone_boutons_fin_page.pack(side="top", pady=5)
 
-    bouton_gestion = tk.Button(zone_boutons_fin_page, text="Modifier les recettes", command=ouvrir_gestion_recettes)
+    bouton_gestion = tk.Button(zone_boutons_fin_page, text="Gestion des recettes", command=ouvrir_gestion_recettes)
     bouton_gestion.grid(row=0, column=0, padx=6, pady=6)
 
     bouton_afficher_recettes_choisies = tk.Button(zone_boutons_fin_page, text="Voir mon menu", command=afficher_recettes_choisies)
