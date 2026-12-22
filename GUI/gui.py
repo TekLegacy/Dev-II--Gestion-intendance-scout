@@ -254,8 +254,10 @@ def ouvrir_gestion_recettes() -> None:
     tk.Label(cadre_gauche, text="Recettes").pack()
     liste_recettes = tk.Listbox(cadre_gauche, width=30, height=12, exportselection=False)
     liste_recettes.pack()
-    tk.Button(cadre_gauche, text="Renommer la recette", command=lambda: action_renommer()).pack(pady=5) 
+    
+    tk.Button(cadre_gauche, text="Renommer la recette", command=lambda: action_renommer()).pack(pady=5)
     tk.Button(cadre_gauche, text="Ajouter une recette", command=lambda: ajouter_recette()).pack(pady=5) 
+    tk.Button(cadre_gauche, text="Supprimer la recette", command=lambda: action_supprimer_recette()).pack(pady=5) 
 
     tk.Label(cadre_droite, text="Ingrédients de la recette sélectionnée").pack()
     liste_ingredients = tk.Listbox(cadre_droite, width=60, height=12, exportselection=False)
@@ -416,6 +418,29 @@ def ouvrir_gestion_recettes() -> None:
 
     liste_recettes.bind("<<ListboxSelect>>", lambda e: rafraichir_ingredients())
     rafraichir_recettes()
+
+    #--- Fonction pour supprimer une recette sélectionnée ---
+    def action_supprimer_recette() -> None:
+
+        zone_erreur.config(text="")
+        try:
+            nom_rec_menu = recette_selectionnee()
+        except ValueError:
+            return
+
+        if not messagebox.askyesno("Confirmation de suppression", f"Voulez-vous vraiment supprimer la recette {nom_rec_menu} ? ", parent=fenetre_gestion):
+            return
+
+        try:
+            menu.supprime_recette(nom_rec_menu)
+        except ValueError:
+            zone_erreur.config(text="Impossible de supprimer cette recette.", fg="red")
+            return
+
+        modif_json("supprimer_recette", nom_recette=nom_rec_menu)
+        rafraichir_recettes()
+        rafraichir_ingredients()
+
 
 menu_recette_choisie = []
 fenetre_ingredient = None

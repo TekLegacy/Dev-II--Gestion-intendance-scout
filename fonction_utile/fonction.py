@@ -117,6 +117,8 @@ def modif_json(modif, nom_ing=None, prix=None, quantite=None, frais=None, nom_re
     elif modif == "modifier_nom_recette":
         recettes[new_nom_recette] = recettes.pop(nom_recette)
 
+    elif modif == "supprimer_recette":
+        recettes.pop(nom_recette)
     elif modif == "ajouter_recette" :
         if nom_recette not in recettes : 
             recettes[nom_recette] = [nbr_ingredient]

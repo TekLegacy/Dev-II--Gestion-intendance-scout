@@ -2,10 +2,10 @@ import pytest
 
 
 class TestSupprimeRecette:
-    def test_suppression_retourne_bien_un_message_de_confirmation(self, menu):
+
+    def test_suppression_ne_renvoie_rien(self, menu):
         menu.ajout_recette("Pâtes", 2)
-        msg = menu.supprime_recette("Pâtes")
-        assert msg == "La recette a bien ete supprime de la liste"
+        assert menu.supprime_recette("Pâtes") is None
 
     def test_suppression_retire_la_recette(self, menu):
         menu.ajout_recette("Pâtes", 2)
