@@ -1379,15 +1379,6 @@
                 "paquets": 1,
                 "est_frais": false
             }
-        ],
-        "test": [
-            1,
-            {
-                "nom": "test",
-                "prix": 2.0,
-                "paquets": 2,
-                "est_frais": true
-            }
         ]
     }
 }
