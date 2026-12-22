@@ -1,7 +1,8 @@
 import math
 
 from classe.classe_recette import Recette
-#aide de de l'IA pour creer le chemin avec le dossier classe
+import fonction_utile.fonction as fonction
+
 
 class Menu:
     def __init__(self) -> None:
@@ -106,30 +107,33 @@ class Menu:
 
 
 
-    def ajout_recette(self, nom_recette, nbr_ingredient) -> str:
+    def ajout_recette(self, nom_recette, nbr_ingredient=0) -> str:
         """
         (Antonin)
         Ajout d'une recette au menu.
 
-        PRE:
-            - nom_recette est une chaîne de caractères
-            - nbr_ingredient est un entier positif
+        PRE: 
+            - Aucune 
 
         POST:
+            - nom_recette est une chaîne de caractères
+            - nbr_ingredient est un entier positif
             - si une recette avec le même nom existe déjà dans le menu, retourne 'erreur'.  (EXCEPTION ValueError)
             - si aucune recette avec ce nom n'existe pas dans le menu, crée une nouvelle recette et la retourne
         """
         if not nom_recette:
-            raise ValueError("Le nom de la recette ne peut pas être vide.")
-        if nbr_ingredient <= 0:
-            raise ValueError("Le nombre d'ingrédients doit être supérieur à 0.")
+            return
+        if nbr_ingredient < 0:
+            raise ValueError("Le nombre d'ingrédients doit être supérieur ou egal à 0.")
         for i in self.__all_recette :
             if i.nom_recette == nom_recette:
-                raise ValueError("La recette existe déjà dans le menu.")
+                raise ValueError("recette")
+            
         new_recette = Recette(nom_recette, nbr_ingredient)
         self.__all_recette.append(new_recette)
+        fonction.modif_json("ajouter_recette", nom_recette=nom_recette, nbr_ingredient=nbr_ingredient)
+        
         return 'La recette a bien été ajouté au menu'
-
 
 
     def calcul_quantite(self, recette, nombre_personnes) -> dict: 

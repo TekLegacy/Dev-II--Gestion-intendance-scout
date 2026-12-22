@@ -340,7 +340,7 @@
             }
         ],
         "Soupe de legumes": [
-            4,
+            3,
             {
                 "nom": "Legumes pour Soupe",
                 "prix": 3.0,
@@ -361,7 +361,7 @@
             }
         ],
         "Poulet roti pommes de terre": [
-            4,
+            2,
             {
                 "nom": "Poulet Entier",
                 "prix": 7.0,
@@ -391,7 +391,7 @@
             }
         ],
         "Tacos": [
-            4,
+            5,
             {
                 "nom": "Galettes de Tacos",
                 "prix": 2.5,
@@ -424,7 +424,7 @@
             }
         ],
         "Wraps au poulet": [
-            3,
+            4,
             {
                 "nom": "Wraps",
                 "prix": 2.0,
@@ -487,7 +487,7 @@
             }
         ],
         "Saumon et riz": [
-            2,
+            3,
             {
                 "nom": "Saumon",
                 "prix": 6.0,
@@ -589,7 +589,7 @@
             }
         ],
         "Gratin dauphinois": [
-            4,
+            3,
             {
                 "nom": "Pommes de Terre",
                 "prix": 1.0,
@@ -637,7 +637,7 @@
             }
         ],
         "Mousse au chocolat": [
-            4,
+            3,
             {
                 "nom": "Chocolat",
                 "prix": 2.5,
@@ -700,7 +700,7 @@
             }
         ],
         "Gateau au yaourt": [
-            6,
+            4,
             {
                 "nom": "Yaourts",
                 "prix": 2.0,
@@ -727,7 +727,7 @@
             }
         ],
         "Pates au saumon": [
-            2,
+            3,
             {
                 "nom": "Pates",
                 "prix": 2.0,
@@ -748,7 +748,7 @@
             }
         ],
         "Spaghetti aux boulettes": [
-            4,
+            3,
             {
                 "nom": "Spaghetti",
                 "prix": 2.0,
@@ -796,7 +796,7 @@
             }
         ],
         "Raclette": [
-            4,
+            3,
             {
                 "nom": "Fromage a Raclette",
                 "prix": 6.0,
@@ -817,7 +817,7 @@
             }
         ],
         "Croque-madame": [
-            2,
+            4,
             {
                 "nom": "Pain de Mie",
                 "prix": 1.5,
@@ -844,7 +844,7 @@
             }
         ],
         "Riz au lait": [
-            4,
+            3,
             {
                 "nom": "Riz",
                 "prix": 2.0,
@@ -892,7 +892,7 @@
             }
         ],
         "Salade tomates mozzarella": [
-            2,
+            3,
             {
                 "nom": "Tomate",
                 "prix": 1.5,
@@ -913,7 +913,7 @@
             }
         ],
         "Salade cesar": [
-            2,
+            4,
             {
                 "nom": "Salade",
                 "prix": 2.0,
@@ -967,7 +967,7 @@
             }
         ],
         "Sandwich jambon fromage": [
-            2,
+            3,
             {
                 "nom": "Pain",
                 "prix": 1.0,
@@ -1015,7 +1015,7 @@
             }
         ],
         "Nuggets frites": [
-            3,
+            2,
             {
                 "nom": "Nuggets",
                 "prix": 4.0,
@@ -1189,7 +1189,7 @@
             }
         ],
         "Salade de fruits": [
-            4,
+            2,
             {
                 "nom": "Fruits",
                 "prix": 4.0,
@@ -1204,7 +1204,7 @@
             }
         ],
         "Gratin de chou-fleur": [
-            4,
+            3,
             {
                 "nom": "Chou-fleur",
                 "prix": 2.5,
@@ -1273,7 +1273,7 @@
             }
         ],
         "Pizza reine": [
-            4,
+            5,
             {
                 "nom": "Pate à Pizza",
                 "prix": 2.0,
@@ -1360,7 +1360,7 @@
             }
         ],
         "Salade de Poulet": [
-            2,
+            3,
             {
                 "nom": "Poulet",
                 "prix": 5.0,
@@ -1378,6 +1378,15 @@
                 "prix": 1.0,
                 "paquets": 1,
                 "est_frais": false
+            }
+        ],
+        "test": [
+            1,
+            {
+                "nom": "test",
+                "prix": 2.0,
+                "paquets": 2,
+                "est_frais": true
             }
         ]
     }
