@@ -26,3 +26,6 @@ class TestCalculCout:
         menu.calcul_cout(r)
         assert len(r.ingredient) == 1
         assert r.ingredient[0].nom == "pâtes"
+        assert r.ingredient[0].prix == 2.0
+        assert r.ingredient[0].paquets == 3
+        assert menu.calcul_cout(r) == pytest.approx(6.0)
