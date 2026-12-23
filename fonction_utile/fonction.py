@@ -7,7 +7,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 #fichier contenant le script
 from classe.classe_recette import Recette
 from classe.classe_camp import Camp
-from classe.classe_menu import Menu
+
 from classe.classe_ingredient import Ingredient
 from GUI.gui import *
 #aide de de l'IA pour creer le chemin avec le dossier classe
@@ -24,6 +24,7 @@ def creation_camp(groupe: list, nb_jours: int, budget_jour_personne: float) -> N
 
 #--- Creation du MENU ---        
 def creation_menu() -> None:
+    from classe.classe_menu import Menu
     global menu
     menu = Menu()
 
