@@ -164,7 +164,7 @@ class Menu:
                 return recette
         raise ValueError("La recette n'existe pas dans le menu.")
 
-    def modifier_recette(self, ancien_nom, nouveau_nom) -> str:
+    def modifier_recette(self, ancien_nom, nouveau_nom) -> None:
         """
         Renomme une recette présente dans le menu.
 
@@ -183,8 +183,7 @@ class Menu:
             if r.nom_recette == nouveau_nom:
                 raise ValueError("Une recette avec ce nom existe déjà dans le menu.")
         recette.nom_recette = nouveau_nom
-        # A implementer pour afficher le message de confirmation dans la fenetre de gestion des recettes. 
-        return f"La recette {ancien_nom} a bien été renommée en {nouveau_nom}"
+
 
 
 
