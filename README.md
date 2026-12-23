@@ -35,9 +35,9 @@ La réalisation de ce produit est créée afin de remplacer le cahier à spiral 
 
 5. **Lancement du projet** :
    ```bash
-python main.py          # lance l'interface graphique (GUI), par défaut
-python main.py -g       # lance l'interface graphique (GUI), de manière manuelle  
-python main.py -t       # lance l'interface terminal (TUI), de manière manuelle 
+   python main.py          # lance l'interface graphique (GUI), par défaut
+   python main.py -g       # lance l'interface graphique (GUI), de manière manuelle  
+   python main.py -t       # lance l'interface terminal (TUI), de manière manuelle 
    ```
 
 
