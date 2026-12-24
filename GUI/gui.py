@@ -327,6 +327,7 @@ def ouvrir_gestion_recettes() -> None:
 
         try :
             menu.ajout_recette(nom)
+            fonction.modif_json("ajouter_recette", nom_recette=nom, nbr_ingredient=0)
         except ValueError as e :
             if str(e) == "recette" :
                 zone_erreur.config(text="La recette existe déjà dans le menu.")

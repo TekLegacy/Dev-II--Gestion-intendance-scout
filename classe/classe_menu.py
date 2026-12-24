@@ -1,7 +1,7 @@
 import math
 
 from classe.classe_recette import Recette
-import fonction_utile.fonction as fonction
+
 
 
 class Menu:
@@ -128,7 +128,7 @@ class Menu:
             
         new_recette = Recette(nom_recette, nbr_ingredient)
         self.__all_recette.append(new_recette)
-        fonction.modif_json("ajouter_recette", nom_recette=nom_recette, nbr_ingredient=nbr_ingredient)
+        
         
         return 'La recette a bien été ajouté au menu'
 
