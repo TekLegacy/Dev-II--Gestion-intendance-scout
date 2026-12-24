@@ -628,7 +628,7 @@ def lancement() -> None:
     ligne_groupe1 = tk.Frame(zone_groupes)
     ligne_groupe1.pack(side="top", pady=3)
 
-    label_groupe1 = tk.Label(ligne_groupe1, text="Groupe 1 (12-14 ans) :", width=22, anchor="w")
+    label_groupe1 = tk.Label(ligne_groupe1, text="Groupe 1 (12-13 ans) :", width=22, anchor="w")
     label_groupe1.pack(side="left")
 
     champ_groupe1 = tk.Entry(ligne_groupe1, width=10, **style_entry_vert)
@@ -638,7 +638,7 @@ def lancement() -> None:
     ligne_groupe2 = tk.Frame(zone_groupes)
     ligne_groupe2.pack(side="top", pady=3)
 
-    label_groupe2 = tk.Label(ligne_groupe2, text="Groupe 2 (15-17 ans) :", width=22, anchor="w")
+    label_groupe2 = tk.Label(ligne_groupe2, text="Groupe 2 (14-16 ans) :", width=22, anchor="w")
     label_groupe2.pack(side="left")
 
     champ_groupe2 = tk.Entry(ligne_groupe2, width=10, **style_entry_vert)
@@ -648,7 +648,7 @@ def lancement() -> None:
     ligne_groupe3 = tk.Frame(zone_groupes)
     ligne_groupe3.pack(side="top", pady=3)
 
-    label_groupe3 = tk.Label(ligne_groupe3, text="Groupe 3 (18 ans et plus) :", width=22, anchor="w")
+    label_groupe3 = tk.Label(ligne_groupe3, text="Groupe 3 (17 ans et plus) :", width=22, anchor="w")
     label_groupe3.pack(side="left")
 
     champ_groupe3 = tk.Entry(ligne_groupe3, width=10, **style_entry_vert)
