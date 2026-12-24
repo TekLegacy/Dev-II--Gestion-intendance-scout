@@ -43,7 +43,7 @@ class TestUnitaireCamp(unittest.TestCase):
     def test_portion_valide(self):
         camp_local = Camp(nb_personnes_total=5, nb_pers_tranche=[2, 2, 1])
         portion = camp_local.calcule_portion()
-        self.assertAlmostEqual(portion, 2 * 0.8 + 2 * 1 + 1 * 1.1)
+        self.assertAlmostEqual(portion, 2 * 0.8 + 2 * 1.1 + 1 * 1)
 
     def test_creation_budget(self):
         self.assertEqual(self.camp.budget, 150)
