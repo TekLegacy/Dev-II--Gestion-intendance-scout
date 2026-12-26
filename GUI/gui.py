@@ -282,12 +282,12 @@ def ouvrir_gestion_recettes() -> None:
         nom = recette_selectionnee()
         zone_erreur.config(text="")
 
-        if nom is None:
+        if nom == "":
             return
         
         nouveau = simpledialog.askstring("Renommer la recette", "Nouveau nom :",initialvalue=nom, parent=fenetre_gestion)
 
-        if nouveau is None:
+        if nouveau == "":
             return
 
         try:
@@ -374,7 +374,7 @@ def ouvrir_gestion_recettes() -> None:
     def action_modifier() -> None:
         nom_rec = recette_selectionnee()
         recette = trouver_recette_par_nom(nom_rec)
-        if nom_rec is None:
+        if nom_rec == "":
             return
         index = ingredient_selectionne()
         if index is None: 
@@ -399,7 +399,7 @@ def ouvrir_gestion_recettes() -> None:
             if i.nom_recette == nom_rec:
                 ing = i.ingredient[index].nom
         
-        if nom_rec is None or index is None:
+        if nom_rec == "" or index is None:
             return
 
         ingredient = trouver_recette_par_nom(nom_rec).ingredient[index]
