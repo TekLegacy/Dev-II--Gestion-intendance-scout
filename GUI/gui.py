@@ -318,12 +318,11 @@ def ouvrir_gestion_recettes() -> None:
     def ajouter_recette() -> None : 
         zone_erreur.config(text="")
         nom = simpledialog.askstring("Ajouter une recette", "Nom de la recette : ", parent=fenetre_gestion)
-
-        if nom is None:
-            zone_erreur.config(text="Le nom de la recette ne peut pas être vide.")
-            
-            return 
         nom = nom.strip()
+
+        if nom == "":
+            zone_erreur.config(text="Le nom de la recette ne peut pas être vide.")
+            raise ValueError("le Nom est vide") 
 
         try :
             menu.ajout_recette(nom)
