@@ -2,7 +2,7 @@ from classe.classe_ingredient import Ingredient
 #aide de de l'IA pour creer le chemin avec le dossier classe
 
 class Recette:
-    def __init__(self, nom_recette : str, nbr_ingredients : int) -> None:
+    def __init__(self, nom_recette : str, nbr_ingredients : int = 0) -> None:
         ''' 
         Constructeur de la classe Recette. 
 
@@ -41,57 +41,48 @@ class Recette:
     def ingredient(self) -> list:
         return self.__ingredient
 
-    def ajout_ingredient(self, nom, prix, paquet, est_frais) -> str:
+    def ajout_ingredient(self, nom, prix, paquet, est_frais) -> None:
         """
         Crée un nouvelle objet ingrédient et l'ajoute à la liste ingrédients
 
-        PRE: 
-            - nom est un string non vide
-            - prix est un float plus grand que 0
-            - paquet est un integer plus grand que 0
-            - est_frais est un booléen
+        PRE: /
 
         POST:
             - retourne un string validant l'ajout de l'ingrédient ou non
             - si la liste Ingrédient fait le taille de nbr_ingredients, 
             rajoute le nouvel ingrédient à la liste et augmente nbr_ingrédients de 1
-            - si la taille de la liste ingrédient est plus petite que nbr_ingrédients, 
-            rajoute le nouvel ingrédient à la liste
+            - Si l'ingrédient est déjà dans la Recette, le programme levera une erreur.
         """
         for i in self.__ingredient:
             if i.nom == nom:
-                raise ValueError(f"L'ingrédient {nom} est déjà dans la recette")
+                raise ValueError
         ing = Ingredient(nom, prix, paquet, est_frais)
-        if len(self.__ingredient) < self.__nbr_ingredients:
-            self.__ingredient.append(ing)
-            return f"L'ingrédient {nom} à bien été ajouté à la recette"
-        else:
-            self.__ingredient.append(ing)
-            self.__nbr_ingredients += 1
-            return f"L'ingrédient {nom} à bien été ajouté à la recette"
+        self.__ingredient.append(ing)
+        self.__nbr_ingredients += 1
+        return
         
 
-    def supprimer_ingredient(self, ingre) -> str:
+    def supprimer_ingredient(self, ingre) -> None:
         """
         Supprime l'ingrédient avec le nom "ingre" de la liste ingrédient
 
         PRE:
             - ingre est un string non vide
-            - la liste ingrédient ne peut pas être vide
+            - len(ingredient) > 0
 
         POST:
             - retourne un string confirmant ou non la suppression de l'ingrédient de la recette
             - supprime l'ingrédient de la liste
             - si l'ingrédient n'est pas dans la liste, ne fait rien
         """
-        if len(self.__ingredient) == 0:
+        if len(self.__ingredient) <= 0:
             raise ValueError
         found = False
         for i in self.__ingredient:
             if i.nom == ingre:
                 found = True
         if not found:
-            raise ValueError
+            return
 
         temp_l = []
         for i in self.__ingredient:
@@ -99,7 +90,7 @@ class Recette:
                 temp_l.append(i)
         self.__ingredient = temp_l
         self.__nbr_ingredients = len(temp_l)
-        return f"L'ingrédient {ingre} à bien été supprimé de la recette"
+        return
 
     def __str__(self) -> str:
         return f"La recette {self.__nom_recette} contient {self.__nbr_ingredients} ingrédients."
@@ -114,7 +105,7 @@ class Recette:
 
         POST:
             - retourne l'index de l'ingrédient
-            - il lève ValueError si l'ingrédient n'est pas dans la recette
+            - lève ValueError si l'ingrédient n'est pas dans la recette
         '''
 
         # Correction de enumerate() car pas vu en cours
