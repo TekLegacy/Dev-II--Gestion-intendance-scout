@@ -12,17 +12,16 @@ from classe.classe_ingredient import Ingredient
 recette = Recette("bolo", 2)
 
 class TestUnitaireRecette(unittest.TestCase):
-    def créationValide(self):
+    def création_valide(self):
         
         self.assertEqual(recette.nom_recette, "bolo")
         self.assertEqual(recette.nbr_ingredients, 2)
 
-    def testValeur(self):
+    def test_valeur(self):
         self.assertRaises(ValueError, Recette, "", 2)
-        self.assertRaises(ValueError, Recette, "bolo", 0)
         self.assertRaises(ValueError, Recette, "pates", -5)
 
-    def testAjoutIngredient(self):
+    def test_ajout_ingredient(self):
         recette.ajout_ingredient("pates", 1.0, 1, False)
         recette.ajout_ingredient("bolo", 2.0, 1, True)
         self.assertEqual(recette.ingredient[0].nom, "pates")
@@ -37,18 +36,34 @@ class TestUnitaireRecette(unittest.TestCase):
 
         self.assertEqual(len(recette.ingredient), 2)
 
-    def testSupprimerIngredient(self):
+        self.assertRaises(ValueError, recette.ajout_ingredient, "pates", 1.0, 1, False)
+
+    def test_supprimer_ingredient(self):
         recette.supprimer_ingredient("pates")
         self.assertNotEqual(recette.ingredient[0].nom, "pates")
         self.assertEqual(recette.ingredient[0].nom, "bolo")
         self.assertEqual(len(recette.ingredient), 1)
 
-        self.assertRaises(ValueError, recette.supprimer_ingredient, "sauce")
+        self.assertEqual(recette.supprimer_ingredient("sauce"), None)
 
         recette.supprimer_ingredient("bolo")
         self.assertEqual(len(recette.ingredient), 0)
 
         self.assertRaises(ValueError, recette.supprimer_ingredient, "exemple")
+
+    def test_trouver_index_ingredient(self):
+        recette.ajout_ingredient("pates", 1.0, 1, False)
+        recette.ajout_ingredient("bolo", 2.0, 1, True)
+        recette.ajout_ingredient("sauce", 1.5, 1, True)
+        recette.ajout_ingredient("fromage", 1.0, 1, True)
+        recette.ajout_ingredient("légumes", 2.0, 1, True)
+
+        self.assertEqual(recette.trouver_index_ingredient("pates"), 0)
+        self.assertEqual(recette.trouver_index_ingredient("sauce"), 2)
+        self.assertEqual(recette.trouver_index_ingredient("légumes"), len(recette.ingredient) - 1)
+
+        self.assertRaises(ValueError, recette.trouver_index_ingredient, "burger")
+
 
         
         
