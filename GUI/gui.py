@@ -134,7 +134,6 @@ def recette_choisi(event = None) -> None:
     except ValueError:
         resultat_quantite.config(text="")
         resultat_cout.config(text="Veuillez entrer l'entier representant le numéro de la recette.", fg="red")
-        raise ValueError
     
     if chiffre_choisi < 0 or chiffre_choisi >= len(menu.all_recette):
         resultat_quantite.config(text="")
@@ -295,7 +294,6 @@ def ouvrir_gestion_recettes() -> None:
             modif_json("modifier_nom_recette", nom_recette=nom, new_nom_recette=nouveau)
         except ValueError:
             zone_erreur.config(text="Aucune recette ecrites ou le nom existe déjà", fg="red")
-            raise ValueError("Aucune recette ecrites ou le nom existe déjà")   
 
         rafraichir_recettes()
         #--- Gestion de la modif du nom de la recette pour la liste des recette choisie ---
@@ -486,10 +484,9 @@ def ajouter_recette_au_menu(event=None) -> None:
     except ValueError as e :
         if str(e) == "positif":
             zone_erreur_deduire_cout.config(text="Le budget du camp est insuffisant pour cette recette.", fg="red")
-            raise ValueError("Le budget du camp est insuffisant pour cette recette.")
         if str(e) == "negatif":
             zone_erreur_deduire_cout.config(text="Le coût de la recette est négatif.", fg="red")
-            raise ValueError("Le coût de la recette est négatif.")
+
         
     recette_choisie = menu.all_recette[index_recette]
     resultat_budget.config(text=f"BUDGET CAMP : {camp.budget:.2f} €")
