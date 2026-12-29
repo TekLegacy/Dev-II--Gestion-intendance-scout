@@ -131,7 +131,7 @@ class Menu:
         Calcul la quantite total d'ingredient pour une recette choisie. 
         
         PRE:
-            -recette est une instance de RECETTE correspond a la recette choisie. 
+            -recette est une instance de RECETTE correspond a la recette choisie (ou None). 
             -nombre_personnes est un entier
         POST:
             - Retourne un dictionnaire contenant chaque ingredient present dans la recette et la quantite (arrondie vers le haut RM-04) a acheter pour la recette choisie en fonction du nombre de personnes presentes.

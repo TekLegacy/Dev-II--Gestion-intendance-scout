@@ -12,7 +12,7 @@ class Ingredient :
         Post:
             - le nom ne peut pas etre une chaine vide sinon une exception valueError sera levée 
             - le prix doit etre plus grand que 0 sinon une exception valueError sera levée  
-            - le nombre de paquets doit etre plus grand ou egal a 1 sinon une exception valueError sera levée
+            - le nombre de paquets doit etre strictement plus grand que 0 sinon une exception valueError sera levée
             - Un object Ingredient est crée avec les quatre attributs valides correspondants aux arguments nom, prix, paquets et est_frais.  
         '''
 
@@ -20,7 +20,7 @@ class Ingredient :
             raise ValueError("Le nom de l'ingrédient ne peut pas être vide.")
         if prix <= 0:
             raise ValueError("Le prix de l'ingrédient doit être supérieur à 0.")
-        if paquets < 1:
+        if paquets <= 0:
             raise ValueError("Le nombre de paquets de l'ingrédient doit être supérieur ou égal à 1.")
         
         self.__nom = nom
