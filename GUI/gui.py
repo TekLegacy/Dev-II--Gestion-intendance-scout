@@ -320,13 +320,14 @@ def ouvrir_gestion_recettes() -> None:
 
         if nom == "":
             zone_erreur.config(text="Le nom de la recette ne peut pas être vide.")
-            raise ValueError("le Nom est vide") 
+            raise ValueError("le nom de la recette ne peut pas etre vide") 
 
         try :
             menu.ajout_recette(nom)
             fonction.modif_json("ajouter_recette", nom_recette=nom, nbr_ingredient=0)
+            zone_erreur.config(text="La recette a bien été ajouté au menu", fg="green")
         except ValueError as e :
-            if str(e) == "recette" :
+            if str(e) == "deja existante" :
                 zone_erreur.config(text="La recette existe déjà dans le menu.")
         rafraichir_recettes()
 
