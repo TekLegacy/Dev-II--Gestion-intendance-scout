@@ -134,7 +134,6 @@ def recette_choisi(event = None) -> None:
     except ValueError:
         resultat_quantite.config(text="")
         resultat_cout.config(text="Veuillez entrer l'entier representant le numéro de la recette.", fg="red")
-        raise ValueError
     
     if chiffre_choisi < 0 or chiffre_choisi >= len(menu.all_recette):
         resultat_quantite.config(text="")
@@ -282,12 +281,12 @@ def ouvrir_gestion_recettes() -> None:
         nom = recette_selectionnee()
         zone_erreur.config(text="")
 
-        if nom is None:
+        if nom == "":
             return
         
         nouveau = simpledialog.askstring("Renommer la recette", "Nouveau nom :",initialvalue=nom, parent=fenetre_gestion)
 
-        if nouveau is None:
+        if nouveau == "":
             return
 
         try:
@@ -295,7 +294,6 @@ def ouvrir_gestion_recettes() -> None:
             modif_json("modifier_nom_recette", nom_recette=nom, new_nom_recette=nouveau)
         except ValueError:
             zone_erreur.config(text="Aucune recette ecrites ou le nom existe déjà", fg="red")
-            raise ValueError("Aucune recette ecrites ou le nom existe déjà")   
 
         rafraichir_recettes()
         #--- Gestion de la modif du nom de la recette pour la liste des recette choisie ---
@@ -318,17 +316,18 @@ def ouvrir_gestion_recettes() -> None:
     def ajouter_recette() -> None : 
         zone_erreur.config(text="")
         nom = simpledialog.askstring("Ajouter une recette", "Nom de la recette : ", parent=fenetre_gestion)
-
-        if nom is None:
-            zone_erreur.config(text="Le nom de la recette ne peut pas être vide.")
-            
-            return 
         nom = nom.strip()
+
+        if nom == "":
+            zone_erreur.config(text="Le nom de la recette ne peut pas être vide.")
+            raise ValueError("le nom de la recette ne peut pas etre vide") 
 
         try :
             menu.ajout_recette(nom)
+            fonction.modif_json("ajouter_recette", nom_recette=nom, nbr_ingredient=0)
+            zone_erreur.config(text="La recette a bien été ajouté au menu", fg="green")
         except ValueError as e :
-            if str(e) == "recette" :
+            if str(e) == "deja existante" :
                 zone_erreur.config(text="La recette existe déjà dans le menu.")
         rafraichir_recettes()
 
@@ -374,7 +373,7 @@ def ouvrir_gestion_recettes() -> None:
     def action_modifier() -> None:
         nom_rec = recette_selectionnee()
         recette = trouver_recette_par_nom(nom_rec)
-        if nom_rec is None:
+        if nom_rec == "":
             return
         index = ingredient_selectionne()
         if index is None: 
@@ -399,7 +398,7 @@ def ouvrir_gestion_recettes() -> None:
             if i.nom_recette == nom_rec:
                 ing = i.ingredient[index].nom
         
-        if nom_rec is None or index is None:
+        if nom_rec == "" or index is None:
             return
 
         ingredient = trouver_recette_par_nom(nom_rec).ingredient[index]
@@ -486,10 +485,9 @@ def ajouter_recette_au_menu(event=None) -> None:
     except ValueError as e :
         if str(e) == "positif":
             zone_erreur_deduire_cout.config(text="Le budget du camp est insuffisant pour cette recette.", fg="red")
-            raise ValueError("Le budget du camp est insuffisant pour cette recette.")
         if str(e) == "negatif":
             zone_erreur_deduire_cout.config(text="Le coût de la recette est négatif.", fg="red")
-            raise ValueError("Le coût de la recette est négatif.")
+
         
     recette_choisie = menu.all_recette[index_recette]
     resultat_budget.config(text=f"BUDGET CAMP : {camp.budget:.2f} €")
@@ -628,7 +626,7 @@ def lancement() -> None:
     ligne_groupe1 = tk.Frame(zone_groupes)
     ligne_groupe1.pack(side="top", pady=3)
 
-    label_groupe1 = tk.Label(ligne_groupe1, text="Groupe 1 (12-14 ans) :", width=22, anchor="w")
+    label_groupe1 = tk.Label(ligne_groupe1, text="Groupe 1 (12-13 ans) :", width=22, anchor="w")
     label_groupe1.pack(side="left")
 
     champ_groupe1 = tk.Entry(ligne_groupe1, width=10, **style_entry_vert)
@@ -638,7 +636,7 @@ def lancement() -> None:
     ligne_groupe2 = tk.Frame(zone_groupes)
     ligne_groupe2.pack(side="top", pady=3)
 
-    label_groupe2 = tk.Label(ligne_groupe2, text="Groupe 2 (15-17 ans) :", width=22, anchor="w")
+    label_groupe2 = tk.Label(ligne_groupe2, text="Groupe 2 (14-16 ans) :", width=22, anchor="w")
     label_groupe2.pack(side="left")
 
     champ_groupe2 = tk.Entry(ligne_groupe2, width=10, **style_entry_vert)
@@ -648,7 +646,7 @@ def lancement() -> None:
     ligne_groupe3 = tk.Frame(zone_groupes)
     ligne_groupe3.pack(side="top", pady=3)
 
-    label_groupe3 = tk.Label(ligne_groupe3, text="Groupe 3 (18 ans et plus) :", width=22, anchor="w")
+    label_groupe3 = tk.Label(ligne_groupe3, text="Groupe 3 (17 ans et plus) :", width=22, anchor="w")
     label_groupe3.pack(side="left")
 
     champ_groupe3 = tk.Entry(ligne_groupe3, width=10, **style_entry_vert)

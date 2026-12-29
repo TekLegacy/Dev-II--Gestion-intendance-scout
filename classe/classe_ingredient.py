@@ -1,20 +1,19 @@
-        
 class Ingredient : 
     def __init__(self,nom : str, prix : float, paquets : int, est_frais : bool) -> None:
         ''' 
-        Constructeur de la classe Ingredient. 
+        Initialise un nouvel ingredient avec son nom, son prix, son nombre de paquet et s'il est frais ou non.  
 
         PRE:
             - nom est une chaîne de caractères représentant le nom de l'ingrédient 
-                Attention: le nom ne peut pas etre une chaine vide
-            - prix est un nombre flottant représentant le prix de l'ingrédient 
-                Attention: le prix doit etre plus grand que 0     
+            - prix est un float représentant le prix de l'ingrédient     
             - paquets est un entier représentant le nombre de paquets de l'ingrédient 
-                Attention: le nombre de paquets doit etre plus grand ou egal a 1 
             - est_frais est un booléen indiquant si l'ingrédient est frais ou non
 
         Post:
-            - Un object Ingredient est crée avec les quattre attributs valide correspond aux argument nom, prix, paquets et est_frais. 
+            - le nom ne peut pas etre une chaine vide sinon une exception valueError sera levée 
+            - le prix doit etre plus grand que 0 sinon une exception valueError sera levée  
+            - le nombre de paquets doit etre plus grand ou egal a 1 sinon une exception valueError sera levée
+            - Un object Ingredient est crée avec les quatre attributs valides correspondants aux arguments nom, prix, paquets et est_frais.  
         '''
 
         if not nom:
@@ -52,4 +51,8 @@ class Ingredient :
         self.__prix = prix
 
     def __str__(self) -> str:
-        return f"L'ingrédient : {self.nom} coûte {self.prix}, s'achète par paquet de {self.paquets}, est frais : {self.est_frais}"   
+        if self.paquets == 1 : 
+            unite_paquet = "paquet"
+        else :
+            unite_paquet = "paquets"
+        return f"L'ingrédient : {self.nom} coûte {self.prix}, s'achète par {self.paquets} {unite_paquet}, est frais : {self.est_frais}"   

@@ -16,8 +16,8 @@ class TestCalculCout:
 
     def test_plusieur_ingredient_sommes(self, menu):
         r = Recette("Pâtes", 2)
-        r.ajout_ingredient("pâtes", 1.5, 2, False)    # prixTotal = 1.5 * 2 = 3.0
-        r.ajout_ingredient("fromage", 3.0, 1, True)   # prixTotal = 3.0 * 1 = 3.0
+        r.ajout_ingredient("pâtes", 1.5, 2, False)    # Total car 1.5 * 2 = 3.0
+        r.ajout_ingredient("fromage", 3.0, 1, True)   # Total car 3.0 * 1 = 3.0
         assert menu.calcul_cout(r) == pytest.approx(6.0)
 
     def test_calcul_ne_modifie_pas_la_recette(self, menu):

@@ -1,7 +1,7 @@
 import math
 
 from classe.classe_recette import Recette
-import fonction_utile.fonction as fonction
+
 
 
 class Menu:
@@ -74,7 +74,6 @@ class Menu:
         return False
 
 
- 
     def supprime_recette(self, old_recette) -> None:
         """
         Suppression d'une recette du menu
@@ -101,10 +100,7 @@ class Menu:
         else:
             raise ValueError("La recette n'existe pas dans le menu")
 
-
-
-
-    def ajout_recette(self, nom_recette, nbr_ingredient=0) -> str:
+    def ajout_recette(self, nom_recette, nbr_ingredient=0) -> None:
         """
         (Antonin)
         Ajout d'une recette au menu.
@@ -113,41 +109,42 @@ class Menu:
             - Aucune 
 
         POST:
-            - nom_recette est une chaîne de caractères
-            - nbr_ingredient est un entier positif
-            - si une recette avec le même nom existe déjà dans le menu, retourne 'erreur'.  (EXCEPTION ValueError)
-            - si aucune recette avec ce nom n'existe pas dans le menu, crée une nouvelle recette et la retourne
+            - si nom_recette n'est pas une chaîne de caractères ou est vide, une exception valueError est levée.  
+            - si nbr_ingredient est strictement negatif, une exception valueError est levée. 
+            - si une recette avec le même nom existe déjà dans le menu, une exception valueError est levée. 
+            - sinon une nouvelle recette est créee et ajouter dans self.__all_recette. 
         """
-        if not nom_recette:
-            return
+        if not nom_recette or not isinstance(nom_recette, str) :
+            raise ValueError("Le nom de la recette ne peut pas etre vide")
         if nbr_ingredient < 0:
             raise ValueError("Le nombre d'ingrédients doit être supérieur ou egal à 0.")
         for i in self.__all_recette :
             if i.nom_recette == nom_recette:
-                raise ValueError("recette")
+                raise ValueError("deja existante")
             
         new_recette = Recette(nom_recette, nbr_ingredient)
         self.__all_recette.append(new_recette)
-        fonction.modif_json("ajouter_recette", nom_recette=nom_recette, nbr_ingredient=nbr_ingredient)
-        
-        return 'La recette a bien été ajouté au menu'
-
-
+         
     def calcul_quantite(self, recette, nombre_personnes) -> dict: 
         '''
-        (Anonin)
+        (Antonin)
         Calcul la quantite total d'ingredient pour une recette choisie. 
         
         PRE:
-            -recette est une objet RECETTE correspond a la recette choisie. 
-            -nombre_personne est un entier provenant de la classe CAMP correspond au nombre total de personne presente au camp.  
+            -recette est une instance de RECETTE correspond a la recette choisie. 
+            -nombre_personnes est un entier
         POST:
-            -retourne un dictionnaire contenant chaque nom d'ingredient present dans la recette et la quantite a acheter pour la recette choisie en fonction du nombre de personnes presentes.
-            -si nombre de personne est 0, retourne un message d'erreur disant que personne n'est present au camp.
+            - Retourne un dictionnaire contenant chaque ingredient present dans la recette et la quantite (arrondie vers le haut RM-04) a acheter pour la recette choisie en fonction du nombre de personnes presentes.
+            - Si nombre de personne est plus petit ou egal à 0, une exeption ValueError est levée. 
+            - Retourne un dictionnaire vide si la recette ne contient aucun ingrédient. 
         '''
+        quantites= {}
+        if recette is None : 
+            raise ValueError("La recette ne peut pas etre None")
         if nombre_personnes <= 0:
             raise ValueError("Aucune personne n'est présente au camp.")
-        quantites= {}
+        if not recette.ingredient:
+            return quantites
         for ingredient in recette.ingredient: 
             quantite_totale = math.ceil(ingredient.paquets * nombre_personnes)
             quantites[ingredient] = quantite_totale
@@ -164,7 +161,7 @@ class Menu:
                 return recette
         raise ValueError("La recette n'existe pas dans le menu.")
 
-    def modifier_recette(self, ancien_nom, nouveau_nom) -> str:
+    def modifier_recette(self, ancien_nom, nouveau_nom) -> None:
         """
         Renomme une recette présente dans le menu.
 
@@ -183,8 +180,7 @@ class Menu:
             if r.nom_recette == nouveau_nom:
                 raise ValueError("Une recette avec ce nom existe déjà dans le menu.")
         recette.nom_recette = nouveau_nom
-        # A implementer pour afficher le message de confirmation dans la fenetre de gestion des recettes. 
-        return f"La recette {ancien_nom} a bien été renommée en {nouveau_nom}"
+
 
 
 

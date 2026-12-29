@@ -1245,33 +1245,6 @@
                 "est_frais": true
             }
         ],
-        "Pizza 4 fromages": [
-            4,
-            {
-                "nom": "Pate à Pizza",
-                "prix": 2.0,
-                "paquets": 1,
-                "est_frais": false
-            },
-            {
-                "nom": "Sauce Tomate",
-                "prix": 5.5,
-                "paquets": 1,
-                "est_frais": true
-            },
-            {
-                "nom": "Fromage",
-                "prix": 2.0,
-                "paquets": 2,
-                "est_frais": true
-            },
-            {
-                "nom": "Chevre",
-                "prix": 2.5,
-                "paquets": 1,
-                "est_frais": true
-            }
-        ],
         "Pizza reine": [
             5,
             {
@@ -1380,12 +1353,30 @@
                 "est_frais": false
             }
         ],
-        "test": [
-            1,
+        "Pizza 4 fromages": [
+            4,
             {
-                "nom": "test",
+                "nom": "Pate à Pizza",
+                "prix": 2.0,
+                "paquets": 1,
+                "est_frais": false
+            },
+            {
+                "nom": "Sauce Tomate",
+                "prix": 5.5,
+                "paquets": 1,
+                "est_frais": true
+            },
+            {
+                "nom": "Fromage",
                 "prix": 2.0,
                 "paquets": 2,
+                "est_frais": true
+            },
+            {
+                "nom": "Chevre",
+                "prix": 2.5,
+                "paquets": 1,
                 "est_frais": true
             }
         ]

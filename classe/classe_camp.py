@@ -49,7 +49,7 @@ class Camp:
             raise ValueError("La liste nb_pers_tranche doit contenir exactement trois éléments.")
             
 
-        portion = self.__nb_pers_tranche[0] * 0.8 + self.__nb_pers_tranche[1] * 1 + self.__nb_pers_tranche[2] * 1.1
+        portion = self.__nb_pers_tranche[0] * 0.8 + self.__nb_pers_tranche[1] * 1.1 + self.__nb_pers_tranche[2] * 1
         return portion
     
     @property
