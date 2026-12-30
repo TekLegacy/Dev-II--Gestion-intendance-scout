@@ -15,13 +15,13 @@ Ce projet a été conçu pour remplacer le cahier à spirale et le fichier Excel
 
 2. **Créez un environnement virtuel** :
    * **Windows** :
-   ```bash
-   python -m venv .venv 
-   ```
+     ```bash
+     python -m venv .venv 
+     ```
    * **macOS / Linux** :
-   ```bash
-   python3 -m venv .venv
-   ```
+      ```bash
+      python3 -m venv .venv
+      ```
 
 4. **Activez l'environnement virtuel** :
    * **Windows** :
@@ -40,18 +40,18 @@ Ce projet a été conçu pour remplacer le cahier à spirale et le fichier Excel
 
 6. **Lancement du projet** :
    * **Windows** :
-   ```bash
-   python main.py          # lance l'interface graphique (GUI), par défaut
-   python main.py -g       # lance l'interface graphique (GUI), de manière manuelle  
-   python main.py -t       # lance l'interface terminal (TUI), de manière manuelle 
-   ```
+      ```bash
+      python main.py          # lance l'interface graphique (GUI), par défaut
+      python main.py -g       # lance l'interface graphique (GUI), de manière manuelle  
+      python main.py -t       # lance l'interface terminal (TUI), de manière manuelle 
+      ```
    
    * **macOS / Linux** :
-   ```bash
-   python3 main.py          # lance l'interface graphique (GUI), par défaut
-   python3 main.py -g       # lance l'interface graphique (GUI), de manière manuelle  
-   python3 main.py -t       # lance l'interface terminal (TUI), de manière manuelle 
-   ```
+      ```bash
+      python3 main.py          # lance l'interface graphique (GUI), par défaut
+      python3 main.py -g       # lance l'interface graphique (GUI), de manière manuelle  
+      python3 main.py -t       # lance l'interface terminal (TUI), de manière manuelle 
+      ```
 
 
 ## Exécution des tests unitaires
