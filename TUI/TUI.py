@@ -23,7 +23,7 @@ def pre_remplir() -> None:
     global camp
     groupe = [10, 10, 10]
     camp = creation_camp(groupe, 12, 6.5)
-    os.system('cls')
+    os.system('cls' if os.name == 'nt' else 'clear')
     affichage_recette()
 
 
@@ -49,7 +49,7 @@ def debut() -> None:
             nb_jours = int(input("Nombre de jours du camp : "))
             budget_jour_personne = float(input("Budget par jour et par personne : "))
         except ValueError:
-            os.system('cls')
+            os.system('cls' if os.name == 'nt' else 'clear')
             print("Veuillez entrer des entiers positifs.")
             lancement()
             return
@@ -59,11 +59,11 @@ def debut() -> None:
     try:
         global camp
         camp = creation_camp(groupe, nb_jours, budget_jour_personne)
-        os.system('cls')
+        os.system('cls' if os.name == 'nt' else 'clear')
         affichage_recette()
 
     except ValueError as e:
-        os.system('cls')
+        os.system('cls' if os.name == 'nt' else 'clear')
         if str(e) == "nb_pers_tranche":
             print("Le nombre de personnes dans chaque tranche d'âge doit être un entier positif.")
         
@@ -93,7 +93,7 @@ def choix_recette() -> None:
     chiffre_choisi = input("\n Entrez le numéro de la recette choisie : ")
 
     if chiffre_choisi == "" :
-        os.system('cls')
+        os.system('cls' if os.name == 'nt' else 'clear')
         print("\n Veuillez entrer un numéro de recette. \n")
         choix_recette()
         return
@@ -103,7 +103,7 @@ def choix_recette() -> None:
         return
 
     if chiffre_choisi.lower() == "recommencer":
-        os.system('cls')
+        os.system('cls' if os.name == 'nt' else 'clear')
         print("\n Recommencement du programme. \n")
         lancement()
         return
@@ -116,13 +116,13 @@ def choix_recette() -> None:
     try:
         chiffre_choisi = int(chiffre_choisi) - 1
     except ValueError:
-        os.system('cls')
+        os.system('cls' if os.name == 'nt' else 'clear')
         print("\n Veuillez entrer un entier. \n")
         affichage_recette()
         return
 
     if chiffre_choisi < 0 or chiffre_choisi >= len(menu.all_recette):
-        os.system('cls')
+        os.system('cls' if os.name == 'nt' else 'clear')
         print("\n Veuillez entrer un numéro de recette valide. \n")
         affichage_recette()
         return
@@ -133,7 +133,7 @@ def choix_recette() -> None:
     
     confirmer = input("\n confirmez votre choix ? (O/N) : ").strip().upper()
     if confirmer != "O" and confirmer != "o":
-        os.system('cls')
+        os.system('cls' if os.name == 'nt' else 'clear')
         print("\n Choix annulé.")
         affichage_recette()
         return
@@ -141,7 +141,7 @@ def choix_recette() -> None:
     try:
         camp.deduire_cout(cout_tot)
     except ValueError :
-        os.system('cls')
+        os.system('cls' if os.name == 'nt' else 'clear')
         print("\n Le budget du camp est insuffisant pour cette recette.")
         input("\n Appuyez sur Entrée pour revenir à la liste des recettes.")
         affichage_recette()
