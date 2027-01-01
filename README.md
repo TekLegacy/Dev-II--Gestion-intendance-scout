@@ -15,7 +15,7 @@ Ce projet a été conçu pour remplacer le cahier à spirale et le fichier Excel
 
 2. **Créez un environnement virtuel** :
      ```bash
-     python -m venv .venv 
+     python3 -m venv .venv 
      ```
 
 4. **Activez l'environnement virtuel** :
@@ -36,9 +36,9 @@ Ce projet a été conçu pour remplacer le cahier à spirale et le fichier Excel
 6. **Lancement du projet** :
 
       ```bash
-      python main.py          # lance l'interface graphique (GUI), par défaut
-      python main.py -g       # lance l'interface graphique (GUI), de manière manuelle  
-      python main.py -t       # lance l'interface terminal (TUI), de manière manuelle 
+      python3 main.py          # lance l'interface graphique (GUI), par défaut
+      python3 main.py -g       # lance l'interface graphique (GUI), de manière manuelle  
+      python3 main.py -t       # lance l'interface terminal (TUI), de manière manuelle 
       ```
 
 
