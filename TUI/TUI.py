@@ -42,9 +42,9 @@ def debut() -> None:
         budget_jour_personne = 6.5
     else:
         try:
-            groupe1 = int(input("Nombre de personnes dans le groupe 1 (12-14 ans) : "))
-            groupe2 = int(input("Nombre de personnes dans le groupe 2 (15-17 ans) : "))
-            groupe3 = int(input("Nombre de personnes dans le groupe 3 (18 ans et plus) : "))
+            groupe1 = int(input("Nombre de personnes dans le groupe 1 (12-13 ans) : "))
+            groupe2 = int(input("Nombre de personnes dans le groupe 2 (14-16 ans) : "))
+            groupe3 = int(input("Nombre de personnes dans le groupe 3 (17 ans et plus) : "))
 
             nb_jours = int(input("Nombre de jours du camp : "))
             budget_jour_personne = float(input("Budget par jour et par personne : "))
