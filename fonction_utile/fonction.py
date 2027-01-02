@@ -52,10 +52,17 @@ def afficher_recette(chiffre_choisi: int) -> None:
     cout_tot = cout * camp.calcule_portion()
     quantite = menu.calcul_quantite(recette_choisi, camp.calcule_portion())
 
+    if quantite == {}:
+        affichage_quantite = "La recette ne contient aucun ingrédient."
+        return affichage_quantite, cout_tot
+
     affichage_quantite = "Quantité nécessaire :\n"
 
     for i in quantite:
-        affichage_quantite += f"{i.nom} : {quantite[i]}, "
+        if quantite[i] > 1:
+            affichage_quantite += f"{i.nom} : {quantite[i]} paquets, "
+        else:
+            affichage_quantite += f"{i.nom} : {quantite[i]} paquet, "
 
         if i.est_frais == True:
             affichage_quantite += " Produit frais\n"

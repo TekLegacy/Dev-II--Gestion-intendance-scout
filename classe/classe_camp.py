@@ -45,11 +45,19 @@ class Camp:
             - Retourne un float représentant la portion totale de nourriture nécessaire pour le camp.
 
         '''
+        global tranche_age_12_13 
+        global tranche_age_14_16
+        global tranche_age_17_plus
+
+        tranche_age_12_13 = 0.8
+        tranche_age_14_16 = 1.1
+        tranche_age_17_plus = 1
+
         if len(self.__nb_pers_tranche) != 3:
             raise ValueError("La liste nb_pers_tranche doit contenir exactement trois éléments.")
             
 
-        portion = self.__nb_pers_tranche[0] * 0.8 + self.__nb_pers_tranche[1] * 1.1 + self.__nb_pers_tranche[2] * 1
+        portion = self.__nb_pers_tranche[0] * tranche_age_12_13 + self.__nb_pers_tranche[1] * tranche_age_14_16 + self.__nb_pers_tranche[2] * tranche_age_17_plus
         return portion
     
     @property
