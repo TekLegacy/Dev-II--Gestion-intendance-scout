@@ -17,7 +17,7 @@ class Ingredient :
         '''
 
         if not nom:
-            raise ValueError("Le nom de l'ingrédient ne peut pas être vide.")
+            raise ValueError
         if prix <= 0:
             raise ValueError("Le prix de l'ingrédient doit être supérieur à 0.")
         if paquets <= 0:

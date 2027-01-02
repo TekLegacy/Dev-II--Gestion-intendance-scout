@@ -118,10 +118,10 @@ class Recette:
 
     
 
-    def modifier_ingredient(self, nom_actuel : str, nouveau_nom  :str = None, nouveau_prix  :float = None, nouveau_paquets :int = None, nouveau_est_frais :bool = None) -> str:
+    def modifier_ingredient(self, nom_actuel : str, nouveau_nom : str = None, nouveau_prix : float = None, nouveau_paquets : int = None, nouveau_est_frais : bool = None) -> str:
         '''
         Modifie un ingrédient de la recette.
-        Si un paramètre est laissé à None alors il ne modifie pas la valeur precendentes.
+        Si un paramètre est laissé à None alors il ne modifie pas la valeur précédentes.
 
         PRE:
             - nom_actuel est le nom d'un ingrédient présent dans la recette
@@ -130,10 +130,19 @@ class Recette:
             - il retourne un message de confirmation
             - il lève ValueError si une valeur est invalide ou si le nom est déjà utilisé alors la recette n'est pas modifiée
         '''
+        for i in self.__ingredient:
+            if i.nom == nom_actuel:
+                ancien = i
+        if nouveau_nom == None:
+            nouveau_nom = ancien.nom
+        if nouveau_prix == None:
+            nouveau_prix = ancien.prix
+        if nouveau_paquets == None:
+            nouveau_paquets = ancien.paquets
         index = self.trouver_index_ingredient(nom_actuel)
         
-        if nouveau_nom == "": 
-            raise ValueError("Le nom de l'ingrédient ne peut pas être vide.")
+        if nouveau_nom == "":
+            raise ValueError
     
         nouvel_ingredient = Ingredient(nouveau_nom, nouveau_prix, nouveau_paquets, nouveau_est_frais)
         

@@ -13,7 +13,6 @@ recette = Recette("bolo", 2)
 
 class TestUnitaireRecette(unittest.TestCase):
     def création_valide(self):
-        
         self.assertEqual(recette.nom_recette, "bolo")
         self.assertEqual(recette.nbr_ingredients, 2)
 
@@ -63,6 +62,17 @@ class TestUnitaireRecette(unittest.TestCase):
         self.assertEqual(recette.trouver_index_ingredient("légumes"), len(recette.ingredient) - 1)
 
         self.assertRaises(ValueError, recette.trouver_index_ingredient, "burger")
+
+    def test_modifier_ingredient(self):
+        self.assertRaises(ValueError, recette.modifier_ingredient, "bolo", nouveau_nom = "")
+        index = recette.trouver_index_ingredient("bolo")
+        recette.modifier_ingredient("bolo", nouveau_prix=2.5, nouveau_paquets=2, nouveau_est_frais=False)
+        self.assertEqual(recette.ingredient[index].prix, 2.5)
+        self.assertEqual(recette.ingredient[index].nom, "bolo")
+        self.assertEqual(recette.ingredient[index].paquets, 2)
+        self.assertEqual(recette.ingredient[index].est_frais, False)
+
+
 
 
         

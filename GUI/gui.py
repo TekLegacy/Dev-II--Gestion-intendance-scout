@@ -381,6 +381,12 @@ def ouvrir_gestion_recettes() -> None:
         ancien = trouver_recette_par_nom(nom_rec).ingredient[index]
 
         def valider(nom, prix, paquets, frais) -> None:
+            if nom == None:
+                nom = ancien.nom
+            if prix == None:
+                prix = ancien.prix
+            if paquets == None:
+                paquets = ancien.paquets
             recette.modifier_ingredient(nom_actuel = ancien.nom, nouveau_nom = nom, nouveau_prix = prix, nouveau_paquets = paquets, nouveau_est_frais = frais)
             modif_json("modifier_ing", new_nom_ing=nom, nom_ing=ancien.nom, prix=prix, quantite=paquets, frais=frais, nom_recette=nom_rec)
             rafraichir_ingredients()
